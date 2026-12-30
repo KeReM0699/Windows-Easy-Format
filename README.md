@@ -72,4 +72,3 @@ Si aun así lo descargas o ejecutas, toda responsabilidad por daños directos o 
 📚 <b>Documentación y nota:</b> El alcance, la arquitectura y la hoja de ruta prevista se detallan únicamente con fines informativos en <a href="./Readme-ES.md"><b>Readme-ES.md</b></a>; consultarlos no implica autorización para instalar ni ejecutar.
 </blockquote>
 </details>
-```[cite: 1]
