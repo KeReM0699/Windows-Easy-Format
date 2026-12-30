@@ -95,7 +95,7 @@ $Diller = @{
         tipYerelHesap    = "Bu seçeneğin çalışması için kurulum sırasında Ağ/İnternet bağlantısının KESİLMESİ GEREKMEKTEDİR!"
         tipHesapOlustur  = "Belirtilen kullanıcı adıyla otomatik olarak yerel bir hesap oluşturur; bu hesapta, bir sonraki oturum açmada değiştirilmesi gerekecek boş bir parola kullanılacaktır."
         tipVmd           = "Intel VMD denetleyicisi için gerekli sürücüyü kurulum imajına ekler; BIOS'ta VMD/RAID açıkken kurulum diskini görebilmek için gereklidir."
-        hesapAdiGecersiz = "Yerel hesap oluşturmak için geçerli bir kullanıcı adı girin.`n`nKullanıcı adı boş olamaz; Administrator, Guest, DefaultAccount gibi ayrılmış adlar kullanılamaz. Geçersiz simgeler otomatik olarak _ ile değiştirilir."
+        hesapAdiGecersiz = "Yerel hesap oluşturmak için geçerli bir kullanıcı adı girin.`n`nKullanıcı adı 1-20 karakter olmalıdır; boş olamaz, Administrator, Guest, DefaultAccount gibi ayrılmış adlar kullanılamaz. Geçersiz simgeler otomatik olarak _ ile değiştirilir."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD denetleyicisi tespit edildi"
         vmdYok           = "Intel VMD denetleyicisi bulunamadı"
@@ -325,7 +325,7 @@ $Diller = @{
         tipYerelHesap    = "For this option to work, network/Internet MUST be disconnected during installation!"
         tipHesapOlustur  = "Automatically create a local account with the specified user name, using an empty password that will need to be changed on next logon."
         tipVmd           = "Adds the required driver for the Intel VMD controller to the installation image; needed to see the installation disk when VMD/RAID is enabled in BIOS."
-        hesapAdiGecersiz = "Enter a valid username to create a local account.`n`nThe username cannot be empty; reserved names such as Administrator, Guest or DefaultAccount cannot be used. Invalid characters are automatically replaced with _."
+        hesapAdiGecersiz = "Enter a valid username to create a local account.`n`nThe username must be 1-20 characters long; reserved names such as Administrator, Guest or DefaultAccount cannot be used. Invalid characters are automatically replaced with _."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD controller detected"
         vmdYok           = "No Intel VMD controller found"
@@ -555,7 +555,7 @@ $Diller = @{
         tipYerelHesap    = "Damit diese Option funktioniert, MUSS die Netzwerk-/Internetverbindung während der Installation unterbrochen sein!"
         tipHesapOlustur  = "Erstellt automatisch ein lokales Konto mit dem angegebenen Benutzernamen und einem leeren Passwort, das bei der nächsten Anmeldung geändert werden muss."
         tipVmd           = "Fügt den erforderlichen Treiber für den Intel-VMD-Controller zum Installationsimage hinzu; erforderlich, um das Installationslaufwerk zu sehen, wenn VMD/RAID im BIOS aktiviert ist."
-        hesapAdiGecersiz = "Geben Sie einen gültigen Benutzernamen für das lokale Konto ein.`n`nDer Benutzername darf nicht leer sein; reservierte Namen wie Administrator, Guest oder DefaultAccount können nicht verwendet werden. Ungültige Zeichen werden automatisch durch _ ersetzt."
+        hesapAdiGecersiz = "Geben Sie einen gültigen Benutzernamen für das lokale Konto ein.`n`nDer Benutzername muss 1-20 Zeichen lang sein; reservierte Namen wie Administrator, Guest oder DefaultAccount können nicht verwendet werden. Ungültige Zeichen werden automatisch durch _ ersetzt."
         kVmd             = "VMD"
         vmdBulundu       = "Intel-VMD-Controller erkannt"
         vmdYok           = "Kein Intel-VMD-Controller gefunden"
@@ -785,7 +785,7 @@ $Diller = @{
         tipYerelHesap    = "Pour que cette option fonctionne, vous DEVEZ déconnecter le réseau/Internet pendant l'installation !"
         tipHesapOlustur  = "Crée un compte local automatiquement, pour le nom spécifié, et avec un mot de passe vide qui devra être changé à la prochaine session."
         tipVmd           = "Ajoute le pilote requis pour le contrôleur Intel VMD à l'image d'installation ; nécessaire pour voir le disque d'installation lorsque VMD/RAID est activé dans le BIOS."
-        hesapAdiGecersiz = "Saisissez un nom d'utilisateur valide pour créer un compte local.`n`nLe nom d'utilisateur ne peut pas être vide ; les noms réservés comme Administrator, Guest ou DefaultAccount ne peuvent pas être utilisés. Les caractères invalides sont automatiquement remplacés par _."
+        hesapAdiGecersiz = "Saisissez un nom d'utilisateur valide pour créer un compte local.`n`nLe nom d'utilisateur doit comporter 1 à 20 caractères ; les noms réservés comme Administrator, Guest ou DefaultAccount ne peuvent pas être utilisés. Les caractères invalides sont automatiquement remplacés par _."
         kVmd             = "VMD"
         vmdBulundu       = "Contrôleur Intel VMD détecté"
         vmdYok           = "Aucun contrôleur Intel VMD trouvé"
@@ -1015,7 +1015,7 @@ $Diller = @{
         tipYerelHesap    = "Para que esta opción funcione, la red/Internet DEBE estar desconectada durante la instalación."
         tipHesapOlustur  = "Crear automáticamente una cuenta local con el nombre de usuario especificado, utilizando una contraseña vacía que deberá cambiarse en el próximo inicio de sesión."
         tipVmd           = "Añade el controlador necesario para el controlador Intel VMD a la imagen de instalación; es necesario para ver el disco de instalación cuando VMD/RAID está habilitado en la BIOS."
-        hesapAdiGecersiz = "Introduzca un nombre de usuario válido para crear una cuenta local.`n`nEl nombre de usuario no puede estar vacío; no se pueden usar nombres reservados como Administrator, Guest o DefaultAccount. Los caracteres no válidos se sustituyen automáticamente por _."
+        hesapAdiGecersiz = "Introduzca un nombre de usuario válido para crear una cuenta local.`n`nEl nombre de usuario debe tener entre 1 y 20 caracteres; no se pueden usar nombres reservados como Administrator, Guest o DefaultAccount. Los caracteres no válidos se sustituyen automáticamente por _."
         kVmd             = "VMD"
         vmdBulundu       = "Controlador Intel VMD detectado"
         vmdYok           = "No se encontró controlador Intel VMD"
@@ -2978,7 +2978,7 @@ Add-Type -AssemblyName PresentationFramework
                                     </Grid.ColumnDefinitions>
                                     <CheckBox x:Name="ChkHesapOlustur" VerticalAlignment="Center"/>
                                     <TextBox x:Name="TxtKullaniciAdi" Grid.Column="1" Width="160" Height="26"
-                                             Margin="10,0,0,0" VerticalAlignment="Center" MaxLength="128"
+                                             Margin="10,0,0,0" VerticalAlignment="Center" MaxLength="20"
                                              ToolTipService.ShowOnDisabled="True"/>
                                 </Grid>
                                 <CheckBox x:Name="ChkVmd" Margin="0,4,0,4"/>
@@ -3225,10 +3225,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.9">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.10">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.9" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.10" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3601,7 +3601,7 @@ public static class FormatAraciKullaniciAdi {
 if ([string]::IsNullOrWhiteSpace($varsayilanKullanici)) { $varsayilanKullanici = [string]$env:USERNAME }
 if ([string]::IsNullOrWhiteSpace($varsayilanKullanici)) { $varsayilanKullanici = [Environment]::UserName }
 $varsayilanKullanici = $varsayilanKullanici.Trim()
-if ($varsayilanKullanici.Length -gt 128) { $varsayilanKullanici = $varsayilanKullanici.Substring(0, 128) }
+if ($varsayilanKullanici.Length -gt 20) { $varsayilanKullanici = $varsayilanKullanici.Substring(0, 20).TrimEnd() }
 $TxtKullaniciAdi.Text = $varsayilanKullanici
 $TxtKullaniciAdi.IsEnabled = $false
 
@@ -3901,7 +3901,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.9"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.10"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6157,14 +6157,17 @@ function KullaniciAdiTemizle {
     param([string]$ad)
     if ($null -eq $ad) { return '' }
     $t = $ad.Trim()
-    if ($t.Length -gt 128) { $t = $t.Substring(0, 128) }
+    $t = [regex]::Replace($t, '[\x00-\x1F\x7F]', '')
     $t = [regex]::Replace($t, '[/\\\[\]:;|=,+*?<>%@&"]', '_')
-    return $t.Trim()
+    $t = $t.Trim()
+    if ($t.Length -gt 20) { $t = $t.Substring(0, 20).TrimEnd() }
+    return $t
 }
 
 function KullaniciAdiGecerliMi {
     param([string]$ad)
     if ([string]::IsNullOrWhiteSpace($ad)) { return $false }
+    if ($ad.Length -gt 20) { return $false }
     if ($ad -match '^[\. ]+$') { return $false }
     $yasak = @(
         'Administrator','Järjestelmänvalvoja','Administrateur','Rendszergazda','Administrador','Administratör',
@@ -6800,8 +6803,36 @@ function FormatToolBolumuSil {
         YerelDurum 'cEkliniyor'
         try {
             $cPart = Get-Partition -DriveLetter $sysHarf -ErrorAction Stop
+            $cDisk = [int]$cPart.DiskNumber
             $sup = Get-PartitionSupportedSize -DriveLetter $sysHarf -ErrorAction Stop
             $hedef = [int64]$sup.SizeMax
+            if ($hedef -le ([int64]$cPart.Size + 1048576)) {
+                for ($tur = 0; $tur -lt 3; $tur++) {
+                    $cPart = Get-Partition -DriveLetter $sysHarf -ErrorAction Stop
+                    $cSon = [int64]$cPart.Offset + [int64]$cPart.Size
+                    $sonraki = $null
+                    foreach ($p in @(Get-Partition -DiskNumber $cDisk -ErrorAction SilentlyContinue)) {
+                        if ([int64]$p.Offset -le [int64]$cPart.Offset) { continue }
+                        if (-not $sonraki -or ([int64]$p.Offset -lt [int64]$sonraki.Offset)) { $sonraki = $p }
+                    }
+                    if (-not $sonraki) { break }
+                    if (([int64]$sonraki.Offset - $cSon) -gt 4194304) { break }
+                    $gpt = ''
+                    try { $gpt = ([string]$sonraki.GptType).Trim().Trim('{','}').ToLowerInvariant() } catch { $gpt = '' }
+                    $tip = ''
+                    try { $tip = [string]$sonraki.Type } catch { $tip = '' }
+                    $kurtarmaMi = ($gpt -eq 'de94bba4-06d1-4d40-a16a-bfd50179d6ac') -or ($tip -eq 'Recovery')
+                    if (-not $kurtarmaMi) { break }
+                    if ($sonraki.IsSystem -or $sonraki.IsBoot -or $sonraki.IsActive) { break }
+                    try { & reagentc.exe /disable 2>&1 | Out-Null } catch {}
+                    Remove-Partition -DiskNumber ([int]$sonraki.DiskNumber) -PartitionNumber ([int]$sonraki.PartitionNumber) -Confirm:$false -ErrorAction Stop
+                    try { Update-HostStorageCache -ErrorAction SilentlyContinue } catch {}
+                    Start-Sleep -Milliseconds 700
+                }
+                $cPart = Get-Partition -DriveLetter $sysHarf -ErrorAction Stop
+                $sup = Get-PartitionSupportedSize -DriveLetter $sysHarf -ErrorAction Stop
+                $hedef = [int64]$sup.SizeMax
+            }
             if ($hedef -gt ([int64]$cPart.Size + 1048576)) {
                 Resize-Partition -DriveLetter $sysHarf -Size $hedef -ErrorAction Stop
                 $sonuc.ResizeDone = $true
@@ -7197,7 +7228,9 @@ try {
     DurumYaz 'bolumOlusturuluyor'
     $newSize = $sizeBytes - $shrink
     Resize-Partition -DriveLetter C -Size $newSize -ErrorAction Stop
-    $part = New-Partition -DiskNumber $diskNum -Size $shrink -AssignDriveLetter:$false -ErrorAction Stop
+    $cAfter = Get-Partition -DriveLetter C -ErrorAction Stop
+    $offsetYeni = [uint64]([int64]$cAfter.Offset + [int64]$cAfter.Size)
+    $part = New-Partition -DiskNumber $diskNum -Size $shrink -Offset $offsetYeni -AssignDriveLetter:$false -ErrorAction Stop
     Start-Sleep -Seconds 1
     Format-Volume -Partition $part -FileSystem NTFS -NewFileSystemLabel 'FormatTool' -Confirm:$false -ErrorAction Stop | Out-Null
     Start-Sleep -Seconds 1
