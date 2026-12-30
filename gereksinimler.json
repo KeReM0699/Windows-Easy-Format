@@ -1,0 +1,642 @@
+{
+  "meta": {
+    "veritabaniAdi": "Windows Kurulum Gereksinimleri Veritabani",
+    "surum": "1.0",
+    "guncellemeTarihi": "2026-12-26",
+    "kaynak": "Microsoft resmi Windows / Windows Server sistem gereksinimleri dokumanlari",
+    "amac": "Format araci oncesi hedef Windows surumunun makinede calisip calismadigini otomatik denetlemek",
+    "kullanim": "PowerShell: $db = Get-Content gereksinimler.json -Raw -Encoding UTF8 | ConvertFrom-Json"
+  },
+
+  "genelKurulumKurallari": {
+    "winpeUyumlulugu": {
+      "aciklama": "boot.wim (WinPE) surumu, kurulacak Windows surumuyle uyumlu olmalidir.",
+      "kurallar": [
+        "Windows 11 24H2+ icin WinPE 11 24H2+ (SSE4.2 destekli cekirdek) gerekir.",
+        "Windows 10 icin WinPE 10 (10.0.x) gerekir.",
+        "Windows 8.1 icin WinPE 5.0, Windows 8 icin WinPE 4.0 gerekir.",
+        "Windows 7 icin WinPE 3.0 gerekir (Win10/11 WinPE'si Win7 kurulumunu desteklemez).",
+        "x64 WinPE, x86 islemciye boot edilemez; ARM64 cihazda x64 WinPE calismaz (ARM64 WinPE gerekir).",
+        "Secure Boot aciksa boot.wim Microsoft imzali olmalidir."
+      ]
+    },
+    "bcdRamdiskKurallari": {
+      "aciklama": "EasyBCD / bcdedit ile boot.wim eklerken uyulmasi gereken kurallar.",
+      "kurallar": [
+        "UEFI sistemlerde BCD saklamak icin EFI System Partition (ESP) gerekir; bcdedit /store ile ESP uzerindeki BCD duzenlenir.",
+        "Legacy BIOS sistemlerde BCD, Sistem Ayrilmis (System Reserved / Active) bolumunde tutulur.",
+        "UEFI + Secure Boot acikken imzasiz veya eski WinPE ramdisk girisi reddedilir.",
+        "BitLocker aciksa BCD degisikligi oncesi 'manage-bde -protectors -disable C:' veya kurtarma anahtari hazir olmalidir; aksi halde sonraki aciliste kurtarma ekrani cikar.",
+        "Mevcut bir WinPE ramdisk girisi varsa once silinmeli (/delete), yoksa cakisma olur."
+      ]
+    },
+    "isoHazirlikAlani": {
+      "aciklama": "ISO C: surucusune indirilir, bootable hale getirmek icin C: uzerinden ek bir bolum ayrilir. Bu nedenle mevcut C: bos alani hem ISO hem ek bolum icin yeterli olmalidir.",
+      "isoTahminiGB": 10,
+      "ekBolumGB": 15,
+      "toplamGerekliGB": 25,
+      "not": "Kurulum sirasinda C: bicimlendirilecegi icin isletim sistemi minimumu (orn. Windows 11 icin 64 GB) C: bolumunun toplam kapasitesine karsi kontrol edilir; bu alan ise indirme oncesi mevcut bos alana karsi kontrol edilir."
+    },
+    "partisyonSemalari": {
+      "UEFI": {
+        "tablo": "GPT",
+        "bolumler": [
+          "EFI System Partition (ESP): 100-300 MB, FAT32, EFI boot bayragi",
+          "Microsoft Reserved Partition (MSR): 16 MB",
+          "Windows Recovery Environment (WinRE): 300-750 MB",
+          "Windows (NTFS): kalan alan"
+        ]
+      },
+      "Legacy_BIOS": {
+        "tablo": "MBR",
+        "bolumler": [
+          "System Reserved / Active: 100-350 MB (BitLocker + BCD)",
+          "Windows (NTFS): kalan alan"
+        ]
+      }
+    },
+    "destekDurumuNotu": {
+      "Windows 11": "Aktif destek (Home/Pro: 24 ay, Enterprise/Education/LTSC: 36 ay / LTSC 10 yil).",
+      "Windows 10": "Ana destek 14 Ekim 2025'te sona erdi; ESU (Uzatilmis Guvenlik Guncellemesi) ile devam eder.",
+      "Windows 8.1": "Destek 10 Ocak 2023'te sona erdi (EOL).",
+      "Windows 8": "Destek 12 Ocak 2016'da sona erdi (EOL).",
+      "Windows 7": "Destek 14 Ocak 2020'de sona erdi (EOL).",
+      "Windows Vista": "Destek 11 Nisan 2017'de sona erdi (EOL).",
+      "Windows XP": "Destek 8 Nisan 2014'te sona erdi (EOL).",
+      "Windows Server 2012 R2": "Destek 10 Ekim 2023'te sona erdi (EOL)."
+    }
+  },
+
+  "isoKaynaklari": {
+    "indirmeKlasoru": "C:\\Windows_Format",
+    "microsoft": {
+      "apiTaban": "https://www.microsoft.com/software-download-connector/api/",
+      "profile": "606624d44113",
+      "sayfalar": {
+        "Windows 11|x64":   { "sayfa": "windows11",      "productEditionId": "3813" },
+        "Windows 11|ARM64": { "sayfa": "windows11arm64",  "productEditionId": "3816" },
+        "Windows 10|x64":   { "sayfa": "windows10ISO",    "productEditionId": "2618" },
+        "Windows 10|x86":   { "sayfa": "windows10ISO",    "productEditionId": "2618" }
+      },
+      "evalCenter": {
+        "taban": "https://go.microsoft.com/fwlink/",
+        "diller": {
+          "en-US": { "clcid": "0x409", "culture": "en-us", "country": "US", "linkid2025": "2345730" },
+          "zh-CN": { "clcid": "0x804", "culture": "zh-cn", "country": "CN", "linkid2025": "2345732" },
+          "fr-FR": { "clcid": "0x40c", "culture": "fr-fr", "country": "FR", "linkid2025": "2345733" },
+          "de-DE": { "clcid": "0x407", "culture": "de-de", "country": "DE", "linkid2025": "2345827" },
+          "it-IT": { "clcid": "0x410", "culture": "it-it", "country": "IT", "linkid2025": "2345927" },
+          "ja-JP": { "clcid": "0x411", "culture": "ja-jp", "country": "JP", "linkid2025": "2345828" },
+          "ru-RU": { "clcid": "0x419", "culture": "ru-ru", "country": "RU", "linkid2025": "2345829" },
+          "es-ES": { "clcid": "0x40a", "culture": "es-es", "country": "ES", "linkid2025": "2345734" }
+        },
+        "sayfalar": {
+          "2025": { "linkid": "2345730", "yol": "?" },
+          "2022": { "linkid": "2195280", "yol": "p/?" },
+          "2019": { "linkid": "2195167", "yol": "p/?" },
+          "2016": { "linkid": "2195174", "yol": "p/?" }
+        },
+        "not": "Windows Server 2016/2019/2022/2025 Evaluation Center 180 gunluk degerlendirme ISO (go.microsoft.com/fwlink -> imzali Microsoft CDN). Turkce ISO yoktur, en-US kullanilir."
+      },
+      "not": "Windows 11/10 resmi ISO API + Windows Server 2016-2025 Evaluation Center dogrudan fwlink baglantilari."
+    },
+    "massgrave": {
+      "anaSayfa": "https://massgrave.dev/genuine-installation-media",
+      "sayfalar": {
+        "Windows 11": "https://massgrave.dev/windows_11_links",
+        "Windows 10": "https://massgrave.dev/windows_10_links",
+        "Windows Server": "https://massgrave.dev/windows-server-links",
+        "Windows 11 LTSC": "https://massgrave.dev/windows_ltsc_links",
+        "Windows 10 LTSC": "https://massgrave.dev/windows_ltsc_links",
+        "Windows ARM64": "https://massgrave.dev/windows_arm_links",
+        "Windows 8.1": "https://massgrave.dev/windows_8.1_links",
+        "Windows 8": "https://massgrave.dev/windows_8_links",
+        "Windows 7": "https://massgrave.dev/windows_7_links",
+        "Windows Vista": "https://massgrave.dev/windows_vista__links",
+        "Windows XP": "https://massgrave.dev/windows_xp_links"
+      },
+      "not": "Microsoft orijinal ISO dosyalarinin birebir aynasi (SHA-256 ile dogrulanabilir). zerofs.link ve dogrudan Microsoft CDN hizli; buzzheavier.com gizli Chrome ile indirilir."
+    },
+    "osclick": {
+      "anaSayfa": "https://os.click/en",
+      "not": "3253 resmi Microsoft ISO katalogu (Win 7/8/8.1/10/11, tum diller). Dosya teslimi Cloudflare korumali oldugu icin gizli Chrome ile indirilir; Windows Server yok."
+    }
+  },
+
+  "aileler": {
+
+    "Windows 11": {
+      "destekDurumu": "Aktif",
+      "mimari": ["x64", "ARM64"],
+      "edisyonler": [
+        "Home", "Home Single Language", "Pro", "Pro Education", "Pro for Workstations",
+        "Enterprise", "Education", "Enterprise LTSC 2024", "IoT Enterprise",
+        "IoT Enterprise LTSC 2024", "SE"
+      ],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.0,
+          "minimumCekirdek": 2,
+          "mimari": "64-bit (x64 veya ARM64)",
+          "desteklenenIslemciler": [
+            "Intel: 8. nesil Core ve uzeri (Core X serisi ve Xeon 6. nesil / 7. nesil bazi modeller istisna)",
+            "AMD: Ryzen 2000 serisi (Zen+) ve uzeri, EPYC 2. nesil ve uzeri (bazi 1. nesil EPYC istisna)",
+            "Qualcomm: Snapdragon 850, 7c, 8c, 8cx, 8cx Gen 2/3, Microsoft SQ1/SQ2/SQ3, Snapdragon X Elite / X Plus"
+          ],
+          "ozelKomutSetiGereksinimleri_24H2": [
+            "SSE4.2 (zorunlu - 24H2 itibariyle eski islemcileri engeller)",
+            "POPCNT",
+            "CMPXCHG16B",
+            "LAHF/SAHF",
+            "PrefetchW",
+            "NX bit (DEP)"
+          ],
+          "kontrol": "(Get-CimInstance Win32_Processor) | Select-Object Name, NumberOfCores, MaxClockSpeed"
+        },
+        "ram": {
+          "zorunlu": true,
+          "minimumGB": 8,
+          "onerilenGB": 16,
+          "not": "Microsoft resmi minimum 4 GB'dir; ancak kararlilik icin bu aracta 8 GB minimum, 16 GB onerilen olarak ayarlanmistir. 32-bit desteklenmez.",
+          "kontrol": "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)"
+        },
+        "depolama": {
+          "zorunlu": true,
+          "minimumGB": 64,
+          "onerilenGB": 128,
+          "tur": "SSD zorunlu (24H2 ve uzeri resmi belgede 'SSD required'; erken surumlerde 'SSD recommended')",
+          "not": "Kurulum sonrasi guncellemeler, WinRE ve geçici dosyalar icin ekstra bos alan gerekir.",
+          "kontrol": "Get-PSDrive C | Select-Object Free"
+        },
+        "tpm": {
+          "zorunlu": true,
+          "surum": "2.0",
+          "not": "TPM 2.0 zorunludur. TPM 1.2 veya TPM'siz kurulum resmi olarak desteklenmez (bypass yontemleri garanti/uyumluluk disidir).",
+          "kontrol": "Get-Tpm | Select-Object TpmPresent, TpmReady, TpmVersion"
+        },
+        "secureBoot": {
+          "zorunlu": true,
+          "not": "Secure Boot acik olmalidir (UEFI ile birlikte).",
+          "kontrol": "Confirm-SecureBootUEFI"
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "UEFI",
+          "minimumSurum": "UEFI 2.3.1+",
+          "csm": "CSM (Legacy uyumluluk modu) kapali olmalidir",
+          "partisyonTablosu": "GPT",
+          "kontrol": "$env:firmware_type  # 'UEFI' olmali"
+        },
+        "gpu": {
+          "zorunlu": true,
+          "minimum": "DirectX 12 veya uzeri",
+          "surucu": "WDDM 2.0 veya uzeri surucu",
+          "not": "Dahili/entegre GPU yeterlidir; ayri ekran karti zorunlu degildir.",
+          "kontrol": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion"
+        },
+        "ekran": {
+          "zorunlu": true,
+          "minimumBoyutInch": 9,
+          "minimumCozunurluk": "1366 x 768 (720p)",
+          "renkDerinligi": "8 bit",
+          "not": "Coklu monitor desteklenir."
+        },
+        "ag": {
+          "zorunlu": true,
+          "not": "Kurulum sirasinda internet baglantisi gerekir (guncelleme + hesap). Home'da Microsoft Hesabi ve internet zorunludur; Pro/Enterprise/Education'da yerel hesap ('Domain join instead') secilebilir.",
+          "wifi": "Wi-Fi 6 (802.11ax) destekli adaptor, WPA3 - bazi cihaz sertifikasyonlari icin istenir"
+        },
+        "diger": [
+          "Internet baglantisi ve Microsoft hesabi (Home icin zorunlu)",
+          "UEFI Secure Boot + TPM 2.0 birlikte zorunlu",
+          "64-bit islemci ve UEFI olmadan resmi kurulum yapilamaz",
+          "Windows 11 LTSC surumleriVolume Licensing (Toplu Lisans) ile gelir, perakende anahtar kabul etmez",
+          "Windows Update icin internet ve yeterli sistem bolumu gerekir"
+        ]
+      },
+      "edisyonOzel": {
+        "Home": { "not": "Microsoft hesabi + internet zorunlu; Domain Join, BitLocker, Hyper-V, Group Policy yok." },
+        "Pro": { "not": "BitLocker, Hyper-V, Domain Join, Group Policy, Windows Hello for Business destekler; yerel hesap secilebilir." },
+        "Pro Education": { "not": "Egitim kurumlari icin Pro + okul yonetim özellikleri." },
+        "Pro for Workstations": { "not": "Yuksek performans: ReFS, SMB Direct, NVMe/NVDIMM, 4 soket / 64 cekirdek / 6 TB RAM destegi." },
+        "Enterprise": { "not": "Toplu lisans; AppLocker, Credential Guard, DirectAccess, 36 ay destek." },
+        "Education": { "not": "Toplu lisans; Enterprise özellikleri + egitim odakli." },
+        "Enterprise LTSC 2024": { "not": "10 yil destek, ozellik guncellemesi yok; yalnizca Toplu Lisans; Edge/IoT odakli, Cortana/Store yok. Temel donanim ayni (4 GB / 64 GB / TPM 2.0 / UEFI / Secure Boot)." },
+        "IoT Enterprise": { "not": "Gomulu/cihaz senaryolari; Lockdown, 10 yil veya 5 yil destek." },
+        "IoT Enterprise LTSC 2024": { "not": "10 yil destek, gecikmeli guncelleme kanali; TPM 2.0 + Secure Boot + UEFI zorunlu; 8 GB / 64 GB minimum, 16 GB RAM / 256 GB SSD onerilen." },
+        "SE": {
+          "not": "Egitim odakli, yalnizca yetkili OEM cihazlarda (Azure AD Join + Intune yonetimi zorunlu).",
+          "ekGereksinim": "8 GB RAM minimum, 64 GB depolama, ARM veya x64, bulut yonetim zorunlu; kullanici uygulama yukleyemez, Microsoft Store sinirli."
+        }
+      }
+    },
+
+    "Windows 10": {
+      "destekDurumu": "Ana destek sona erdi (ESU ile devam)",
+      "mimari": ["x86", "x64", "ARM64"],
+      "edisyonler": [
+        "Home", "Home Single Language", "Pro", "Pro Education", "Pro for Workstations",
+        "Enterprise", "Education", "Enterprise LTSC 2021", "IoT Enterprise",
+        "IoT Enterprise LTSC 2021"
+      ],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.0,
+          "mimari": "32-bit (x86) veya 64-bit (x64); ARM64 ayri imaj",
+          "komutSeti": ["PAE", "NX bit (DEP)", "SSE2"],
+          "not": "Windows 10 22H2 son 32-bit destekleyen surumdur; 24H2 ve uzeri 32-bit yoktur.",
+          "kontrol": "(Get-CimInstance Win32_Processor) | Select-Object Name, AddressWidth"
+        },
+        "ram": {
+          "zorunlu": true,
+          "minimumGB_x86": 1,
+          "minimumGB_x64": 2,
+          "onerilenGB": 4,
+          "not": "Enterprise/Education 64-bit icin 4 GB onerilir; coklu gorev icin 8 GB.",
+          "kontrol": "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)"
+        },
+        "depolama": {
+          "zorunlu": true,
+          "minimumGB_x86": 16,
+          "minimumGB_x64": 20,
+          "onerilenGB": 64,
+          "tur": "HDD veya SSD (SSD onerilir)",
+          "not": "Windows Update ve gecici dosyalar icin ek bos alan gerekir.",
+          "kontrol": "Get-PSDrive C | Select-Object Free"
+        },
+        "tpm": {
+          "zorunlu": false,
+          "surum": "1.2 veya 2.0 (opsiyonel)",
+          "not": "Kurulum icin zorunlu degildir. BitLocker, Windows Hello ve bazı kurumsal guvenlik ozellikleri icin TPM 1.2+ / 2.0 gerekir.",
+          "kontrol": "Get-Tpm | Select-Object TpmPresent, TpmReady, TpmVersion"
+        },
+        "secureBoot": {
+          "zorunlu": false,
+          "not": "Kurulum icin zorunlu degildir; UEFI + Secure Boot önerilir ve bazı kurumsal ozellikler (Device Guard, VBS) icin gerekir.",
+          "kontrol": "Confirm-SecureBootUEFI"
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "Legacy BIOS veya UEFI",
+          "partisyonTablosu": "MBR (Legacy) veya GPT (UEFI)",
+          "not": "UEFI kullanilacaksa CSM kapali ve GPT bolumleme onerilir.",
+          "kontrol": "$env:firmware_type"
+        },
+        "gpu": {
+          "zorunlu": true,
+          "minimum": "DirectX 9 veya uzeri",
+          "surucu": "WDDM 1.0 veya uzeri",
+          "not": "DirectX 12 / WDDM 2.0desteklenir ancak zorunlu degildir.",
+          "kontrol": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion"
+        },
+        "ekran": {
+          "zorunlu": true,
+          "minimumCozunurluk": "800 x 600",
+          "onerilenCozunurluk": "1024 x 768",
+          "renkDerinligi": "32-bit renk onerilir"
+        },
+        "ag": {
+          "zorunlu": false,
+          "not": "Kurulum icin internet sart degildir; Windows Update, hesap ve lisans aktivasyonu icin gerekir."
+        },
+        "diger": [
+          "Home'da Domain Join, BitLocker, Hyper-V, Group Policy yok",
+          "22H2 itibariyle 32-bit son surumdur",
+          "ESU (Uzatilmis Guvenlik Guncellemesi) veya yeni lisans gerekir",
+          "TPM/Secure Boot zorunlu olmadigi icin BIOS/UEFI kisitlamasi yok"
+        ]
+      },
+      "edisyonOzel": {
+        "Home": { "not": "Microsoft hesabi veya yerel hesap; BitLocker/Domain/Hyper-V yok." },
+        "Pro": { "not": "BitLocker, Hyper-V, Domain Join, Group Policy." },
+        "Pro Education": { "not": "Egitim yonetim ozellikleri." },
+        "Pro for Workstations": { "not": "ReFS, SMB Direct, NVMe/NVDIMM, yuksek cekirdek/RAM destegi." },
+        "Enterprise": { "not": "Toplu lisans, AppLocker, Credential Guard, DirectAccess." },
+        "Education": { "not": "Toplu lisans, egitim ozellikleri." },
+        "Enterprise LTSC 2021": {
+          "not": "5 yil destek, ozellik guncellemesi yok; yalnizca Toplu Lisans.",
+          "ekGereksinim": "4 GB RAM minimum, 32 GB depolama minimum, x64 only, UEFI/Secure Boot opsiyonel."
+        },
+        "IoT Enterprise": { "not": " Gomulu cihaz senaryolari, 10 yil destek." },
+        "IoT Enterprise LTSC 2021": {
+          "not": "10 yil destek, gecikmeli guncelleme; TPM 2.0 + Secure Boot + UEFI onerilir/zorunlu senaryolar var.",
+          "ekGereksinim": "4 GB RAM / 32 GB depolama minimum, x64, TPM 2.0 (BitLocker/VBS icin)."
+        },
+        "Team": { "not": "Is birligi odakli, sadece Windows 10 ile sinirli." }
+      }
+    },
+
+    "Windows 8.1": {
+      "destekDurumu": "EOL (10 Ocak 2023)",
+      "mimari": ["x86", "x64"],
+      "edisyonler": ["Home", "Home Single Language", "Pro", "Enterprise"],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.0,
+          "komutSeti": ["PAE", "NX bit", "SSE2"],
+          "kontrol": "(Get-CimInstance Win32_Processor) | Select-Object Name"
+        },
+        "ram": {
+          "zorunlu": true,
+          "minimumGB_x86": 1,
+          "minimumGB_x64": 2,
+          "onerilenGB": 4
+        },
+        "depolama": {
+          "zorunlu": true,
+          "minimumGB_x86": 16,
+          "minimumGB_x64": 20,
+          "onerilenGB": 40
+        },
+        "tpm": {
+          "zorunlu": false,
+          "surum": "1.2+ (BitLocker icin opsiyonel)",
+          "not": "Kurulum icin gerekmez."
+        },
+        "secureBoot": {
+          "zorunlu": false,
+          "not": "Windows 8.1 UEFI Secure Boot'u destekler; acik veya kapali olabilir. UEFI + Secure Boot icin imzali boot gerekir."
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "Legacy BIOS veya UEFI",
+          "partisyonTablosu": "MBR veya GPT",
+          "not": "UEFI 2.0+ önerilir."
+        },
+        "gpu": {
+          "zorunlu": true,
+          "minimum": "DirectX 9 veya uzeri",
+          "surucu": "WDDM 1.0+",
+          "not": "Windows 8.1 icin WDDM 1.2+ surucu önerilir."
+        },
+        "ekran": {
+          "zorunlu": true,
+          "minimumCozunurluk": "1024 x 768",
+          "renkDerinligi": "32-bit"
+        },
+        "ag": { "zorunlu": false, "not": "Internet baglantisi kurulum icin sart degildir." },
+        "diger": [
+          "Destek suresi dolmustur (EOL) - guvenlik guncellemesi yok",
+          "Modern donanimlarda (Intel 7.+ / AMD Zen 2+) surucu ve USB 3.x / NVMe kurulum sorunu yaslanabilir",
+          "WinPE 5.0 ile kurulum uyumludur"
+        ]
+      },
+      "edisyonOzel": {
+        "Home": { "not": "BitLocker, Domain Join, Hyper-V yok." },
+        "Pro": { "not": "BitLocker, Hyper-V, Domain Join." },
+        "Enterprise": { "not": "Toplu lisans, DirectAccess, AppLocker, VDI." }
+      }
+    },
+
+    "Windows 8": {
+      "destekDurumu": "EOL (12 Ocak 2016)",
+      "mimari": ["x86", "x64"],
+      "edisyonler": ["Home", "Home Single Language", "Pro", "Enterprise"],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.0,
+          "komutSeti": ["PAE", "NX bit", "SSE2"]
+        },
+        "ram": { "zorunlu": true, "minimumGB_x86": 1, "minimumGB_x64": 2, "onerilenGB": 4 },
+        "depolama": { "zorunlu": true, "minimumGB_x86": 16, "minimumGB_x64": 20 },
+        "tpm": { "zorunlu": false, "surum": "1.2+ (opsiyonel)" },
+        "secureBoot": {
+          "zorunlu": false,
+          "not": "UEFI Secure Boot Windows 8 ile tanitildi. OEM sertifikali cihazlarda Secure Boot acik gelebilir; UEFI 2.0 + imzali boot gerekir."
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "Legacy BIOS veya UEFI",
+          "partisyonTablosu": "MBR veya GPT"
+        },
+        "gpu": { "zorunlu": true, "minimum": "DirectX 9", "surucu": "WDDM 1.0+" },
+        "ekran": { "zorunlu": true, "minimumCozunurluk": "1024 x 768" },
+        "ag": { "zorunlu": false },
+        "diger": [
+          "Destek suresi dolmustur (EOL)",
+          "WinPE 4.0 ile kurulum uyumludur",
+          "Modern UEFI/TPM 2.0 cihazlarda surucu uyumsuzlugu olabilir"
+        ]
+      },
+      "edisyonOzel": {
+        "Home": { "not": "BitLocker/Domain yok." },
+        "Pro": { "not": "BitLocker, Hyper-V, Domain Join." },
+        "Enterprise": { "not": "Toplu lisans, DirectAccess." }
+      }
+    },
+
+    "Windows 7": {
+      "destekDurumu": "EOL (14 Ocak 2020)",
+      "mimari": ["x86", "x64"],
+      "edisyonler": ["Starter", "Home Basic", "Home Premium", "Professional", "Enterprise", "Ultimate"],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.0,
+          "mimari": "x86 veya x64",
+          "komutSeti_x86": ["PAE", "NX bit", "SSE2"],
+          "komutSeti_x64_zorunlu": [
+            "PAE",
+            "NX bit (DEP)",
+            "SSE2",
+            "SSE 4.2",
+            "POPCNT",
+            "CMPXCHG16B"
+          ],
+          "not": "x64 icin program PAE, NX, SSE2, SSE4.2, POPCNT ve CMPXCHG16B ozelliklerini denetler; eksikse kurulumda 'This CPU is not supported' hatasi alinabilir. (AES-NI, LAHF/SAHF ve PrefetchW Windows olcum API'sinde yer almadigi icin listeden cikarildi.)",
+          "kontrol": "(Get-CimInstance Win32_Processor) | Select-Object Name, AddressWidth"
+        },
+        "ram": {
+          "zorunlu": true,
+          "minimumGB_x86": 1,
+          "minimumGB_x64": 2,
+          "onerilenGB": 4,
+          "edisyonSinirlari": {
+            "Starter_x86": "2 GB",
+            "Home_Basic_x86": "8 GB",
+            "Home_Premium_x64": "16 GB",
+            "Professional_x64": "192 GB",
+            "Enterprise_x64": "192 GB",
+            "Ultimate_x64": "192 GB"
+          }
+        },
+        "depolama": { "zorunlu": true, "minimumGB_x86": 16, "minimumGB_x64": 20, "onerilenGB": 40 },
+        "tpm": {
+          "zorunlu": false,
+          "surum": "1.2 (BitLocker icin opsiyonel)",
+          "not": "BitLocker yalnizca Professional/Enterprise/Ultimate edisyonlarinda var."
+        },
+        "secureBoot": {
+          "zorunlu": false,
+          "not": "Windows 7 Secure Boot'u desteklemez. UEFI + Secure Boot acik cihazda kurulum/bootsorunu yasanabilir."
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "Legacy BIOS (ACPI, APM 1.2+)",
+          "uefiDestegi": "Sinirli / resmi tam destek yok",
+          "partisyonTablosu": "MBR (onerilen)",
+          "not": "UEFI'de yalnizca CSM (Legacy uyumluluk) modunda ve sinirli cihazlarda calisir; UEFI + GPT + CSM kapali kurulum resmi desteklenmez. Bu nedenle EasyBCD/boot.wim yontemi icin en sorunlu ailedir.",
+          "kontrol": "$env:firmware_type  # 'Legacy' olmali"
+        },
+        "gpu": {
+          "zorunlu": true,
+          "minimum": "DirectX 9 veya uzeri",
+          "surucu": "WDDM 1.0 veya uzeri (XDDM desteklenmez)",
+          "not": "Aero arayuzu icin Shader Model 2.0 + 128 MB VRAM."
+        },
+        "ekran": { "zorunlu": true, "minimumCozunurluk": "1024 x 768", "renkDerinligi": "32-bit" },
+        "ag": { "zorunlu": false },
+        "diger": [
+          "Destek suresi dolmustur (EOL) - guvenlik aciklari yamalanmiyor",
+          "USB 3.0 / NVMe / Ryzen / Intel 7.+ nesil icin surucu yoktur (kurulumda 'Missing CD/DVD drive device driver' hatasi olabilir)",
+          "WinPE 3.0 gerekir; Win10/11 WinPE'si Win7 kurulumunu desteklemez",
+          "UEFI + Secure Boot acik modern makinelerdeLegacy CSM kapaliysa boot edilemez"
+        ]
+      },
+      "edisyonOzel": {
+        "Starter": { "not": "32-bit only, 2 GB RAM limiti, 3 uygulama siniri, maksimum 160 GB disk, yerel ag paylasimi yok." },
+        "Home Basic": { "not": "32-bit / 64-bit, Aero sinirli, BitLocker/Domain yok." },
+        "Home Premium": { "not": "x64'te 16 GB RAM limiti, Media Center var, BitLocker/Domain yok." },
+        "Professional": { "not": "BitLocker, Domain Join, Group Policy, Windows XP Mode." },
+        "Enterprise": { "not": "Toplu lisans, BitLocker To Go, AppLocker, DirectAccess, BranchCache." },
+        "Ultimate": { "not": "Perakende en ust edisyon, Enterprise özellikleri + Media Center." }
+      }
+    },
+
+    "Windows Vista": {
+      "destekDurumu": "EOL (11 Nisan 2017)",
+      "mimari": ["x86", "x64"],
+      "edisyonlar": ["Home Basic", "Home Premium", "Business", "Ultimate", "Enterprise"],
+      "ortakGereksinimler": {
+        "islemci": { "zorunlu": true, "minimumSaatHiziGHz": 0.8, "mimari": "x86 veya x64", "komutSeti": ["PAE", "NX bit", "SSE2"] },
+        "ram": { "zorunlu": true, "minimumGB_x86": 1, "minimumGB_x64": 1, "onerilenGB": 2 },
+        "depolama": { "zorunlu": true, "minimumGB": 15, "onerilenGB": 40 },
+        "tpm": { "zorunlu": false, "surum": "1.2 (opsiyonel)" },
+        "secureBoot": { "zorunlu": false },
+        "firmware": { "zorunlu": true, "tur": "Legacy BIOS veya UEFI", "partisyonTablosu": "MBR veya GPT" },
+        "gpu": { "zorunlu": true, "minimum": "DirectX 9", "surucu": "WDDM 1.0" },
+        "ekran": { "zorunlu": true, "minimumCozunurluk": "800 x 600" },
+        "ag": { "zorunlu": false },
+        "diger": ["Destek suresi dolmustur (EOL)", "WinPE 2.0 ile kurulum uyumludur"]
+      },
+      "edisyonOzel": {
+        "Home Basic": { "not": "Temel edisyon; Aero ve BitLocker yok." },
+        "Home Premium": { "not": "Media Center var; BitLocker/Domain yok." },
+        "Business": { "not": "Kurumsal edisyon; BitLocker/Domain var." },
+        "Ultimate": { "not": "Perakende en ust edisyon." },
+        "Enterprise": { "not": "Toplu lisans." }
+      }
+    },
+
+    "Windows XP": {
+      "destekDurumu": "EOL (8 Nisan 2014)",
+      "mimari": ["x86", "x64"],
+      "edisyonlar": ["Professional", "Home Edition"],
+      "ortakGereksinimler": {
+        "islemci": { "zorunlu": true, "mimari": "x86 veya x64", "komutSeti": ["PAE", "NX bit", "SSE2"] },
+        "ram": { "zorunlu": true, "minimumGB": 0.5, "onerilenGB": 2 },
+        "depolama": { "zorunlu": true, "minimumGB": 2, "onerilenGB": 10 },
+        "tpm": { "zorunlu": false },
+        "secureBoot": { "zorunlu": false },
+        "firmware": { "zorunlu": true, "tur": "Legacy BIOS", "partisyonTablosu": "MBR" },
+        "gpu": { "zorunlu": true, "minimum": "DirectX 9" },
+        "ekran": { "zorunlu": true, "minimumCozunurluk": "800 x 600" },
+        "ag": { "zorunlu": false },
+        "diger": ["Destek suresi dolmustur (EOL)", "UEFI Secure Boot desteklenmez; Legacy BIOS gerekir", "Modern donanimlarda surucu sorunu yasanabilir"]
+      },
+      "edisyonOzel": {
+        "Professional": { "not": "SP3 (x86) ve SP2 (x64) VL imajlari; 64-bit surum icin 64-bit islemci gerekir." },
+        "Home Edition": { "not": "SP3 x86; yalnizca OS.click katalogunda ayri edisyon olarak bulunur." }
+      }
+    },
+
+    "Windows Server": {
+      "destekDurumu": "Surume gore degisir (2012 R2 EOL, 2025 aktif)",
+      "mimari": ["x64", "x86"],
+      "edisyonler": [
+        "Standard 2025", "Datacenter 2025",
+        "Standard 2022", "Datacenter 2022",
+        "Standard 2019", "Datacenter 2019",
+        "Standard 2016", "Datacenter 2016",
+        "Standard 2012 R2", "Datacenter 2012 R2",
+        "Standard 2008 R2", "Datacenter 2008 R2",
+        "Standard 2008", "Datacenter 2008"
+      ],
+      "ortakGereksinimler": {
+        "islemci": {
+          "zorunlu": true,
+          "minimumSaatHiziGHz": 1.4,
+          "mimari": "64-bit (x64)",
+          "not": "Server Core ve Desktop Experience icin ayni CPU gereksinimi; coklu soket/cekirdek lisans modeline gore sinirlanir.",
+          "kontrol": "(Get-CimInstance Win32_Processor) | Select-Object Name, NumberOfCores"
+        },
+        "ram": {
+          "zorunlu": true,
+          "minimumGB_ServerCore": 2,
+          "minimumGB_DesktopExperience": 4,
+          "onerilenGB": 8,
+          "not": "2012 R2 icin minimum 512 MB'dir; 2022/2025 icin 2 GB (Core) / 4 GB (Desktop Experience).",
+          "kontrol": "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)"
+        },
+        "depolama": {
+          "zorunlu": true,
+          "minimumGB": 32,
+          "onerilenGB": 80,
+          "tur": "SSD onerilir (ozellikle Storage Spaces Direct / ReFS icin zorunlu)",
+          "not": "Windows Server 2025 ' anytime upgrade ' ve yedekleme icin ek alan gerekir."
+        },
+        "tpm": {
+          "zorunlu": false,
+          "surum": "2.0",
+          "not": "Temel kurulum icin zorunlu degildir. Secured-core Server, BitLocker ve VBS/Device Guard icin TPM 2.0 gerekir."
+        },
+        "secureBoot": {
+          "zorunlu": false,
+          "not": "Temel kurulum icin zorunlu degildir; Secured-core Server icin UEFI + Secure Boot + VBS zorunludur."
+        },
+        "firmware": {
+          "zorunlu": true,
+          "tur": "Legacy BIOS veya UEFI (2025/2022 icin UEFI onerilir)",
+          "partisyonTablosu": "MBR veya GPT (UEFI icin GPT + ESP)",
+          "kontrol": "$env:firmware_type"
+        },
+        "gpu": {
+          "zorunlu": true,
+          "minimum": "1024 x 768 grafik karti (Server Core'da GUI yok, sanal/temel adaptor yeterli)",
+          "not": "DirectX 9 / WDDM 1.0+ yeterli."
+        },
+        "ekran": { "zorunlu": true, "minimumCozunurluk": "1024 x 768" },
+        "ag": {
+          "zorunlu": true,
+          "not": "1 GbE veya uzeri ag adaptoru onerilir; AD/DNS/DHCP rollerinde sabit IP gerekir."
+        },
+        "diger": [
+          "x86 (32-bit) desteklenmez",
+          "Server Core varsayilan kurulum secenegi (daha kucuk yuzey alanı, daha az guncelleme)",
+          "Datacenter: sinirsiz VM ve Storage Spaces Direct; Standard: 2 VM + 1 fiziksel sunucu lisansi",
+          "Windows Admin Center veya RSAT ile yonetim onerilir"
+        ]
+      },
+      "surumOzel": {
+        "Standard 2025": { "destekBitis": "2035-10-14", "not": "2 GB (Core) / 4 GB (Desktop Experience) RAM, 32 GB disk; TPM 2.0 Secured-core icin; Hotpatch destegi (Azure Arc ile)." },
+        "Datacenter 2025": { "destekBitis": "2035-10-14", "not": "Sinirsiz VM, NVMe/Storage Spaces Direct, Secured-core destegi; donanim ayni." },
+        "Standard 2022": { "destekBitis": "2031-10-12", "not": "2 GB / 4 GB RAM, 32 GB disk; UEFI + Secure Boot onerilir." },
+        "Datacenter 2022": { "destekBitis": "2031-10-12", "not": "Sinirsiz VM, Storage Spaces Direct." },
+        "Standard 2019": { "destekBitis": "2029-01-09", "not": "2 GB (Core) / 4 GB (Desktop) RAM, 32 GB disk; Legacy veya UEFI." },
+        "Datacenter 2019": { "destekBitis": "2029-01-09", "not": "Sinirsiz VM." },
+        "Standard 2016": { "destekBitis": "2027-10-12", "not": "512 MB (Core) / 4 GB (Desktop) RAM, 32 GB disk; Legacy veya UEFI." },
+        "Datacenter 2016": { "destekBitis": "2027-10-12", "not": "Sinirsiz VM, Nano Server destegi." },
+        "Standard 2012 R2": { "destekBitis": "2023-10-10 (EOL)", "not": "512 MB RAM, 32 GB disk, 1.4 GHz x64; UEFI veya Legacy; destek bitmis." },
+        "Datacenter 2012 R2": { "destekBitis": "2023-10-10 (EOL)", "not": "Sinirsiz VM; destek bitmis." },
+        "Standard 2008 R2": { "destekBitis": "2020-01-14 (EOL)", "not": "SP1 VL x64 DVD; destek bitmis." },
+        "Datacenter 2008 R2": { "destekBitis": "2020-01-14 (EOL)", "not": "SP1 VL x64 DVD; destek bitmis." },
+        "Standard 2008": { "destekBitis": "2020-01-14 (EOL)", "not": "SP2 x86/x64 DVD; destek bitmis." },
+        "Datacenter 2008": { "destekBitis": "2020-01-14 (EOL)", "not": "SP2 x86/x64 DVD; destek bitmis." }
+      }
+    }
+  }
+}
