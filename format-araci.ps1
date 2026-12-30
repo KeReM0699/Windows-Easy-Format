@@ -6523,30 +6523,35 @@ function FormatToolBcdTemizle {
     if (-not $g) { $g = '{7f9a2c31-5e0d-4b8e-9c6a-1d2f3a4b5c6d}' }
     try {
         $mevcut = (& $be /enum $g 2>&1 | Out-String)
-        if ($LASTEXITCODE -ne 0) {
-            $tum = (& $be /enum 2>&1 | Out-String)
-            if ($LASTEXITCODE -ne 0 -or $tum -match [regex]::Escape($g)) {
-                $sonuc.Success = $false
-                $sonuc.Error = 'BCD store could not be read.'
+        $kod = $LASTEXITCODE
+        $bizim = $false
+        if ($kod -eq 0) {
+            foreach ($a in @($Aciklamalar)) {
+                if ($a -and ($mevcut -match ('(?m)^\s*description\s+' + [regex]::Escape(([string]$a).Trim()) + '\s*$'))) { $bizim = $true; break }
             }
+            if (-not $bizim -and $mevcut -match 'ramdisk=') { $bizim = $true }
+            if ($mevcut -notmatch 'ramdisk=') { $bizim = $false }
+        }
+        if ($bizim) {
+            $sonuc.EntryFound = $true
+            & $be /delete $g /f 2>&1 | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "bcdedit code $LASTEXITCODE" }
+            & $be /default '{current}' 2>&1 | Out-Null
+            & $be /timeout 0 2>&1 | Out-Null
+            & $be /set '{bootmgr}' displaybootmenu no 2>&1 | Out-Null
             return $sonuc
         }
-        $bizim = $false
-        foreach ($a in @($Aciklamalar)) {
-            if ($a -and ($mevcut -match ('(?m)^\s*description\s+' + [regex]::Escape([string]$a).Trim() + '\s*$'))) { $bizim = $true; break }
+        $tum = (& $be /enum 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) {
+            $sonuc.Success = $false
+            $sonuc.Error = 'BCD store could not be read.'
+            return $sonuc
         }
-        if (-not $bizim -and $mevcut -match 'ramdisk=') { $bizim = $true }
-        if (-not $bizim -or $mevcut -notmatch 'ramdisk=') {
+        if ($tum -match [regex]::Escape($g)) {
             $sonuc.Success = $false
             $sonuc.Error = 'BCD entry verification failed.'
             return $sonuc
         }
-        $sonuc.EntryFound = $true
-        & $be /delete $g /f 2>&1 | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "bcdedit code $LASTEXITCODE" }
-        & $be /default '{current}' 2>&1 | Out-Null
-        & $be /timeout 0 2>&1 | Out-Null
-        & $be /set '{bootmgr}' displaybootmenu no 2>&1 | Out-Null
     } catch {
         $sonuc.Success = $false
         $sonuc.Error = $_.Exception.Message
