@@ -95,7 +95,7 @@ $Diller = @{
         tipYerelHesap    = "Bu seçeneğin çalışması için kurulum sırasında Ağ/İnternet bağlantısının KESİLMESİ GEREKMEKTEDİR!"
         tipHesapOlustur  = "Belirtilen kullanıcı adıyla otomatik olarak yerel bir hesap oluşturur; bu hesapta, bir sonraki oturum açmada değiştirilmesi gerekecek boş bir parola kullanılacaktır."
         tipVmd           = "Intel VMD denetleyicisi için gerekli sürücüyü kurulum imajına ekler; BIOS'ta VMD/RAID açıkken kurulum diskini görebilmek için gereklidir."
-        hesapAdiGecersiz = "Yerel hesap oluşturmak için geçerli bir kullanıcı adı girin.`n`nKullanıcı adı 1-20 karakter olmalıdır; boş olamaz, Administrator, Guest, DefaultAccount gibi ayrılmış adlar kullanılamaz. Geçersiz simgeler otomatik olarak _ ile değiştirilir."
+        hesapAdiGecersiz = "Yerel hesap oluşturmak için geçerli bir kullanıcı adı girin.`n`nKullanıcı adı 1-20 karakter olmalıdır; boş olamaz, Administrator, Guest, DefaultAccount gibi ayrılmış adlar kullanılamaz. Türkçe karakterler (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u) ASCII karşılığına dönüştürülür, geçersiz simgeler _ ile değiştirilir."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD denetleyicisi tespit edildi"
         vmdYok           = "Intel VMD denetleyicisi bulunamadı"
@@ -325,7 +325,7 @@ $Diller = @{
         tipYerelHesap    = "For this option to work, network/Internet MUST be disconnected during installation!"
         tipHesapOlustur  = "Automatically create a local account with the specified user name, using an empty password that will need to be changed on next logon."
         tipVmd           = "Adds the required driver for the Intel VMD controller to the installation image; needed to see the installation disk when VMD/RAID is enabled in BIOS."
-        hesapAdiGecersiz = "Enter a valid username to create a local account.`n`nThe username must be 1-20 characters long; reserved names such as Administrator, Guest or DefaultAccount cannot be used. Invalid characters are automatically replaced with _."
+        hesapAdiGecersiz = "Enter a valid username to create a local account.`n`nThe username must be 1-20 characters long; reserved names such as Administrator, Guest or DefaultAccount cannot be used. Non-ASCII characters are converted to their ASCII equivalents, and invalid characters are replaced with _."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD controller detected"
         vmdYok           = "No Intel VMD controller found"
@@ -555,7 +555,7 @@ $Diller = @{
         tipYerelHesap    = "Damit diese Option funktioniert, MUSS die Netzwerk-/Internetverbindung während der Installation unterbrochen sein!"
         tipHesapOlustur  = "Erstellt automatisch ein lokales Konto mit dem angegebenen Benutzernamen und einem leeren Passwort, das bei der nächsten Anmeldung geändert werden muss."
         tipVmd           = "Fügt den erforderlichen Treiber für den Intel-VMD-Controller zum Installationsimage hinzu; erforderlich, um das Installationslaufwerk zu sehen, wenn VMD/RAID im BIOS aktiviert ist."
-        hesapAdiGecersiz = "Geben Sie einen gültigen Benutzernamen für das lokale Konto ein.`n`nDer Benutzername muss 1-20 Zeichen lang sein; reservierte Namen wie Administrator, Guest oder DefaultAccount können nicht verwendet werden. Ungültige Zeichen werden automatisch durch _ ersetzt."
+        hesapAdiGecersiz = "Geben Sie einen gültigen Benutzernamen für das lokale Konto ein.`n`nDer Benutzername muss 1-20 Zeichen lang sein; reservierte Namen wie Administrator, Guest oder DefaultAccount können nicht verwendet werden. Nicht-ASCII-Zeichen werden in ASCII-Entsprechungen umgewandelt, ungültige Zeichen durch _ ersetzt."
         kVmd             = "VMD"
         vmdBulundu       = "Intel-VMD-Controller erkannt"
         vmdYok           = "Kein Intel-VMD-Controller gefunden"
@@ -785,7 +785,7 @@ $Diller = @{
         tipYerelHesap    = "Pour que cette option fonctionne, vous DEVEZ déconnecter le réseau/Internet pendant l'installation !"
         tipHesapOlustur  = "Crée un compte local automatiquement, pour le nom spécifié, et avec un mot de passe vide qui devra être changé à la prochaine session."
         tipVmd           = "Ajoute le pilote requis pour le contrôleur Intel VMD à l'image d'installation ; nécessaire pour voir le disque d'installation lorsque VMD/RAID est activé dans le BIOS."
-        hesapAdiGecersiz = "Saisissez un nom d'utilisateur valide pour créer un compte local.`n`nLe nom d'utilisateur doit comporter 1 à 20 caractères ; les noms réservés comme Administrator, Guest ou DefaultAccount ne peuvent pas être utilisés. Les caractères invalides sont automatiquement remplacés par _."
+        hesapAdiGecersiz = "Saisissez un nom d'utilisateur valide pour créer un compte local.`n`nLe nom d'utilisateur doit comporter 1 à 20 caractères ; les noms réservés comme Administrator, Guest ou DefaultAccount ne peuvent pas être utilisés. Les caractères non ASCII sont convertis en équivalents ASCII et les caractères invalides remplacés par _."
         kVmd             = "VMD"
         vmdBulundu       = "Contrôleur Intel VMD détecté"
         vmdYok           = "Aucun contrôleur Intel VMD trouvé"
@@ -1015,7 +1015,7 @@ $Diller = @{
         tipYerelHesap    = "Para que esta opción funcione, la red/Internet DEBE estar desconectada durante la instalación."
         tipHesapOlustur  = "Crear automáticamente una cuenta local con el nombre de usuario especificado, utilizando una contraseña vacía que deberá cambiarse en el próximo inicio de sesión."
         tipVmd           = "Añade el controlador necesario para el controlador Intel VMD a la imagen de instalación; es necesario para ver el disco de instalación cuando VMD/RAID está habilitado en la BIOS."
-        hesapAdiGecersiz = "Introduzca un nombre de usuario válido para crear una cuenta local.`n`nEl nombre de usuario debe tener entre 1 y 20 caracteres; no se pueden usar nombres reservados como Administrator, Guest o DefaultAccount. Los caracteres no válidos se sustituyen automáticamente por _."
+        hesapAdiGecersiz = "Introduzca un nombre de usuario válido para crear una cuenta local.`n`nEl nombre de usuario debe tener entre 1 y 20 caracteres; no se pueden usar nombres reservados como Administrator, Guest o DefaultAccount. Los caracteres no ASCII se convierten a su equivalente ASCII y los no válidos se sustituyen por _."
         kVmd             = "VMD"
         vmdBulundu       = "Controlador Intel VMD detectado"
         vmdYok           = "No se encontró controlador Intel VMD"
@@ -3225,10 +3225,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.11">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.12">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.11" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.12" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3901,7 +3901,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.11"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.12"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6153,10 +6153,33 @@ function VMDSurucuyuIndir {
 }
 
 # --- Kurulum Secenekleri Dosyalari (autounattend registry duzeltmeleri) ---
+function KullaniciAdiAsciiYap {
+    param([string]$ad)
+    if ($null -eq $ad) { return '' }
+    $ozel = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([System.StringComparer]::Ordinal)
+    $ozel.Add('ç','c'); $ozel.Add('Ç','C'); $ozel.Add('ğ','g'); $ozel.Add('Ğ','G'); $ozel.Add('ı','i'); $ozel.Add('İ','I')
+    $ozel.Add('ö','o'); $ozel.Add('Ö','O'); $ozel.Add('ş','s'); $ozel.Add('Ş','S'); $ozel.Add('ü','u'); $ozel.Add('Ü','U')
+    $ozel.Add('â','a'); $ozel.Add('Â','A'); $ozel.Add('î','i'); $ozel.Add('Î','I'); $ozel.Add('û','u'); $ozel.Add('Û','U')
+    $ozel.Add('ß','ss'); $ozel.Add('æ','ae'); $ozel.Add('Æ','AE'); $ozel.Add('œ','oe'); $ozel.Add('Œ','OE'); $ozel.Add('ø','o'); $ozel.Add('Ø','O'); $ozel.Add('đ','d'); $ozel.Add('Đ','D'); $ozel.Add('ł','l'); $ozel.Add('Ł','L')
+    $sb = New-Object System.Text.StringBuilder
+    foreach ($ch in $ad.ToCharArray()) {
+        $s = [string]$ch
+        if ([int]$ch -lt 128) { [void]$sb.Append($s); continue }
+        if ($ozel.ContainsKey($s)) { [void]$sb.Append($ozel[$s]); continue }
+        try { $nf = $s.Normalize([System.Text.NormalizationForm]::FormD) } catch { [void]$sb.Append('_'); continue }
+        foreach ($c2 in $nf.ToCharArray()) {
+            if ([System.Globalization.CharUnicodeInfo]::GetUnicodeCategory($c2) -eq [System.Globalization.UnicodeCategory]::NonSpacingMark) { continue }
+            if ([int]$c2 -lt 128) { [void]$sb.Append($c2) } else { [void]$sb.Append('_') }
+        }
+    }
+    return $sb.ToString()
+}
+
 function KullaniciAdiTemizle {
     param([string]$ad)
     if ($null -eq $ad) { return '' }
-    $t = $ad.Trim()
+    $t = KullaniciAdiAsciiYap $ad
+    $t = $t.Trim()
     $t = [regex]::Replace($t, '[\x00-\x1F\x7F]', '')
     $t = [regex]::Replace($t, '[/\\\[\]:;|=,+*?<>%@&"]', '_')
     $t = $t.Trim()
@@ -6168,9 +6191,10 @@ function KullaniciAdiGecerliMi {
     param([string]$ad)
     if ([string]::IsNullOrWhiteSpace($ad)) { return $false }
     if ($ad.Length -gt 20) { return $false }
+    if ($ad -cmatch '[^\x20-\x7E]') { return $false }
     if ($ad -match '^[\. ]+$') { return $false }
     $yasak = @(
-        'Administrator','Järjestelmänvalvoja','Administrateur','Rendszergazda','Administrador','Administratör',
+        'Administrator','Jarjestelmanvalvoja','Administrateur','Rendszergazda','Administrador',
         'Guest','DefaultAccount','WDAGUtilityAccount','HelpAssistant','KRBTGT','Local','NONE','SYSTEM'
     )
     foreach ($y in $yasak) {
@@ -7715,9 +7739,17 @@ $ChkBypass.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { Gereks
 $ChkBypass.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkYerelHesap.Add_Checked({ KurulumAyarlariniYaz })
 $ChkYerelHesap.Add_Unchecked({ KurulumAyarlariniYaz })
+$TxtKullaniciAdi.Text = KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)
 $ChkHesapOlustur.Add_Checked({ $TxtKullaniciAdi.IsEnabled = $true; KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
 $ChkHesapOlustur.Add_Unchecked({ $TxtKullaniciAdi.IsEnabled = $false; KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
 $TxtKullaniciAdi.Add_TextChanged({ KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
+$TxtKullaniciAdi.Add_LostFocus({
+    $temiz = KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)
+    if ($temiz -ne [string]$TxtKullaniciAdi.Text) {
+        $TxtKullaniciAdi.Text = $temiz
+        $TxtKullaniciAdi.CaretIndex = $TxtKullaniciAdi.Text.Length
+    }
+})
 $ChkVmd.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkVmd.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 
