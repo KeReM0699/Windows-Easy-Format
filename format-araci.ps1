@@ -3225,10 +3225,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.10">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.11">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.10" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.11" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3901,7 +3901,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.10"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.11"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6077,7 +6077,7 @@ function ISOIndirmeyiBaslat {
             $hataDosya = "$($script:IsoParcaDosya).hata"
             if (Test-Path $hataDosya) {
                 $BtnIptal.IsEnabled = $false
-                $BtnHazirla.IsEnabled = $true
+                $BtnHazirla.IsEnabled = (HesapAdiUygunMu)
                 $hataMetni = Get-Content $hataDosya -Raw
                 Remove-Item $hataDosya -Force
                 if (Test-Path $script:IsoParcaDosya) { Remove-Item $script:IsoParcaDosya -Force }
@@ -6105,7 +6105,7 @@ function ISOIndirmeyiBaslat {
                 }
                 if ($tasiHata) {
                     $BtnIptal.IsEnabled = $false
-                    $BtnHazirla.IsEnabled = $true
+                    $BtnHazirla.IsEnabled = (HesapAdiUygunMu)
                     $script:IndirmeDurumKodu = 'iptalEdildi'
                     $TxtIndirmeDurum.Text = $m2.indirmeIptalEdildi
                     $window.Title = $m2.guiBaslik
@@ -6177,6 +6177,24 @@ function KullaniciAdiGecerliMi {
         if ($ad.Equals($y, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
     }
     return $true
+}
+
+function HesapAdiUygunMu {
+    if ($ChkHesapOlustur.IsChecked -ne $true) { return $true }
+    return (KullaniciAdiGecerliMi (KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)))
+}
+
+function HesapAdiUyarisiniGuncelle {
+    if (-not $TxtKullaniciAdi) { return $true }
+    $uygun = HesapAdiUygunMu
+    if ($uygun) {
+        $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderBrushProperty)
+        $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderThicknessProperty)
+    } else {
+        $TxtKullaniciAdi.BorderBrush = $RenkDonusturucu.ConvertFromString('#FB7185')
+        $TxtKullaniciAdi.BorderThickness = [System.Windows.Thickness]::new(1.5)
+    }
+    return $uygun
 }
 
 function KurulumAyarlariniYaz {
@@ -6355,7 +6373,8 @@ function AdimDurumlariniGuncelle {
     } elseif ($adim1Tamam -and $RbOsClick.IsChecked -eq $true) {
         $indirilebilir = ($null -ne (OsClickBaglanti $aileSec $edisyonSec $mimariSec ([string]$ComboISODil.SelectedItem.Tag)))
     }
-    $BtnHazirla.IsEnabled = ($adim1Tamam -and $indirilebilir -and -not $script:IsoJob -and -not $script:HashJob)
+    $hesapAdiUygun = HesapAdiUyarisiniGuncelle
+    $BtnHazirla.IsEnabled = ($adim1Tamam -and $indirilebilir -and $hesapAdiUygun -and -not $script:IsoJob -and -not $script:HashJob)
     if (-not $adim1Tamam -and -not $script:IsoJob -and -not $script:HashJob) {
         $TxtIndirmeDurum.Text = $m.indirmeBekliyor
         $TxtDosya2.Text = ''
@@ -7696,9 +7715,9 @@ $ChkBypass.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { Gereks
 $ChkBypass.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkYerelHesap.Add_Checked({ KurulumAyarlariniYaz })
 $ChkYerelHesap.Add_Unchecked({ KurulumAyarlariniYaz })
-$ChkHesapOlustur.Add_Checked({ $TxtKullaniciAdi.IsEnabled = $true; KurulumAyarlariniYaz })
-$ChkHesapOlustur.Add_Unchecked({ $TxtKullaniciAdi.IsEnabled = $false; KurulumAyarlariniYaz })
-$TxtKullaniciAdi.Add_TextChanged({ KurulumAyarlariniYaz })
+$ChkHesapOlustur.Add_Checked({ $TxtKullaniciAdi.IsEnabled = $true; KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
+$ChkHesapOlustur.Add_Unchecked({ $TxtKullaniciAdi.IsEnabled = $false; KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
+$TxtKullaniciAdi.Add_TextChanged({ KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle } })
 $ChkVmd.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkVmd.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 
@@ -7976,7 +7995,7 @@ $BtnHazirla.Add_Click({
             $TxtSunucu2.Text = ''
             $script:IsoDetay = $null
             $BtnIptal.IsEnabled = $false
-            $BtnHazirla.IsEnabled = $true
+            $BtnHazirla.IsEnabled = (HesapAdiUygunMu)
             $Tab1.IsSelected = $true
         }
     }
