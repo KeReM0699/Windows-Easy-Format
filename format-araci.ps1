@@ -88,8 +88,14 @@ $Diller = @{
         msDilYok         = "Seçilen ISO dili Microsoft resmi listesinde bulunmuyor.`n`nLütfen başka bir dil seçin."
         bolumKurulum     = "KURULUM SEÇENEKLERİ"
         chkAtla          = "TPM / Secure Boot / RAM / CPU gereksinimlerini atla"
-        chkYerelHesap    = "Yerel hesap kullan (çevrimiçi Microsoft hesabı zorunluluğunu kaldır)"
+        chkYerelHesap    = "Çevrimiçi Microsoft hesabı gereksinimini kapat"
+        chkHesapOlustur  = "Belirtilen kullanıcı adıyla yerel hesap oluştur"
         chkVmd           = "VMD sürücüsünü tespit et ve kuruluma dahil et"
+        tipAtla          = "TPM veya daha fazla RAM'iniz olsa bile bu seçeneği etkin bırakmak güvenlidir; çünkü bu seçenek yalnızca kurulum gereksinimlerini atlar ve Windows'un mevcut tüm donanımı kullanmasını engellemez."
+        tipYerelHesap    = "Bu seçeneğin çalışması için kurulum sırasında Ağ/İnternet bağlantısının KESİLMESİ GEREKMEKTEDİR!"
+        tipHesapOlustur  = "Belirtilen kullanıcı adıyla otomatik olarak yerel bir hesap oluşturur; bu hesapta, bir sonraki oturum açmada değiştirilmesi gerekecek boş bir parola kullanılacaktır."
+        tipVmd           = "Intel VMD denetleyicisi için gerekli sürücüyü kurulum imajına ekler; BIOS'ta VMD/RAID açıkken kurulum diskini görebilmek için gereklidir."
+        hesapAdiGecersiz = "Yerel hesap oluşturmak için geçerli bir kullanıcı adı girin.`n`nKullanıcı adı boş olamaz; Administrator, Guest, DefaultAccount gibi ayrılmış adlar kullanılamaz. Geçersiz simgeler otomatik olarak _ ile değiştirilir."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD denetleyicisi tespit edildi"
         vmdYok           = "Intel VMD denetleyicisi bulunamadı"
@@ -312,8 +318,14 @@ $Diller = @{
         msDilYok         = "The selected ISO language is not in Microsoft's official list.`n`nPlease choose another language."
         bolumKurulum     = "INSTALLATION OPTIONS"
         chkAtla          = "Bypass TPM / Secure Boot / RAM / CPU requirements"
-        chkYerelHesap    = "Use local account (remove online Microsoft account requirement)"
+        chkYerelHesap    = "Remove requirement for an online Microsoft account"
+        chkHesapOlustur  = "Create a local account with the specified username"
         chkVmd           = "Detect VMD driver and include it in installation"
+        tipAtla          = "It is safe to leave this option enabled even if you have a TPM or more RAM, as this option only bypasses the setup requirements and does not actually prevent Windows from using all the hardware available."
+        tipYerelHesap    = "For this option to work, network/Internet MUST be disconnected during installation!"
+        tipHesapOlustur  = "Automatically create a local account with the specified user name, using an empty password that will need to be changed on next logon."
+        tipVmd           = "Adds the required driver for the Intel VMD controller to the installation image; needed to see the installation disk when VMD/RAID is enabled in BIOS."
+        hesapAdiGecersiz = "Enter a valid username to create a local account.`n`nThe username cannot be empty; reserved names such as Administrator, Guest or DefaultAccount cannot be used. Invalid characters are automatically replaced with _."
         kVmd             = "VMD"
         vmdBulundu       = "Intel VMD controller detected"
         vmdYok           = "No Intel VMD controller found"
@@ -536,8 +548,14 @@ $Diller = @{
         msDilYok         = "Die gewählte ISO-Sprache ist nicht in der offiziellen Microsoft-Liste.`n`nBitte wählen Sie eine andere Sprache."
         bolumKurulum     = "INSTALLATIONSOPTIONEN"
         chkAtla          = "TPM / Secure Boot / RAM / CPU-Anforderungen umgehen"
-        chkYerelHesap    = "Lokales Konto verwenden (Online-Microsoft-Konto-Pflicht entfernen)"
+        chkYerelHesap    = "Anforderung für ein Online-Microsoft-Konto entfernen"
+        chkHesapOlustur  = "Lokales Konto mit dem angegebenen Benutzernamen erstellen"
         chkVmd           = "VMD-Treiber erkennen und in die Installation einbinden"
+        tipAtla          = "Sie können diese Option aktiviert lassen, auch wenn Sie über ein TPM oder mehr Arbeitsspeicher verfügen, da diese Option lediglich die Installationsanforderungen umgeht und Windows nicht daran hindert, die gesamte verfügbare Hardware zu nutzen."
+        tipYerelHesap    = "Damit diese Option funktioniert, MUSS die Netzwerk-/Internetverbindung während der Installation unterbrochen sein!"
+        tipHesapOlustur  = "Erstellt automatisch ein lokales Konto mit dem angegebenen Benutzernamen und einem leeren Passwort, das bei der nächsten Anmeldung geändert werden muss."
+        tipVmd           = "Fügt den erforderlichen Treiber für den Intel-VMD-Controller zum Installationsimage hinzu; erforderlich, um das Installationslaufwerk zu sehen, wenn VMD/RAID im BIOS aktiviert ist."
+        hesapAdiGecersiz = "Geben Sie einen gültigen Benutzernamen für das lokale Konto ein.`n`nDer Benutzername darf nicht leer sein; reservierte Namen wie Administrator, Guest oder DefaultAccount können nicht verwendet werden. Ungültige Zeichen werden automatisch durch _ ersetzt."
         kVmd             = "VMD"
         vmdBulundu       = "Intel-VMD-Controller erkannt"
         vmdYok           = "Kein Intel-VMD-Controller gefunden"
@@ -760,8 +778,14 @@ $Diller = @{
         msDilYok         = "La langue ISO sélectionnée n'est pas dans la liste officielle Microsoft.`n`nVeuillez choisir une autre langue."
         bolumKurulum     = "OPTIONS D'INSTALLATION"
         chkAtla          = "Ignorer les prérequis TPM / Secure Boot / RAM / CPU"
-        chkYerelHesap    = "Utiliser un compte local (supprimer l'obligation de compte Microsoft en ligne)"
+        chkYerelHesap    = "Supprimer la nécessité d'un compte Microsoft en ligne"
+        chkHesapOlustur  = "Créer un compte local avec le nom d'utilisateur spécifié"
         chkVmd           = "Détecter le pilote VMD et l'inclure dans l'installation"
+        tipAtla          = "Vous pouvez laisser cette option activée même si vous avez une puce TPM ou plus de RAM, car l'option contourne simplement les prérequis du programme d'installation et n'empêche absolument pas Windows d'utiliser toutes ces ressources si disponibles."
+        tipYerelHesap    = "Pour que cette option fonctionne, vous DEVEZ déconnecter le réseau/Internet pendant l'installation !"
+        tipHesapOlustur  = "Crée un compte local automatiquement, pour le nom spécifié, et avec un mot de passe vide qui devra être changé à la prochaine session."
+        tipVmd           = "Ajoute le pilote requis pour le contrôleur Intel VMD à l'image d'installation ; nécessaire pour voir le disque d'installation lorsque VMD/RAID est activé dans le BIOS."
+        hesapAdiGecersiz = "Saisissez un nom d'utilisateur valide pour créer un compte local.`n`nLe nom d'utilisateur ne peut pas être vide ; les noms réservés comme Administrator, Guest ou DefaultAccount ne peuvent pas être utilisés. Les caractères invalides sont automatiquement remplacés par _."
         kVmd             = "VMD"
         vmdBulundu       = "Contrôleur Intel VMD détecté"
         vmdYok           = "Aucun contrôleur Intel VMD trouvé"
@@ -984,8 +1008,14 @@ $Diller = @{
         msDilYok         = "El idioma ISO seleccionado no está en la lista oficial de Microsoft.`n`nElija otro idioma."
         bolumKurulum     = "OPCIONES DE INSTALACIÓN"
         chkAtla          = "Omitir requisitos TPM / Secure Boot / RAM / CPU"
-        chkYerelHesap    = "Usar cuenta local (quitar obligación de cuenta Microsoft en línea)"
+        chkYerelHesap    = "Eliminar el requisito de una cuenta de Microsoft en línea"
+        chkHesapOlustur  = "Crear una cuenta local con el nombre de usuario especificado"
         chkVmd           = "Detectar controlador VMD e incluirlo en la instalación"
+        tipAtla          = "Es seguro dejar esta opción habilitada incluso si tiene un TPM o más memoria RAM, ya que esta opción solo omite los requisitos de instalación y no impide que Windows utilice todo el hardware disponible."
+        tipYerelHesap    = "Para que esta opción funcione, la red/Internet DEBE estar desconectada durante la instalación."
+        tipHesapOlustur  = "Crear automáticamente una cuenta local con el nombre de usuario especificado, utilizando una contraseña vacía que deberá cambiarse en el próximo inicio de sesión."
+        tipVmd           = "Añade el controlador necesario para el controlador Intel VMD a la imagen de instalación; es necesario para ver el disco de instalación cuando VMD/RAID está habilitado en la BIOS."
+        hesapAdiGecersiz = "Introduzca un nombre de usuario válido para crear una cuenta local.`n`nEl nombre de usuario no puede estar vacío; no se pueden usar nombres reservados como Administrator, Guest o DefaultAccount. Los caracteres no válidos se sustituyen automáticamente por _."
         kVmd             = "VMD"
         vmdBulundu       = "Controlador Intel VMD detectado"
         vmdYok           = "No se encontró controlador Intel VMD"
@@ -2542,6 +2572,28 @@ Add-Type -AssemblyName PresentationFramework
             </Setter>
         </Style>
 
+        <!-- ===== TextBox (koyu tema) ===== -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#0D1524"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#30436A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#5EEAD4"/>
+            <Setter Property="SelectionBrush" Value="#2DD4BF"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2DD4BF"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.55"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
         <!-- ===== Sekmeler / Adim gostergesi ===== -->
         <Style TargetType="TabControl">
             <Setter Property="Background" Value="Transparent"/>
@@ -2919,6 +2971,16 @@ Add-Type -AssemblyName PresentationFramework
                                 </StackPanel>
                                 <CheckBox x:Name="ChkBypass" Margin="0,4,0,4"/>
                                 <CheckBox x:Name="ChkYerelHesap" Margin="0,4,0,4"/>
+                                <Grid Margin="0,4,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="ChkHesapOlustur" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TxtKullaniciAdi" Grid.Column="1" Width="160" Height="26"
+                                             Margin="10,0,0,0" VerticalAlignment="Center" MaxLength="128"
+                                             ToolTipService.ShowOnDisabled="True"/>
+                                </Grid>
                                 <CheckBox x:Name="ChkVmd" Margin="0,4,0,4"/>
                             </StackPanel>
                         </Border>
@@ -3163,10 +3225,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.8">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.9">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.8" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.9" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3511,7 +3573,37 @@ $BtnHazirla   = $window.FindName("BtnHazirla")
 $PrgIndirme   = $window.FindName("PrgIndirme")
 $ChkBypass    = $window.FindName("ChkBypass")
 $ChkYerelHesap= $window.FindName("ChkYerelHesap")
+$ChkHesapOlustur = $window.FindName("ChkHesapOlustur")
+$TxtKullaniciAdi = $window.FindName("TxtKullaniciAdi")
 $ChkVmd       = $window.FindName("ChkVmd")
+$varsayilanKullanici = ''
+try {
+    if (-not ('FormatAraciKullaniciAdi' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class FormatAraciKullaniciAdi {
+    [DllImport("secur32.dll", CharSet = CharSet.Unicode)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetUserNameExW(int nameFormat, StringBuilder lpNameBuffer, ref uint lpnSize);
+    public static string DisplayName() {
+        uint size = 257;
+        var sb = new StringBuilder((int)size);
+        if (GetUserNameExW(3, sb, ref size)) return sb.ToString();
+        return null;
+    }
+}
+'@
+    }
+    $varsayilanKullanici = [FormatAraciKullaniciAdi]::DisplayName()
+} catch { $varsayilanKullanici = '' }
+if ([string]::IsNullOrWhiteSpace($varsayilanKullanici)) { $varsayilanKullanici = [string]$env:USERNAME }
+if ([string]::IsNullOrWhiteSpace($varsayilanKullanici)) { $varsayilanKullanici = [Environment]::UserName }
+$varsayilanKullanici = $varsayilanKullanici.Trim()
+if ($varsayilanKullanici.Length -gt 128) { $varsayilanKullanici = $varsayilanKullanici.Substring(0, 128) }
+$TxtKullaniciAdi.Text = $varsayilanKullanici
+$TxtKullaniciAdi.IsEnabled = $false
 
 # --- Listeleri Doldur (kaynaga gore asagida AileListesiniYenile ile) ---
 
@@ -3778,6 +3870,18 @@ function GenelMesajGoster {
     $script:GenelMesajUretici = $null
 }
 
+function AracIpucuAyarla {
+    param($kontrol, [string]$metin)
+    if (-not $kontrol -or [string]::IsNullOrWhiteSpace($metin)) { return }
+    $tb = New-Object System.Windows.Controls.TextBlock
+    $tb.Text = $metin
+    $tb.TextWrapping = [System.Windows.TextWrapping]::Wrap
+    $tb.MaxWidth = 380
+    $tt = New-Object System.Windows.Controls.ToolTip
+    $tt.Content = $tb
+    $kontrol.ToolTip = $tt
+}
+
 function MetinleriGuncelle {
     param($kod)
     $script:aktifDil = $kod
@@ -3797,12 +3901,18 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.8"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.9"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
     $ChkYerelHesap.Content = $m.chkYerelHesap
+    $ChkHesapOlustur.Content = $m.chkHesapOlustur
     $ChkVmd.Content = $m.chkVmd
+    AracIpucuAyarla $ChkBypass $m.tipAtla
+    AracIpucuAyarla $ChkYerelHesap $m.tipYerelHesap
+    AracIpucuAyarla $ChkHesapOlustur $m.tipHesapOlustur
+    AracIpucuAyarla $TxtKullaniciAdi $m.tipHesapOlustur
+    AracIpucuAyarla $ChkVmd $m.tipVmd
     $BtnYenile.ToolTip = $m.btnYenile
     $Tab1.Header = $m.tab1Baslik
     $Tab2.Header = $m.tab2Baslik
@@ -6043,11 +6153,37 @@ function VMDSurucuyuIndir {
 }
 
 # --- Kurulum Secenekleri Dosyalari (autounattend registry duzeltmeleri) ---
+function KullaniciAdiTemizle {
+    param([string]$ad)
+    if ($null -eq $ad) { return '' }
+    $t = $ad.Trim()
+    if ($t.Length -gt 128) { $t = $t.Substring(0, 128) }
+    $t = [regex]::Replace($t, '[/\\\[\]:;|=,+*?<>%@&"]', '_')
+    return $t.Trim()
+}
+
+function KullaniciAdiGecerliMi {
+    param([string]$ad)
+    if ([string]::IsNullOrWhiteSpace($ad)) { return $false }
+    if ($ad -match '^[\. ]+$') { return $false }
+    $yasak = @(
+        'Administrator','Järjestelmänvalvoja','Administrateur','Rendszergazda','Administrador','Administratör',
+        'Guest','DefaultAccount','WDAGUtilityAccount','HelpAssistant','KRBTGT','Local','NONE','SYSTEM'
+    )
+    foreach ($y in $yasak) {
+        if ($ad.Equals($y, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+    }
+    return $true
+}
+
 function KurulumAyarlariniYaz {
     if (-not (Test-Path $script:IndirmeKlasoru)) { return }
     if (-not (Test-Path $script:HazirlikKlasoru)) { New-Item -ItemType Directory -Path $script:HazirlikKlasoru -Force | Out-Null }
     $bypass = ($ChkBypass.IsChecked -eq $true)
     $yerelHesap = ($ChkYerelHesap.IsChecked -eq $true)
+    $hesapOlustur = ($ChkHesapOlustur.IsChecked -eq $true)
+    $kullaniciAdi = KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)
+    if (-not (KullaniciAdiGecerliMi $kullaniciAdi)) { $hesapOlustur = $false }
     $mimari = switch ([string]$ComboMimari.SelectedItem) {
         'x86'   { 'x86' }
         'ARM64' { 'arm64' }
@@ -6092,9 +6228,27 @@ function KurulumAyarlariniYaz {
         [void]$sb.AppendLine('      </RunSynchronous>')
         [void]$sb.AppendLine('    </component>')
         [void]$sb.AppendLine('  </settings>')
+    }
+    if ($yerelHesap -or $hesapOlustur) {
         [void]$sb.AppendLine('  <settings pass="oobeSystem">')
         [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-Shell-Setup`" processorArchitecture=`"$mimari`" language=`"neutral`" publicKeyToken=`"31bf3856ad364e35`" versionScope=`"nonSxS`">")
         [void]$sb.AppendLine('      <OOBE><HideEULAPage>true</HideEULAPage><ProtectYourPC>3</ProtectYourPC></OOBE>')
+        if ($hesapOlustur) {
+            [void]$sb.AppendLine('      <UserAccounts>')
+            [void]$sb.AppendLine('        <LocalAccounts>')
+            [void]$sb.AppendLine('          <LocalAccount wcm:action="add">')
+            [void]$sb.AppendLine("            <Name>$kullaniciAdi</Name>")
+            [void]$sb.AppendLine("            <DisplayName>$kullaniciAdi</DisplayName>")
+            [void]$sb.AppendLine('            <Group>Administrators;Power Users</Group>')
+            [void]$sb.AppendLine('            <Password><Value>UABhAHMAcwB3AG8AcgBkAA==</Value><PlainText>false</PlainText></Password>')
+            [void]$sb.AppendLine('          </LocalAccount>')
+            [void]$sb.AppendLine('        </LocalAccounts>')
+            [void]$sb.AppendLine('      </UserAccounts>')
+            [void]$sb.AppendLine('      <FirstLogonCommands>')
+            [void]$sb.AppendLine('        <SynchronousCommand wcm:action="add"><Order>1</Order><CommandLine>net user "' + $kullaniciAdi + '" /logonpasswordchg:yes</CommandLine></SynchronousCommand>')
+            [void]$sb.AppendLine('        <SynchronousCommand wcm:action="add"><Order>2</Order><CommandLine>net accounts /maxpwage:unlimited</CommandLine></SynchronousCommand>')
+            [void]$sb.AppendLine('      </FirstLogonCommands>')
+        }
         [void]$sb.AppendLine('    </component>')
         [void]$sb.AppendLine('  </settings>')
     }
@@ -6991,6 +7145,11 @@ $BtnBolumOlustur.Add_Click({
         GenelMesajGoster ({ param($m) @{ Baslik = 'Yetki'; Mesaj = 'Bu işlem için uygulamayı yönetici olarak çalıştırın.' } })
         return
     }
+    $hesapAdi = KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)
+    if ($ChkHesapOlustur.IsChecked -eq $true -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
+        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.hesapAdiGecersiz } })
+        return
+    }
 
     # Overlay'i hemen goster ve render et (UI bloklanmadan)
     BolumAdimListesiKur 'olustur'
@@ -7003,10 +7162,11 @@ $BtnBolumOlustur.Add_Click({
     $script:BolumOlusturM = $m
     KurulumAyarlariniYaz
     $script:BolumSecenek = @{
-        Bypass     = ($ChkBypass.IsChecked -eq $true)
-        YerelHesap = ($ChkYerelHesap.IsChecked -eq $true)
-        Vmd        = ($ChkVmd.IsChecked -eq $true)
-        Hazirlik   = $script:HazirlikKlasoru
+        Bypass       = ($ChkBypass.IsChecked -eq $true)
+        YerelHesap   = ($ChkYerelHesap.IsChecked -eq $true)
+        HesapOlustur = ($ChkHesapOlustur.IsChecked -eq $true)
+        Vmd          = ($ChkVmd.IsChecked -eq $true)
+        Hazirlik     = $script:HazirlikKlasoru
     }
 
     $shrink = 14GB
@@ -7104,7 +7264,7 @@ $result
     $script:BolumOlusturJob = Start-Job -ScriptBlock ([scriptblock]::Create($jobScript)) -ArgumentList $shrink, $script:BolumDurumDosyasi
 
     $isoJobScript = @'
-param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $vmd, $durum, $kurulumTemizlik)
+param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik)
 $result = @{ Success = $false; Harf = $harf; Error = '' }
 $mounted = $false
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
@@ -7130,7 +7290,7 @@ try {
     if ($kod -ge 8) { $result.HataAnahtari = 'isoKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     DurumYaz 'isoAyarlariUygulaniyor'
     $aa = $null
-    if ($bypass -or $yerelHesap) {
+    if ($bypass -or $yerelHesap -or $hesapOlustur) {
         $aa = Join-Path $hazirlik 'autounattend.xml'
         if (-not (Test-Path -LiteralPath $aa)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
         Copy-Item -LiteralPath $aa -Destination (Join-Path $hedef 'autounattend.xml') -Force -ErrorAction Stop
@@ -7288,7 +7448,7 @@ $result
                 if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
                 $kurulumTemizlikScripti = ''
                 try { $kurulumTemizlikScripti = KurulumSonuTemizlikScriptiOlustur $res } catch { $kurulumTemizlikScripti = '' }
-                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti
+                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.HesapOlustur, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti
                 $script:BolumOlusturTimer.Start()
                 return
             } else {
@@ -7503,6 +7663,9 @@ $ChkBypass.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { Gereks
 $ChkBypass.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkYerelHesap.Add_Checked({ KurulumAyarlariniYaz })
 $ChkYerelHesap.Add_Unchecked({ KurulumAyarlariniYaz })
+$ChkHesapOlustur.Add_Checked({ $TxtKullaniciAdi.IsEnabled = $true; KurulumAyarlariniYaz })
+$ChkHesapOlustur.Add_Unchecked({ $TxtKullaniciAdi.IsEnabled = $false; KurulumAyarlariniYaz })
+$TxtKullaniciAdi.Add_TextChanged({ KurulumAyarlariniYaz })
 $ChkVmd.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkVmd.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 
