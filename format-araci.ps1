@@ -23,7 +23,7 @@ $Diller = @{
         btnUsbYaz        = "USB'ye yazdır (Rufus gibi)"
         usbNot           = "USB belleğe önyüklenebilir kurulum medyası hazırlar; bilgisayardaki disklere dokunmaz."
         usbPanelBaslik   = "USB'ye Yazdır"
-        usbPanelAciklama = "Takılı USB disklerden birini seçin. Kurulum medyası seçilen USB'ye yazılır; hedef bilgisayarı USB'den açarak kurabilirsiniz."
+        usbPanelAciklama = "Kurulum medyasını yazmak istediğiniz USB diskini seçin. Hedef bilgisayarı bu USB'den başlatabilirsiniz."
         usbDiskEtiket    = "USB disk"
         usbYenile        = "Yenile"
         usbDiskListeBos  = "Takılı USB disk bulunamadı. USB belleği takıp Yenile'ye basın."
@@ -31,7 +31,7 @@ $Diller = @{
         usbBootEtiket    = "Önyükleme biçimi"
         usbBootUefi      = "UEFI (GPT)"
         usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
-        usbBootAciklama  = "Modern UEFI sistemler için UEFI (GPT) seçin. Yalnızca eski BIOS sistemler içinse Legacy (MBR) seçin."
+        usbBootAciklama  = "Modern UEFI sistemler için UEFI (GPT); yalnızca eski BIOS sistemleri için Legacy (MBR) seçin."
         usbUyari         = "DİKKAT: Seçili USB diskteki tüm bölümler ve veriler silinecek. Bu işlem geri alınamaz."
         usbOnay          = "USB'deki tüm verilerin silineceğini anlıyorum."
         usbBaslat        = "Yazdırmayı Başlat"
@@ -61,7 +61,7 @@ $Diller = @{
         usbFsEtiket      = "Dosya sistemi"
         usbFsFat32       = "FAT32 (varsayılan)"
         usbFsNtfs        = "NTFS (Rufus tarzı)"
-        usbFsAciklama    = "FAT32 ek indirme gerektirmez ve tüm önyükleme yöntemleriyle uyumludur. NTFS, 4 GB dosya sınırını kaldırır ve diskin tamamını kullanır; UEFI için Rufus'un imzalı UEFI:NTFS bileşeni (~1 MB) indirilir."
+        usbFsAciklama    = "FAT32 ek indirme gerektirmez ve tüm sistemlerle uyumludur. NTFS, 4 GB sınırını kaldırır ve diskin tamamını kullanır; UEFI için Rufus'un imzalı UEFI:NTFS bileşeni (~1 MB) indirilir."
         usbAdimUefiNtfs  = "UEFI:NTFS önyükleme bölümü hazırlanıyor..."
         usbUefiNtfsIndirilemedi = "UEFI:NTFS önyükleme bileşeni indirilemedi veya doğrulanamadı."
         usbUefiNtfsYazilamadi = "UEFI:NTFS önyükleme bölümü diske yazılamadı: {0}"
@@ -301,7 +301,7 @@ $Diller = @{
         btnUsbYaz        = "Write to USB (like Rufus)"
         usbNot           = "Creates bootable installation media on a USB flash drive; does not touch the computer's disks."
         usbPanelBaslik   = "Write to USB"
-        usbPanelAciklama = "Select one of the connected USB disks. The installation media is written to the selected USB; you can boot the target computer from the USB to install."
+        usbPanelAciklama = "Select the USB disk to write the installation media to. You can then boot the target computer from this USB."
         usbDiskEtiket    = "USB disk"
         usbYenile        = "Refresh"
         usbDiskListeBos  = "No USB disk found. Plug in the USB flash drive and press Refresh."
@@ -309,7 +309,7 @@ $Diller = @{
         usbBootEtiket    = "Boot mode"
         usbBootUefi      = "UEFI (GPT)"
         usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
-        usbBootAciklama  = "Choose UEFI (GPT) for modern UEFI systems. Choose Legacy (MBR) only for old BIOS systems."
+        usbBootAciklama  = "Choose UEFI (GPT) for modern UEFI systems; choose Legacy (MBR) only for older BIOS systems."
         usbUyari         = "WARNING: All partitions and data on the selected USB disk will be erased. This cannot be undone."
         usbOnay          = "I understand that all data on the USB will be erased."
         usbBaslat        = "Start Writing"
@@ -339,7 +339,7 @@ $Diller = @{
         usbFsEtiket      = "File system"
         usbFsFat32       = "FAT32 (default)"
         usbFsNtfs        = "NTFS (Rufus-style)"
-        usbFsAciklama    = "FAT32 needs no extra download and works with all boot methods. NTFS removes the 4 GB file limit and uses the whole disk; for UEFI, Rufus's signed UEFI:NTFS component (~1 MB) is downloaded."
+        usbFsAciklama    = "FAT32 needs no extra download and works with all systems. NTFS removes the 4 GB limit and uses the whole disk; for UEFI, Rufus's signed UEFI:NTFS component (~1 MB) is downloaded."
         usbAdimUefiNtfs  = "Preparing the UEFI:NTFS boot partition..."
         usbUefiNtfsIndirilemedi = "The UEFI:NTFS boot component could not be downloaded or verified."
         usbUefiNtfsYazilamadi = "The UEFI:NTFS boot partition could not be written to the disk: {0}"
@@ -579,7 +579,7 @@ $Diller = @{
         btnUsbYaz        = "Auf USB schreiben (wie Rufus)"
         usbNot           = "Erstellt ein bootfähiges Installationsmedium auf einem USB-Stick; die Datenträger des Computers werden nicht verändert."
         usbPanelBaslik   = "Auf USB schreiben"
-        usbPanelAciklama = "Wählen Sie einen angeschlossenen USB-Datenträger. Das Installationsmedium wird auf den ausgewählten USB-Stick geschrieben; Sie können den Zielcomputer vom USB-Stick starten."
+        usbPanelAciklama = "Wählen Sie den USB-Datenträger, auf den das Installationsmedium geschrieben werden soll. Anschließend können Sie den Zielcomputer von diesem USB-Stick starten."
         usbDiskEtiket    = "USB-Datenträger"
         usbYenile        = "Aktualisieren"
         usbDiskListeBos  = "Kein USB-Datenträger gefunden. USB-Stick anschließen und auf Aktualisieren klicken."
@@ -587,7 +587,7 @@ $Diller = @{
         usbBootEtiket    = "Startmodus"
         usbBootUefi      = "UEFI (GPT)"
         usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
-        usbBootAciklama  = "Wählen Sie UEFI (GPT) für moderne UEFI-Systeme. Wählen Sie Legacy (MBR) nur für alte BIOS-Systeme."
+        usbBootAciklama  = "Wählen Sie UEFI (GPT) für moderne UEFI-Systeme; Legacy (MBR) nur für ältere BIOS-Systeme."
         usbUyari         = "ACHTUNG: Alle Partitionen und Daten auf dem ausgewählten USB-Datenträger werden gelöscht. Dies kann nicht rückgängig gemacht werden."
         usbOnay          = "Mir ist klar, dass alle Daten auf dem USB-Stick gelöscht werden."
         usbBaslat        = "Schreiben starten"
@@ -617,7 +617,7 @@ $Diller = @{
         usbFsEtiket      = "Dateisystem"
         usbFsFat32       = "FAT32 (Standard)"
         usbFsNtfs        = "NTFS (Rufus-Stil)"
-        usbFsAciklama    = "FAT32 erfordert keinen zusätzlichen Download und funktioniert mit allen Startmethoden. NTFS hebt das 4-GB-Limit auf und nutzt die gesamte Disk; für UEFI wird die signierte UEFI:NTFS-Komponente von Rufus (~1 MB) heruntergeladen."
+        usbFsAciklama    = "FAT32 erfordert keinen zusätzlichen Download und funktioniert mit allen Systemen. NTFS hebt das 4-GB-Limit auf und nutzt die gesamte Disk; für UEFI wird die signierte UEFI:NTFS-Komponente von Rufus (~1 MB) heruntergeladen."
         usbAdimUefiNtfs  = "UEFI:NTFS-Startpartition wird vorbereitet..."
         usbUefiNtfsIndirilemedi = "Die UEFI:NTFS-Startkomponente konnte nicht heruntergeladen oder überprüft werden."
         usbUefiNtfsYazilamadi = "Die UEFI:NTFS-Startpartition konnte nicht auf den Datenträger geschrieben werden: {0}"
@@ -857,7 +857,7 @@ $Diller = @{
         btnUsbYaz        = "Écrire sur USB (comme Rufus)"
         usbNot           = "Crée un support d'installation amorçable sur une clé USB ; ne touche pas aux disques de l'ordinateur."
         usbPanelBaslik   = "Écrire sur USB"
-        usbPanelAciklama = "Sélectionnez un disque USB connecté. Le support d'installation est écrit sur l'USB sélectionné ; vous pouvez démarrer l'ordinateur cible depuis l'USB pour installer."
+        usbPanelAciklama = "Sélectionnez le disque USB sur lequel écrire le support d'installation. Vous pourrez ensuite démarrer l'ordinateur cible depuis cet USB."
         usbDiskEtiket    = "Disque USB"
         usbYenile        = "Actualiser"
         usbDiskListeBos  = "Aucun disque USB trouvé. Branchez la clé USB puis cliquez sur Actualiser."
@@ -865,7 +865,7 @@ $Diller = @{
         usbBootEtiket    = "Mode de démarrage"
         usbBootUefi      = "UEFI (GPT)"
         usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
-        usbBootAciklama  = "Choisissez UEFI (GPT) pour les systèmes UEFI modernes. Choisissez Legacy (MBR) uniquement pour les anciens systèmes BIOS."
+        usbBootAciklama  = "Choisissez UEFI (GPT) pour les systèmes UEFI modernes ; Legacy (MBR) uniquement pour les anciens systèmes BIOS."
         usbUyari         = "ATTENTION : toutes les partitions et données du disque USB sélectionné seront supprimées. Cette opération est irréversible."
         usbOnay          = "Je comprends que toutes les données de l'USB seront supprimées."
         usbBaslat        = "Démarrer l'écriture"
@@ -895,7 +895,7 @@ $Diller = @{
         usbFsEtiket      = "Système de fichiers"
         usbFsFat32       = "FAT32 (par défaut)"
         usbFsNtfs        = "NTFS (style Rufus)"
-        usbFsAciklama    = "FAT32 ne nécessite aucun téléchargement supplémentaire et fonctionne avec toutes les méthodes de démarrage. NTFS supprime la limite de 4 Go et utilise tout le disque ; pour l'UEFI, le composant UEFI:NTFS signé de Rufus (~1 Mo) est téléchargé."
+        usbFsAciklama    = "FAT32 ne nécessite aucun téléchargement supplémentaire et fonctionne avec tous les systèmes. NTFS supprime la limite de 4 Go et utilise tout le disque ; pour l'UEFI, le composant UEFI:NTFS signé de Rufus (~1 Mo) est téléchargé."
         usbAdimUefiNtfs  = "Préparation de la partition de démarrage UEFI:NTFS..."
         usbUefiNtfsIndirilemedi = "Le composant de démarrage UEFI:NTFS n'a pas pu être téléchargé ou vérifié."
         usbUefiNtfsYazilamadi = "La partition de démarrage UEFI:NTFS n'a pas pu être écrite sur le disque : {0}"
@@ -1135,7 +1135,7 @@ $Diller = @{
         btnUsbYaz        = "Escribir en USB (como Rufus)"
         usbNot           = "Crea un medio de instalación de arranque en una unidad USB; no modifica los discos del equipo."
         usbPanelBaslik   = "Escribir en USB"
-        usbPanelAciklama = "Seleccione una unidad USB conectada. El medio de instalación se escribe en la USB seleccionada; puede arrancar el equipo de destino desde la USB para instalar."
+        usbPanelAciklama = "Seleccione el disco USB en el que se escribirá el medio de instalación. Después podrá arrancar el equipo de destino desde este USB."
         usbDiskEtiket    = "Unidad USB"
         usbYenile        = "Actualizar"
         usbDiskListeBos  = "No se encontró ninguna unidad USB. Conecte la memoria USB y pulse Actualizar."
@@ -1143,7 +1143,7 @@ $Diller = @{
         usbBootEtiket    = "Modo de arranque"
         usbBootUefi      = "UEFI (GPT)"
         usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
-        usbBootAciklama  = "Elija UEFI (GPT) para sistemas UEFI modernos. Elija Legacy (MBR) solo para sistemas BIOS antiguos."
+        usbBootAciklama  = "Elija UEFI (GPT) para sistemas UEFI modernos; Legacy (MBR) solo para sistemas BIOS antiguos."
         usbUyari         = "ATENCIÓN: Se borrarán todas las particiones y datos de la unidad USB seleccionada. Esta acción no se puede deshacer."
         usbOnay          = "Entiendo que se borrarán todos los datos de la USB."
         usbBaslat        = "Iniciar escritura"
@@ -1173,7 +1173,7 @@ $Diller = @{
         usbFsEtiket      = "Sistema de archivos"
         usbFsFat32       = "FAT32 (predeterminado)"
         usbFsNtfs        = "NTFS (estilo Rufus)"
-        usbFsAciklama    = "FAT32 no requiere descargas adicionales y funciona con todos los métodos de arranque. NTFS elimina el límite de 4 GB y usa todo el disco; para UEFI se descarga el componente UEFI:NTFS firmado de Rufus (~1 MB)."
+        usbFsAciklama    = "FAT32 no requiere descargas adicionales y funciona con todos los sistemas. NTFS elimina el límite de 4 GB y usa todo el disco; para UEFI se descarga el componente UEFI:NTFS firmado de Rufus (~1 MB)."
         usbAdimUefiNtfs  = "Preparando la partición de arranque UEFI:NTFS..."
         usbUefiNtfsIndirilemedi = "No se pudo descargar o verificar el componente de arranque UEFI:NTFS."
         usbUefiNtfsYazilamadi = "No se pudo escribir la partición de arranque UEFI:NTFS en el disco: {0}"
@@ -2790,6 +2790,71 @@ Add-Type -AssemblyName PresentationFramework
             </Setter>
         </Style>
 
+        <!-- ===== USB secenek karti (RadioButton) ===== -->
+        <Style x:Key="UsbSecenekRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#DCE6F5"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Kutu" Background="#14213A" BorderBrush="#2A3C5F" BorderThickness="1.2"
+                                CornerRadius="11" Padding="12,11" SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,9,0">
+                                    <Ellipse x:Name="Halka" Fill="#0A1220" Stroke="#3A4F78" StrokeThickness="1.6"/>
+                                    <Ellipse x:Name="Ic" Width="8" Height="8" Fill="#2DD4BF" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                        <Ellipse.RenderTransform><ScaleTransform x:Name="IcOlcek" ScaleX="0.3" ScaleY="0.3"/></Ellipse.RenderTransform>
+                                    </Ellipse>
+                                </Grid>
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap"
+                                           FontWeight="SemiBold" VerticalAlignment="Center"
+                                           Foreground="{TemplateBinding Foreground}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Kutu" Property="Background" Value="#1B2D4E"/>
+                                <Setter TargetName="Kutu" Property="BorderBrush" Value="#486897"/>
+                                <Setter TargetName="Halka" Property="Stroke" Value="#5EEAD4"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Kutu" Property="Background" Value="#11313A"/>
+                                <Setter TargetName="Kutu" Property="BorderBrush" Value="#2DD4BF"/>
+                                <Setter TargetName="Halka" Property="Stroke" Value="#2DD4BF"/>
+                                <Setter TargetName="Ic" Property="Opacity" Value="1"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard><Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="IcOlcek" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.4"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="IcOlcek" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.4"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard></BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard><Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="IcOlcek" Storyboard.TargetProperty="ScaleX" To="0.3" Duration="0:0:0.12"/>
+                                        <DoubleAnimation Storyboard.TargetName="IcOlcek" Storyboard.TargetProperty="ScaleY" To="0.3" Duration="0:0:0.12"/>
+                                    </Storyboard></BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- ===== CheckBox (anahtar) ===== -->
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="#DCE6F5"/>
@@ -3504,10 +3569,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.5">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.6">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.5" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.6" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3715,49 +3780,82 @@ Add-Type -AssemblyName PresentationFramework
         <!-- ===== USB secim overlay ===== -->
         <Grid x:Name="PnlUsbSecim" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="115">
             <Border Background="{StaticResource KartArka}" BorderBrush="#818CF8" BorderThickness="1.5" CornerRadius="18"
-                    Padding="30,24,30,24" MaxWidth="600" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    Padding="28,22,28,20" MaxWidth="660" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
-                    <Border Width="54" Height="54" CornerRadius="27" Background="#1E2A44" HorizontalAlignment="Center" Margin="0,0,0,12">
-                        <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="#818CF8"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <TextBlock x:Name="TxtUsbPanelBaslik" Text="" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"
-                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="TxtUsbPanelAciklama" Text="" FontSize="12.5" Foreground="#C3D0E5"
-                               TextWrapping="Wrap" TextAlignment="Center" LineHeight="18" Margin="0,0,0,16"/>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="46" Height="46" CornerRadius="23" Background="#1E2A44" VerticalAlignment="Top" Margin="0,0,14,0">
+                            <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#818CF8"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtUsbPanelBaslik" Text="" FontSize="19" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="TxtUsbPanelAciklama" Text="" FontSize="12.5" Foreground="#B9C7DB"
+                                       TextWrapping="Wrap" LineHeight="18"/>
+                        </StackPanel>
+                    </Grid>
 
-                    <TextBlock x:Name="LblUsbDisk" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
-                    <Grid Margin="0,0,0,14">
+                    <TextBlock x:Name="LblUsbDisk" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,7"/>
+                    <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <ComboBox x:Name="ComboUsbDisk" Grid.Column="0" Style="{StaticResource ListeKutusu}" Height="40" FontSize="12.5"/>
-                        <Button x:Name="BtnUsbListeYenile" Grid.Column="1" Style="{StaticResource PillKoyu}" Width="110" Height="40" Margin="8,0,0,0" FontSize="12"/>
+                        <ComboBox x:Name="ComboUsbDisk" Grid.Column="0" Style="{StaticResource ListeKutusu}" Height="42" FontSize="13"/>
+                        <Button x:Name="BtnUsbListeYenile" Grid.Column="1" Style="{StaticResource PillKoyu}" Width="105" Height="42" Margin="8,0,0,0" FontSize="12"/>
                     </Grid>
 
-                    <TextBlock x:Name="LblUsbBoot" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
-                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
-                        <RadioButton x:Name="RbUsbUefi" GroupName="UsbBoot" Content="" Margin="0,0,24,0"/>
-                        <RadioButton x:Name="RbUsbLegacy" GroupName="UsbBoot" Content=""/>
-                    </StackPanel>
-                    <TextBlock x:Name="TxtUsbBootAciklama" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="2,0,0,14"/>
+                    <Border Style="{StaticResource IcKart}" Padding="16,12,16,12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock x:Name="LblUsbBoot" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <RadioButton x:Name="RbUsbUefi" Grid.Column="0" GroupName="UsbBoot" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                                <RadioButton x:Name="RbUsbLegacy" Grid.Column="2" GroupName="UsbBoot" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                            </Grid>
+                            <TextBlock x:Name="TxtUsbBootAciklama" Text="" FontSize="11.5" Foreground="#93A7C4" TextWrapping="Wrap" LineHeight="17"/>
 
-                    <TextBlock x:Name="LblUsbFs" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
-                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
-                        <RadioButton x:Name="RbUsbFsFat32" GroupName="UsbFs" Content="" Margin="0,0,24,0"/>
-                        <RadioButton x:Name="RbUsbFsNtfs" GroupName="UsbFs" Content=""/>
-                    </StackPanel>
-                    <TextBlock x:Name="TxtUsbFsAciklama" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="2,0,0,14"/>
+                            <Border Height="1" Background="#1B2942" Margin="0,13,0,13"/>
 
-                    <Border Background="#1F180B" BorderBrush="#7A5B18" BorderThickness="1" CornerRadius="12" Padding="16,11,16,11" Margin="0,0,0,12">
-                        <TextBlock x:Name="TxtUsbUyari" Text="" FontSize="12" Foreground="#FCD34D" TextWrapping="Wrap" LineHeight="18"/>
+                            <TextBlock x:Name="LblUsbFs" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <RadioButton x:Name="RbUsbFsFat32" Grid.Column="0" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                                <RadioButton x:Name="RbUsbFsNtfs" Grid.Column="2" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                            </Grid>
+                            <TextBlock x:Name="TxtUsbFsAciklama" Text="" FontSize="11.5" Foreground="#93A7C4" TextWrapping="Wrap" LineHeight="17"/>
+                        </StackPanel>
                     </Border>
-                    <CheckBox x:Name="ChkUsbOnay" Margin="2,0,0,18"/>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button x:Name="BtnUsbBaslat" Style="{StaticResource PillBirincil}" Width="210" Height="44" FontSize="12.5" Margin="0,0,10,0"/>
-                        <Button x:Name="BtnUsbVazgec" Style="{StaticResource PillKoyu}" Width="130" Height="44" FontSize="12.5" Margin="10,0,0,0"/>
+                    <Border Background="#1C160B" BorderBrush="#6B4E14" BorderThickness="1" CornerRadius="12" Padding="14,11,14,11" Margin="0,0,0,14">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FBBF24" VerticalAlignment="Top" Margin="0,1,10,0"/>
+                                <TextBlock x:Name="TxtUsbUyari" Grid.Column="1" Text="" FontSize="12" Foreground="#FDE68A" TextWrapping="Wrap" LineHeight="18"/>
+                            </Grid>
+                            <Border Height="1" Background="#3A2C10" Margin="0,10,0,10"/>
+                            <CheckBox x:Name="ChkUsbOnay" Margin="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnUsbVazgec" Style="{StaticResource PillKoyu}" Width="130" Height="44" FontSize="12.5" Margin="0,0,10,0"/>
+                        <Button x:Name="BtnUsbBaslat" Style="{StaticResource PillBirincil}" Width="210" Height="44" FontSize="12.5"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -4281,7 +4379,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.5"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.6"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
