@@ -195,6 +195,8 @@ $Diller = @{
         isoSurucuHarfAlinamadi = "ISO sürücü harfi alınamadı."
         isoKopyalanamadi = "Dosyalar kopyalanamadı (robocopy kodu {0})."
         isoAutounattendYok = "Kurulum seçenek dosyası (autounattend.xml) bulunamadı."
+        ayarDogrulanamadi = "Kurulum ayarları doğrulanamadı. Kullanıcı adı güvenli biçimde uygulanamadığı için işlem başlatılmadı."
+        isoAyarDogrulanamadi = "Yazılan kurulum ayarları doğrulanamadı. Kullanıcı adı güvenli biçimde uygulanamadığı için işlem durduruldu."
         bcdGirisAdi = "Windows Kurulumu (Format Aracı)"
         bolumOnyuklemeEklendi = "Önyükleme menüsüne eklendi: {0} — açılışta 30 saniyelik seçim menüsü görünecek."
         bcdOlusturulamadi = "Önyükleme kaydı oluşturulamadı: {0}"
@@ -425,6 +427,8 @@ $Diller = @{
         isoSurucuHarfAlinamadi = "ISO drive letter could not be read."
         isoKopyalanamadi = "Files could not be copied (robocopy code {0})."
         isoAutounattendYok = "Setup options file (autounattend.xml) not found."
+        ayarDogrulanamadi = "Setup settings could not be verified. The operation was not started because the username could not be applied safely."
+        isoAyarDogrulanamadi = "The written setup settings could not be verified. The operation was stopped because the username could not be applied safely."
         bcdGirisAdi = "Windows Setup (Format Tool)"
         bolumOnyuklemeEklendi = "Added to boot menu: {0} — a 30-second selection menu will appear at startup."
         bcdOlusturulamadi = "Boot entry could not be created: {0}"
@@ -655,6 +659,8 @@ $Diller = @{
         isoSurucuHarfAlinamadi = "Laufwerksbuchstabe der ISO konnte nicht ermittelt werden."
         isoKopyalanamadi = "Dateien konnten nicht kopiert werden (robocopy-Code {0})."
         isoAutounattendYok = "Setup-Optionsdatei (autounattend.xml) nicht gefunden."
+        ayarDogrulanamadi = "Die Setup-Einstellungen konnten nicht überprüft werden. Der Vorgang wurde nicht gestartet, da der Benutzername nicht sicher angewendet werden konnte."
+        isoAyarDogrulanamadi = "Die geschriebenen Setup-Einstellungen konnten nicht überprüft werden. Der Vorgang wurde beendet, da der Benutzername nicht sicher angewendet werden konnte."
         bcdGirisAdi = "Windows-Setup (Format-Werkzeug)"
         bolumOnyuklemeEklendi = "Zum Startmenü hinzugefügt: {0} — beim Start erscheint ein Auswahlmenü mit 30 Sekunden."
         bcdOlusturulamadi = "Starteintrag konnte nicht erstellt werden: {0}"
@@ -885,6 +891,8 @@ $Diller = @{
         isoSurucuHarfAlinamadi = "Lettre de lecteur de l'ISO introuvable."
         isoKopyalanamadi = "Les fichiers n'ont pas pu être copiés (code robocopy {0})."
         isoAutounattendYok = "Fichier d'options d'installation (autounattend.xml) introuvable."
+        ayarDogrulanamadi = "Les paramètres d'installation n'ont pas pu être vérifiés. L'opération n'a pas été lancée car le nom d'utilisateur n'a pas pu être appliqué en toute sécurité."
+        isoAyarDogrulanamadi = "Les paramètres d'installation écrits n'ont pas pu être vérifiés. L'opération a été arrêtée car le nom d'utilisateur n'a pas pu être appliqué en toute sécurité."
         bcdGirisAdi = "Installation de Windows (Outil de Formatage)"
         bolumOnyuklemeEklendi = "Ajouté au menu de démarrage : {0} — un menu de sélection de 30 secondes s'affichera au démarrage."
         bcdOlusturulamadi = "L'entrée de démarrage n'a pas pu être créée : {0}"
@@ -1115,6 +1123,8 @@ $Diller = @{
         isoSurucuHarfAlinamadi = "No se pudo obtener la letra de unidad de la ISO."
         isoKopyalanamadi = "No se pudieron copiar los archivos (código robocopy {0})."
         isoAutounattendYok = "No se encontró el archivo de opciones de instalación (autounattend.xml)."
+        ayarDogrulanamadi = "No se pudieron verificar los ajustes de instalación. La operación no se inició porque no se pudo aplicar el nombre de usuario de forma segura."
+        isoAyarDogrulanamadi = "No se pudieron verificar los ajustes de instalación escritos. La operación se detuvo porque no se pudo aplicar el nombre de usuario de forma segura."
         bcdGirisAdi = "Instalación de Windows (Herramienta de Formato)"
         bolumOnyuklemeEklendi = "Añadido al menú de arranque: {0} — al iniciar aparecerá un menú de selección de 30 segundos."
         bcdOlusturulamadi = "No se pudo crear la entrada de arranque: {0}"
@@ -3225,10 +3235,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.15">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.16">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.15" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.16" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3901,7 +3911,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.15"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.16"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6223,7 +6233,58 @@ function HesapAdiUyarisiniGuncelle {
     return $uygun
 }
 
+$script:SonKurulumAyarlari = $null
+$script:KurulumGirdileriKilitli = $false
+
+function KurulumAyarlariDogrula {
+    param($ayarlar, [string]$hesapAdi, [bool]$hesapOlustur)
+    if ($null -eq $ayarlar) { return $false }
+    if ([bool]$ayarlar.HesapOlustur -ne $hesapOlustur) { return $false }
+    $xml = [string]$ayarlar.Xml
+    if ([string]::IsNullOrWhiteSpace($xml)) { return $false }
+    try {
+        $doc = New-Object System.Xml.XmlDocument
+        $doc.XmlResolver = $null
+        $doc.LoadXml($xml)
+    } catch {
+        return $false
+    }
+    if (-not $hesapOlustur) {
+        if ($xml.Contains('<LocalAccounts>')) { return $false }
+        $nCmdYok = $doc.SelectSingleNode('//*[local-name()="CommandLine" and contains(text(),"net user")]')
+        return (-not $nCmdYok)
+    }
+    if (-not [string]::Equals([string]$ayarlar.KullaniciAdi, $hesapAdi, [System.StringComparison]::Ordinal)) { return $false }
+    $beklenenXml = KullaniciAdiXmlMetni $hesapAdi
+    if (-not [string]::Equals([string]$ayarlar.KullaniciAdiXml, $beklenenXml, [System.StringComparison]::Ordinal)) { return $false }
+    if (-not $xml.Contains('<Name>' + $beklenenXml + '</Name>')) { return $false }
+    if (-not $xml.Contains('<DisplayName>' + $beklenenXml + '</DisplayName>')) { return $false }
+    $nName = $doc.SelectSingleNode('//*[local-name()="Name"]')
+    $nDisp = $doc.SelectSingleNode('//*[local-name()="DisplayName"]')
+    $nCmd = $doc.SelectSingleNode('//*[local-name()="CommandLine" and contains(text(),"net user")]')
+    if (-not $nName -or -not $nDisp -or -not $nCmd) { return $false }
+    if (-not [string]::Equals($nName.InnerText, $hesapAdi, [System.StringComparison]::Ordinal)) { return $false }
+    if (-not [string]::Equals($nDisp.InnerText, $hesapAdi, [System.StringComparison]::Ordinal)) { return $false }
+    $beklenenCmd = 'net user "' + $hesapAdi + '" /logonpasswordchg:yes'
+    if (-not [string]::Equals($nCmd.InnerText, $beklenenCmd, [System.StringComparison]::Ordinal)) { return $false }
+    return $true
+}
+
+function KurulumGirdileriniKilitle {
+    param([bool]$kilit)
+    $script:KurulumGirdileriKilitli = $kilit
+    foreach ($k in @($ChkHesapOlustur, $ChkYerelHesap, $ChkBypass, $ChkVmd)) {
+        if ($k) { $k.IsEnabled = (-not $kilit) }
+    }
+    if ($TxtKullaniciAdi) {
+        if ($kilit) { $TxtKullaniciAdi.IsEnabled = $false }
+        else { $TxtKullaniciAdi.IsEnabled = ($ChkHesapOlustur.IsChecked -eq $true) }
+    }
+}
+
 function KurulumAyarlariniYaz {
+    if ($script:KurulumGirdileriKilitli) { return }
+    $script:SonKurulumAyarlari = $null
     if (-not (Test-Path $script:IndirmeKlasoru)) { return }
     if (-not (Test-Path $script:HazirlikKlasoru)) { New-Item -ItemType Directory -Path $script:HazirlikKlasoru -Force | Out-Null }
     $bypass = ($ChkBypass.IsChecked -eq $true)
@@ -6301,7 +6362,8 @@ function KurulumAyarlariniYaz {
         [void]$sb.AppendLine('  </settings>')
     }
     [void]$sb.AppendLine('</unattend>')
-    [System.IO.File]::WriteAllText((Join-Path $script:HazirlikKlasoru 'autounattend.xml'), $sb.ToString(), (New-Object System.Text.UTF8Encoding $false))
+    $xmlMetni = $sb.ToString()
+    [System.IO.File]::WriteAllText((Join-Path $script:HazirlikKlasoru 'autounattend.xml'), $xmlMetni, (New-Object System.Text.UTF8Encoding $false))
 
     $vmdManifest = Join-Path $script:HazirlikKlasoru 'VMD_Surucu.txt'
     if ($ChkVmd.IsChecked -and $script:Tarama -and $script:Tarama.VmdVar) {
@@ -6321,6 +6383,14 @@ function KurulumAyarlariniYaz {
         }
     } elseif (Test-Path $vmdManifest) {
         Remove-Item $vmdManifest -Force
+    }
+    $script:SonKurulumAyarlari = [pscustomobject]@{
+        Xml            = $xmlMetni
+        KullaniciAdi   = $kullaniciAdi
+        KullaniciAdiXml = $kullaniciAdiXml
+        Bypass         = [bool]$bypass
+        YerelHesap     = [bool]$yerelHesap
+        HesapOlustur   = [bool]$hesapOlustur
     }
 }
 
@@ -7222,11 +7292,27 @@ $BtnBolumOlustur.Add_Click({
         GenelMesajGoster ({ param($m) @{ Baslik = 'Yetki'; Mesaj = 'Bu işlem için uygulamayı yönetici olarak çalıştırın.' } })
         return
     }
-    $hesapAdi = KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)
-    if ($ChkHesapOlustur.IsChecked -eq $true -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
+    $hamAd = [string]$TxtKullaniciAdi.Text
+    $hesapAdi = KullaniciAdiTemizle $hamAd
+    $hesapOlusturSecili = ($ChkHesapOlustur.IsChecked -eq $true)
+    if ($hesapOlusturSecili -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
         GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.hesapAdiGecersiz } })
         return
     }
+    if ($hesapOlusturSecili -and -not [string]::Equals($hesapAdi, $hamAd, [System.StringComparison]::Ordinal)) {
+        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
+        return
+    }
+
+    # Tiklama anindaki ayarlari dondur (snapshot) ve dogrula
+    KurulumAyarlariniYaz
+    $ayarlar = $script:SonKurulumAyarlari
+    if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
+        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
+        return
+    }
+
+    KurulumGirdileriniKilitle $true
 
     # Overlay'i hemen goster ve render et (UI bloklanmadan)
     BolumAdimListesiKur 'olustur'
@@ -7237,13 +7323,15 @@ $BtnBolumOlustur.Add_Click({
     $BtnBolumOlustur.IsEnabled = $false
 
     $script:BolumOlusturM = $m
-    KurulumAyarlariniYaz
     $script:BolumSecenek = @{
-        Bypass       = ($ChkBypass.IsChecked -eq $true)
-        YerelHesap   = ($ChkYerelHesap.IsChecked -eq $true)
-        HesapOlustur = ($ChkHesapOlustur.IsChecked -eq $true)
-        Vmd          = ($ChkVmd.IsChecked -eq $true)
-        Hazirlik     = $script:HazirlikKlasoru
+        Bypass          = [bool]$ayarlar.Bypass
+        YerelHesap      = [bool]$ayarlar.YerelHesap
+        HesapOlustur    = [bool]$ayarlar.HesapOlustur
+        Vmd             = ($ChkVmd.IsChecked -eq $true)
+        Hazirlik        = $script:HazirlikKlasoru
+        KullaniciAdi    = [string]$ayarlar.KullaniciAdi
+        KullaniciAdiXml = [string]$ayarlar.KullaniciAdiXml
+        AutounattendXml = [string]$ayarlar.Xml
     }
 
     $shrink = 14GB
@@ -7343,7 +7431,7 @@ $result
     $script:BolumOlusturJob = Start-Job -ScriptBlock ([scriptblock]::Create($jobScript)) -ArgumentList $shrink, $script:BolumDurumDosyasi
 
     $isoJobScript = @'
-param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik)
+param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik, $autounattendXml, $hesapAdi)
 $result = @{ Success = $false; Harf = $harf; Error = '' }
 $mounted = $false
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
@@ -7370,9 +7458,51 @@ try {
     DurumYaz 'isoAyarlariUygulaniyor'
     $aa = $null
     if ($bypass -or $yerelHesap -or $hesapOlustur) {
-        $aa = Join-Path $hazirlik 'autounattend.xml'
-        if (-not (Test-Path -LiteralPath $aa)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
-        Copy-Item -LiteralPath $aa -Destination (Join-Path $hedef 'autounattend.xml') -Force -ErrorAction Stop
+        if ([string]::IsNullOrEmpty($autounattendXml)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
+        $doc = $null
+        try {
+            $doc = New-Object System.Xml.XmlDocument
+            $doc.LoadXml([string]$autounattendXml)
+        } catch {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        if ($hesapOlustur) {
+            $ad = [string]$hesapAdi
+            $nName = $doc.SelectSingleNode('//*[local-name()="Name"]')
+            $nDisp = $doc.SelectSingleNode('//*[local-name()="DisplayName"]')
+            $nCmd = $doc.SelectSingleNode('//*[local-name()="CommandLine" and contains(text(),"net user")]')
+            $cmdBeklenen = 'net user "' + $ad + '" /logonpasswordchg:yes'
+            if ([string]::IsNullOrWhiteSpace($ad) -or -not $nName -or -not $nDisp -or -not $nCmd -or
+                -not [string]::Equals($nName.InnerText, $ad, [System.StringComparison]::Ordinal) -or
+                -not [string]::Equals($nDisp.InnerText, $ad, [System.StringComparison]::Ordinal) -or
+                -not [string]::Equals($nCmd.InnerText, $cmdBeklenen, [System.StringComparison]::Ordinal)) {
+                $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                throw 'Kurulum ayarları doğrulanamadı.'
+            }
+        }
+        $aa = Join-Path $hedef 'autounattend.xml'
+        $utf8 = New-Object System.Text.UTF8Encoding $false
+        [System.IO.File]::WriteAllText($aa, [string]$autounattendXml, $utf8)
+        $geriOkunan = [System.IO.File]::ReadAllText($aa, $utf8)
+        if (-not [string]::Equals($geriOkunan, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        if ($hesapOlustur) {
+            try {
+                $docGeri = New-Object System.Xml.XmlDocument
+                $docGeri.LoadXml($geriOkunan)
+                $nGeri = $docGeri.SelectSingleNode('//*[local-name()="Name"]')
+                if (-not $nGeri -or -not [string]::Equals($nGeri.InnerText, [string]$hesapAdi, [System.StringComparison]::Ordinal)) {
+                    $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                    throw 'Kurulum ayarları doğrulanamadı.'
+                }
+            } catch {
+                if (-not $result.HataAnahtari) { $result.HataAnahtari = 'isoAyarDogrulanamadi' }
+                throw 'Kurulum ayarları doğrulanamadı.'
+            }
+        }
     }
     $vmdHedef = $null
     if ($vmd) {
@@ -7395,7 +7525,14 @@ try {
                 (Get-Item -LiteralPath $bootWim).IsReadOnly = $false
                 New-Item -ItemType Directory -Path $mnt -Force -ErrorAction Stop | Out-Null
                 Mount-WindowsImage -ImagePath $bootWim -Index 2 -Path $mnt -ErrorAction Stop | Out-Null
-                if ($aa) { Copy-Item -LiteralPath $aa -Destination (Join-Path $mnt 'Autounattend.xml') -Force -ErrorAction Stop }
+                if ($aa) {
+                    $wimAa = Join-Path $mnt 'Autounattend.xml'
+                    Copy-Item -LiteralPath $aa -Destination $wimAa -Force -ErrorAction Stop
+                    $wimIcerik = [System.IO.File]::ReadAllText($wimAa, (New-Object System.Text.UTF8Encoding $false))
+                    if (-not [string]::Equals($wimIcerik, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
+                        throw 'WIM içindeki Autounattend.xml doğrulanamadı.'
+                    }
+                }
                 if ($aa -and $bypass) {
                     $hive = Join-Path $mnt 'Windows\System32\config\SYSTEM'
                     $regYuklendi = $false
@@ -7414,6 +7551,7 @@ try {
                 Dismount-WindowsImage -Path $mnt -Save -ErrorAction Stop | Out-Null
             } catch {
                 try { Dismount-WindowsImage -Path $mnt -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
+                if ($result.HataAnahtari) { throw }
             } finally {
                 try { if (Test-Path -LiteralPath $mnt) { Remove-Item -LiteralPath $mnt -Recurse -Force -ErrorAction SilentlyContinue } } catch {}
             }
@@ -7468,9 +7606,11 @@ $result
                 $bcdHata = OnyuklemeKaydiniOlustur $res.Harf $mm
                 if ($bcdHata) {
                     if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
+                    KurulumGirdileriniKilitle $false
                     $TxtAdim3Durum.Text = ($mm.bolumHata -f ($mm.bcdOlusturulamadi -f $bcdHata))
                     $TxtAdim3Durum.Foreground = $RenkDonusturucu.ConvertFromString('#FB7185')
                 } else {
+                    KurulumGirdileriniKilitle $false
                     $TxtAdim3Durum.Text = ($mm.bolumIsoAyiklandi -f $res.Harf) + ' ' + ($mm.bolumOnyuklemeEklendi -f $mm.bcdGirisAdi)
                     $TxtAdim3Durum.Foreground = $RenkDonusturucu.ConvertFromString('#2DD4BF')
                     $script:BolumAdimTumuTamam = $true
@@ -7479,6 +7619,7 @@ $result
                 }
             } else {
                 if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
+                KurulumGirdileriniKilitle $false
                 $errMsg = $mm.bolumBilinmeyenHata
                 if ($res -and $res.HataAnahtari -and $mm.ContainsKey($res.HataAnahtari)) {
                     $errMsg = [string]$mm[$res.HataAnahtari]
@@ -7509,6 +7650,7 @@ $result
             if ($res -and $res.ShrinkableEksik) {
                 $script:BolumOlusturTimer.Stop()
                 if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
+                KurulumGirdileriniKilitle $false
                 $shrinkableGB = $res.ShrinkableGB
                 $TxtAdim3Durum.Text = ($mm.bolumKucultulemez -f $shrinkableGB)
                 $TxtAdim3Durum.Foreground = $RenkDonusturucu.ConvertFromString('#FB7185')
@@ -7527,12 +7669,13 @@ $result
                 if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
                 $kurulumTemizlikScripti = ''
                 try { $kurulumTemizlikScripti = KurulumSonuTemizlikScriptiOlustur $res } catch { $kurulumTemizlikScripti = '' }
-                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.HesapOlustur, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti
+                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.HesapOlustur, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti, $script:BolumSecenek.AutounattendXml, $script:BolumSecenek.KullaniciAdi
                 $script:BolumOlusturTimer.Start()
                 return
             } else {
                 $script:BolumOlusturTimer.Stop()
                 if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
+                KurulumGirdileriniKilitle $false
                 $errMsg = $mm.bolumBilinmeyenHata
                 if ($res -and $res.Error) { $errMsg = $res.Error }
                 if (-not $errMsg) { $errMsg = $mm.bolumBilinmeyenHata }
