@@ -1,5 +1,5 @@
 <div align="center">
-
+<img src="logo.gif" alt="logo" width="160">
 # Windows Easy Format
 
 **Dahili diskten Windows kurulumu hazırlayan, tek dosyalık PowerShell uygulaması**
