@@ -238,7 +238,7 @@ $Diller = @{
         bolumHata = "Hata: {0}"
         bolumBilinmeyenHata = "Bilinmeyen hata"
         isoDosyaBulunamadi = "ISO dosyası bulunamadı."
-        isoSurucuHarfAlinamadi = "ISO sürücü harfi alınamadı."
+        isoSurucuHarfAlinamadi = "ISO bağlantısı hazırlanamadı."
         isoKopyalanamadi = "Dosyalar kopyalanamadı (robocopy kodu {0})."
         isoAutounattendYok = "Kurulum seçenek dosyası (autounattend.xml) bulunamadı."
         ayarDogrulanamadi = "Kurulum ayarları doğrulanamadı. Kullanıcı adı güvenli biçimde uygulanamadığı için işlem başlatılmadı."
@@ -516,7 +516,7 @@ $Diller = @{
         bolumHata = "Error: {0}"
         bolumBilinmeyenHata = "Unknown error"
         isoDosyaBulunamadi = "ISO file not found."
-        isoSurucuHarfAlinamadi = "ISO drive letter could not be read."
+        isoSurucuHarfAlinamadi = "ISO image could not be mounted."
         isoKopyalanamadi = "Files could not be copied (robocopy code {0})."
         isoAutounattendYok = "Setup options file (autounattend.xml) not found."
         ayarDogrulanamadi = "Setup settings could not be verified. The operation was not started because the username could not be applied safely."
@@ -794,7 +794,7 @@ $Diller = @{
         bolumHata = "Fehler: {0}"
         bolumBilinmeyenHata = "Unbekannter Fehler"
         isoDosyaBulunamadi = "ISO-Datei nicht gefunden."
-        isoSurucuHarfAlinamadi = "Laufwerksbuchstabe der ISO konnte nicht ermittelt werden."
+        isoSurucuHarfAlinamadi = "ISO-Abbild konnte nicht bereitgestellt werden."
         isoKopyalanamadi = "Dateien konnten nicht kopiert werden (robocopy-Code {0})."
         isoAutounattendYok = "Setup-Optionsdatei (autounattend.xml) nicht gefunden."
         ayarDogrulanamadi = "Die Setup-Einstellungen konnten nicht überprüft werden. Der Vorgang wurde nicht gestartet, da der Benutzername nicht sicher angewendet werden konnte."
@@ -1072,7 +1072,7 @@ $Diller = @{
         bolumHata = "Erreur : {0}"
         bolumBilinmeyenHata = "Erreur inconnue"
         isoDosyaBulunamadi = "Fichier ISO introuvable."
-        isoSurucuHarfAlinamadi = "Lettre de lecteur de l'ISO introuvable."
+        isoSurucuHarfAlinamadi = "L'image ISO n'a pas pu être montée."
         isoKopyalanamadi = "Les fichiers n'ont pas pu être copiés (code robocopy {0})."
         isoAutounattendYok = "Fichier d'options d'installation (autounattend.xml) introuvable."
         ayarDogrulanamadi = "Les paramètres d'installation n'ont pas pu être vérifiés. L'opération n'a pas été lancée car le nom d'utilisateur n'a pas pu être appliqué en toute sécurité."
@@ -1350,7 +1350,7 @@ $Diller = @{
         bolumHata = "Error: {0}"
         bolumBilinmeyenHata = "Error desconocido"
         isoDosyaBulunamadi = "No se encontró el archivo ISO."
-        isoSurucuHarfAlinamadi = "No se pudo obtener la letra de unidad de la ISO."
+        isoSurucuHarfAlinamadi = "No se pudo montar la imagen ISO."
         isoKopyalanamadi = "No se pudieron copiar los archivos (código robocopy {0})."
         isoAutounattendYok = "No se encontró el archivo de opciones de instalación (autounattend.xml)."
         ayarDogrulanamadi = "No se pudieron verificar los ajustes de instalación. La operación no se inició porque no se pudo aplicar el nombre de usuario de forma segura."
@@ -3620,10 +3620,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.9">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.0">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.9" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.0" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4499,7 +4499,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.9"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.0"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6584,6 +6584,13 @@ function AltSurecleriSonlandir {
                 Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
         }
     } catch {}
+    try {
+        $isoTemp = Join-Path $env:SystemRoot 'Temp'
+        if (Test-Path -LiteralPath $isoTemp) {
+            Get-ChildItem -LiteralPath $isoTemp -Force -Directory -Filter 'format-araci-iso-*' -ErrorAction SilentlyContinue |
+                ForEach-Object { & cmd.exe /c "rmdir `"$($_.FullName)`"" 2>$null | Out-Null }
+        }
+    } catch {}
 }
 function CikistaTemizle {
     $yeniden = [bool]$script:YenidenBaslatiliyor
@@ -6632,6 +6639,8 @@ function CikistaTemizle {
         }
         Get-ChildItem -LiteralPath $env:TEMP -Force -File -Filter 'format-araci-dp-*.txt' -ErrorAction SilentlyContinue |
             Remove-Item -Force -ErrorAction SilentlyContinue
+        Get-ChildItem -LiteralPath (Join-Path $env:SystemRoot 'Temp') -Force -Directory -Filter 'format-araci-iso-*' -ErrorAction SilentlyContinue |
+            ForEach-Object { & cmd.exe /c "rmdir `"$($_.FullName)`"" 2>$null | Out-Null }
     } catch {}
     if (-not $yeniden) {
         try {
@@ -8314,6 +8323,7 @@ $script:UsbJobScript = @'
 param($diskNo, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $autounattendXml, $hesapAdi, $partStyle, $fsType)
 $result = @{ Success = $false; Harf = ''; HataAnahtari = ''; HataArg = $null; Error = ''; Boot = $partStyle; DosyaSistemi = $fsType }
 $mounted = $false
+$isoBaglanti = $null
 $uefiNtfsUrl = 'https://raw.githubusercontent.com/pbatard/rufus/v4.16/res/uefi/uefi-ntfs.img'
 $uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E'
 $uefiNtfsBoyut = 1048576
@@ -8349,16 +8359,36 @@ try {
 
     DurumYaz 'isoBaglaniyor'
     YuzdeYaz 3
-    Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
+    # ISO'yu surucu harfi atamadan bagla; Windows Explorer/AutoPlay penceresi acilmaz.
+    $harfsizMount = $false
+    try { $harfsizMount = [bool]((Get-Command Mount-DiskImage -ErrorAction Stop).Parameters.ContainsKey('NoDriveLetter')) } catch {}
+    if ($harfsizMount) {
+        Mount-DiskImage -ImagePath $iso -NoDriveLetter -ErrorAction Stop | Out-Null
+    } else {
+        Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
+    }
     $mounted = $true
     $vol = $null
     for ($i = 1; $i -le 10; $i++) {
         $vol = Get-DiskImage -ImagePath $iso | Get-Volume -ErrorAction SilentlyContinue
-        if ($vol -and $vol.DriveLetter) { break }
-        if ($i -lt 10) { Start-Sleep -Seconds 2 }
+        if ($vol -and ($vol.UniqueId -or $vol.DriveLetter)) { break }
+        if ($i -lt 10) { Start-Sleep -Seconds 1 }
     }
-    if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
-    $kaynak = "$($vol.DriveLetter):\"
+    if ($harfsizMount) {
+        if (-not $vol -or -not $vol.UniqueId) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü yolu alınamadı.' }
+        $isoKok = [string]$vol.Path
+        if (-not $isoKok) { $isoKok = [string]$vol.UniqueId }
+        if (-not $isoKok.EndsWith('\')) { $isoKok += '\' }
+        $islemTemp = Join-Path $env:SystemRoot 'Temp'
+        if (-not (Test-Path -LiteralPath $islemTemp)) { New-Item -ItemType Directory -Path $islemTemp -Force | Out-Null }
+        $isoBaglanti = Join-Path $islemTemp ("format-araci-iso-" + [guid]::NewGuid().ToString('N'))
+        & cmd.exe /c "mklink /J `"$isoBaglanti`" `"$isoKok`"" | Out-Null
+        if (-not (Test-Path -LiteralPath $isoBaglanti)) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO bağlantı klasörü oluşturulamadı.' }
+        $kaynak = $isoBaglanti
+    } else {
+        if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
+        $kaynak = "$($vol.DriveLetter):\"
+    }
     $kaynakSources = Join-Path $kaynak 'sources'
     if ($fsType -ne 'NTFS' -and (Test-Path -LiteralPath $kaynakSources)) {
         $buyukDosya = @(Get-ChildItem -LiteralPath $kaynakSources -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge 4GB -and $_.Name -ne 'install.wim' } | Select-Object -First 1)
@@ -8424,7 +8454,7 @@ try {
             throw 'NTFS bölüm düzeni hesaplanamadı.'
         }
         try {
-            $part = New-Partition -DiskNumber ([int]$diskNo) -Offset 1MB -Size $anaBoyut -AssignDriveLetter -ErrorAction Stop
+            $part = New-Partition -DiskNumber ([int]$diskNo) -Offset 1MB -Size $anaBoyut -AssignDriveLetter:$false -ErrorAction Stop
             $ekPart = New-Partition -DiskNumber ([int]$diskNo) -Offset $ekOffset -Size $ekBoyut -GptType '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}' -ErrorAction Stop
         } catch {
             $result.HataAnahtari = 'usbDiskHazirlanamadi'
@@ -8498,9 +8528,9 @@ try {
         try { Update-HostStorageCache -ErrorAction SilentlyContinue } catch {}
         YuzdeYaz 9
     } elseif ($diskBoyut -gt 30GB -and $fsType -ne 'NTFS') {
-        $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter -ErrorAction Stop
+        $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter:$false -ErrorAction Stop
     } else {
-        $part = New-Partition -DiskNumber ([int]$diskNo) -UseMaximumSize -AssignDriveLetter -ErrorAction Stop
+        $part = New-Partition -DiskNumber ([int]$diskNo) -UseMaximumSize -AssignDriveLetter:$false -ErrorAction Stop
     }
     Start-Sleep -Seconds 1
     if ($partStyle -eq 'MBR') {
@@ -8512,13 +8542,6 @@ try {
             throw "MBR bolumu aktif isaretlenemedi: $($_.Exception.Message)"
         }
     }
-    $harf = $null
-    for ($i = 0; $i -lt 30; $i++) {
-        $p2 = Get-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $part.PartitionNumber -ErrorAction SilentlyContinue
-        if ($p2 -and $p2.DriveLetter) { $harf = [string]$p2.DriveLetter; break }
-        Start-Sleep -Milliseconds 500
-    }
-    if (-not $harf) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü harfi atanamadı.'; throw 'USB sürücü harfi alınamadı.' }
     $fsSecim = if ($fsType -eq 'NTFS') { 'NTFS' } else { 'FAT32' }
     YuzdeYaz 9
     $fmtTamam = $false
@@ -8537,6 +8560,33 @@ try {
         $result.HataAnahtari = 'usbDiskHazirlanamadi'
         $result.HataArg = $fmtHata
         throw "USB bicimlendirilemedi: $fmtHata"
+    }
+    # Surucu harfi bicimlendirme bittikten SONRA atanir; aksi halde Windows ham bolum icin
+    # "diski bicimlendirmeniz gerekli" uyarisini gosterebilir.
+    $harf = $null
+    $harfHata = ''
+    $harfAtandi = $false
+    for ($i = 1; $i -le 3; $i++) {
+        try {
+            Add-PartitionAccessPath -DiskNumber ([int]$diskNo) -PartitionNumber ([int]$part.PartitionNumber) -AssignDriveLetter -ErrorAction Stop
+            $harfAtandi = $true
+            break
+        } catch {
+            $harfHata = $_.Exception.Message
+            if ($i -lt 3) { Start-Sleep -Seconds 1 }
+        }
+    }
+    if ($harfAtandi) {
+        for ($i = 0; $i -lt 30; $i++) {
+            $p2 = Get-Partition -DiskNumber ([int]$diskNo) -PartitionNumber ([int]$part.PartitionNumber) -ErrorAction SilentlyContinue
+            if ($p2 -and $p2.DriveLetter) { $harf = [string]$p2.DriveLetter; break }
+            Start-Sleep -Milliseconds 500
+        }
+    }
+    if (-not $harf) {
+        $result.HataAnahtari = 'usbDiskHazirlanamadi'
+        $result.HataArg = if ($harfHata) { $harfHata } else { 'Sürücü harfi atanamadı.' }
+        throw 'USB sürücü harfi alınamadı.'
     }
     $hedef = "${harf}:\"
     for ($i = 0; $i -lt 30; $i++) {
@@ -8559,6 +8609,11 @@ try {
     $kopyaToplam = if ($wimBol) { [int64]($isoBoyut - $wimBoyut) } else { [int64]$isoBoyut }
     if ($kopyaToplam -le 0) { $kopyaToplam = [int64]$isoBoyut }
     if ($kopyaToplam -le 0) { $kopyaToplam = 1 }
+    # Toplam yazim = robocopy kopyasi + varsa DISM parca yazimi. Ilerleme %10-%88 araliginda
+    # gercek yazilan bayt oranina gore hesaplanir; boylece uzun suren bolme adimi da canli ilerler.
+    $yazimToplam = [int64]$kopyaToplam
+    if ($wimBol) { $yazimToplam += [int64]$wimBoyut }
+    if ($yazimToplam -le 0) { $yazimToplam = 1 }
     $surucuBilgi = $null
     $bosBos = [int64]0
     try {
@@ -8572,20 +8627,23 @@ try {
             try {
                 $yazilan = $bosBos - [int64]$surucuBilgi.AvailableFreeSpace
                 if ($yazilan -lt 0) { $yazilan = 0 }
+                if ($yazilan -gt $kopyaToplam) { $yazilan = $kopyaToplam }
             } catch {}
         }
-        $oran = [double]$yazilan / [double]$kopyaToplam
+        $oran = [double]$yazilan / [double]$yazimToplam
         if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
-        YuzdeYaz ([int](10 + [math]::Floor($oran * 72)))
+        YuzdeYaz ([int](10 + [math]::Floor($oran * 78)))
         Start-Sleep -Milliseconds 700
     }
     $rcProc.WaitForExit()
     $kod = [int]$rcProc.ExitCode
-    YuzdeYaz 82
+    $kopyaSonYuzde = [int](10 + [math]::Floor(([double]$kopyaToplam / [double]$yazimToplam) * 78))
+    if ($kopyaSonYuzde -gt 88) { $kopyaSonYuzde = 88 }
+    YuzdeYaz $kopyaSonYuzde
     if ($kod -ge 8) { $result.HataAnahtari = 'usbKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     if ($wimBol) {
         DurumYaz 'usbWimBolunuyor'
-        YuzdeYaz 82
+        YuzdeYaz $kopyaSonYuzde
         $hedefSources = Join-Path $hedef 'sources'
         if (-not (Test-Path -LiteralPath $hedefSources)) { New-Item -ItemType Directory -Path $hedefSources -Force -ErrorAction Stop | Out-Null }
         $swm = Join-Path $hedefSources 'install.swm'
@@ -8601,9 +8659,10 @@ try {
                     if ($swmToplam -lt 0) { $swmToplam = 0 }
                 } catch {}
             }
-            $oran = if ($wimBoyut -gt 0) { [double]$swmToplam / [double]$wimBoyut } else { 1 }
+            $toplamYazilan = [int64]$kopyaToplam + [int64]$swmToplam
+            $oran = [double]$toplamYazilan / [double]$yazimToplam
             if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
-            YuzdeYaz ([int](82 + [math]::Floor($oran * 8)))
+            YuzdeYaz ([int](10 + [math]::Floor($oran * 78)))
             Start-Sleep -Milliseconds 700
         }
         $dismProc.WaitForExit()
@@ -8767,6 +8826,7 @@ try {
 } catch {
     $result.Error = $_.Exception.Message
 } finally {
+    if ($isoBaglanti) { try { & cmd.exe /c "rmdir `"$isoBaglanti`"" 2>$null | Out-Null } catch {} }
     if ($mounted) { try { Dismount-DiskImage -ImagePath $iso -ErrorAction SilentlyContinue | Out-Null } catch {} }
 }
 $result
@@ -9101,23 +9161,43 @@ $result
 param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik, $autounattendXml, $hesapAdi)
 $result = @{ Success = $false; Harf = $harf; Error = '' }
 $mounted = $false
+$isoBaglanti = $null
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
 try {
     DurumYaz 'isoKontrolEdiliyor'
     if (-not $iso -or -not (Test-Path -LiteralPath $iso)) { $result.HataAnahtari = 'isoDosyaBulunamadi'; throw 'ISO dosyası bulunamadı.' }
     Start-Sleep -Seconds 5
     DurumYaz 'isoBaglaniyor'
-    Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
+    $harfsizMount = $false
+    try { $harfsizMount = [bool]((Get-Command Mount-DiskImage -ErrorAction Stop).Parameters.ContainsKey('NoDriveLetter')) } catch {}
+    if ($harfsizMount) {
+        Mount-DiskImage -ImagePath $iso -NoDriveLetter -ErrorAction Stop | Out-Null
+    } else {
+        Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
+    }
     $mounted = $true
     $vol = $null
     for ($i = 1; $i -le 3; $i++) {
         $vol = Get-DiskImage -ImagePath $iso | Get-Volume -ErrorAction SilentlyContinue
-        if ($vol -and $vol.DriveLetter) { break }
+        if ($vol -and ($vol.UniqueId -or $vol.DriveLetter)) { break }
         if ($i -lt 3) { Start-Sleep -Seconds 5 }
     }
-    if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
+    if ($harfsizMount) {
+        if (-not $vol -or -not $vol.UniqueId) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü yolu alınamadı.' }
+        $isoKok = [string]$vol.Path
+        if (-not $isoKok) { $isoKok = [string]$vol.UniqueId }
+        if (-not $isoKok.EndsWith('\')) { $isoKok += '\' }
+        $islemTemp = Join-Path $env:SystemRoot 'Temp'
+        if (-not (Test-Path -LiteralPath $islemTemp)) { New-Item -ItemType Directory -Path $islemTemp -Force | Out-Null }
+        $isoBaglanti = Join-Path $islemTemp ("format-araci-iso-" + [guid]::NewGuid().ToString('N'))
+        & cmd.exe /c "mklink /J `"$isoBaglanti`" `"$isoKok`"" | Out-Null
+        if (-not (Test-Path -LiteralPath $isoBaglanti)) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO bağlantı klasörü oluşturulamadı.' }
+        $kaynak = $isoBaglanti
+    } else {
+        if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
+        $kaynak = "$($vol.DriveLetter):\"
+    }
     DurumYaz 'imajAyiklaniyor'
-    $kaynak = "$($vol.DriveLetter):\"
     $hedef = "${harf}:\"
     & robocopy.exe $kaynak $hedef /E /NFL /NDL /NJH /NJS /NP /R:1 /W:1 | Out-Null
     $kod = $LASTEXITCODE
@@ -9244,6 +9324,7 @@ try {
 } catch {
     $result.Error = $_.Exception.Message
 } finally {
+    if ($isoBaglanti) { try { & cmd.exe /c "rmdir `"$isoBaglanti`"" 2>$null | Out-Null } catch {} }
     if ($mounted) { try { Dismount-DiskImage -ImagePath $iso -ErrorAction SilentlyContinue | Out-Null } catch {} }
 }
 $result
