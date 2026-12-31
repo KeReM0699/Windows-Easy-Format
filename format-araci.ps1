@@ -3504,10 +3504,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.4">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.5">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.4" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.5" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3773,8 +3773,12 @@ Add-Type -AssemblyName PresentationFramework
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="TxtUsbIslemBaslik" Text="" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"
-                               HorizontalAlignment="Center" Margin="0,0,0,14"/>
-                    <ProgressBar IsIndeterminate="True" Width="300" Height="6" Margin="0,0,0,16"/>
+                               HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <StackPanel Width="380" Margin="0,0,0,14">
+                        <TextBlock x:Name="TxtUsbIslemYuzde" Text="%0" FontSize="14" FontWeight="Bold" Foreground="#4ADE80"
+                                   HorizontalAlignment="Right" Margin="0,0,2,5"/>
+                        <ProgressBar x:Name="PrgUsbIslem" Height="14" Minimum="0" Maximum="100" Value="0" Foreground="#22C55E"/>
+                    </StackPanel>
                     <TextBlock x:Name="TxtUsbIslemAdim" Text="" FontSize="13" Foreground="#E6EDF7"
                                TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
                     <TextBlock x:Name="TxtUsbIslemUyari" Text="" FontSize="11.5" Foreground="#FBBF24"
@@ -3864,6 +3868,8 @@ $ChkUsbOnay = $window.FindName("ChkUsbOnay")
 $BtnUsbBaslat = $window.FindName("BtnUsbBaslat")
 $BtnUsbVazgec = $window.FindName("BtnUsbVazgec")
 $TxtUsbIslemBaslik = $window.FindName("TxtUsbIslemBaslik")
+$TxtUsbIslemYuzde = $window.FindName("TxtUsbIslemYuzde")
+$PrgUsbIslem = $window.FindName("PrgUsbIslem")
 $TxtUsbIslemAdim = $window.FindName("TxtUsbIslemAdim")
 $TxtUsbIslemUyari = $window.FindName("TxtUsbIslemUyari")
 $PnlBolumTespit = $window.FindName("PnlBolumTespit")
@@ -4275,7 +4281,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.4"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.5"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6165,7 +6171,7 @@ function CikistaTemizle {
         }
     } catch {}
     try {
-        foreach ($f in @($script:BolumDurumDosyasi, $script:UsbDurumDosyasi)) {
+        foreach ($f in @($script:BolumDurumDosyasi, $script:UsbDurumDosyasi, $script:UsbYuzdeDosyasi)) {
             if ($f -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }
         }
     } catch {}
@@ -7717,6 +7723,7 @@ $BtnBolumTamamDevam.Add_Click({
 
 # --- USB'ye yazdirma ---
 $script:UsbDurumDosyasi = Join-Path $env:TEMP 'format-araci-usb-durum.txt'
+$script:UsbYuzdeDosyasi = $script:UsbDurumDosyasi + '.yuzde'
 $script:UsbJob = $null
 $script:UsbTimer = $null
 $script:UsbDiskler = @()
@@ -7798,8 +7805,13 @@ $uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E
 $uefiNtfsBoyut = 1048576
 if (-not $fsType) { $fsType = 'FAT32' }
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
+function YuzdeYaz([int]$p) {
+    if ($p -lt 0) { $p = 0 } elseif ($p -gt 100) { $p = 100 }
+    try { [System.IO.File]::WriteAllText(($durum + '.yuzde'), [string]$p) } catch {}
+}
 try {
     DurumYaz 'isoKontrolEdiliyor'
+    YuzdeYaz 1
     if (-not $iso -or -not (Test-Path -LiteralPath $iso)) { $result.HataAnahtari = 'isoDosyaBulunamadi'; throw 'ISO dosyası bulunamadı.' }
     $disk = Get-Disk -Number ([int]$diskNo) -ErrorAction Stop
     if (-not $disk -or $disk.BusType -ne 'USB' -or $disk.IsSystem -or $disk.IsBoot) { $result.HataAnahtari = 'usbDiskUygunDegil'; throw 'Seçili disk bir USB disk değil.' }
@@ -7822,6 +7834,7 @@ try {
     if ($diskBoyut -lt $isoBoyut -or $kullanilabilirBoyut -lt $isoBoyut -or ($ntfsGpt -and $anaBoyut -le 0)) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
 
     DurumYaz 'isoBaglaniyor'
+    YuzdeYaz 3
     Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
     $mounted = $true
     $vol = $null
@@ -7843,6 +7856,7 @@ try {
     }
 
     DurumYaz 'usbHazirlaniyor'
+    YuzdeYaz 5
     try { Set-Disk -Number ([int]$diskNo) -IsReadOnly $false -ErrorAction SilentlyContinue } catch {}
     try { Set-Disk -Number ([int]$diskNo) -IsOffline $false -ErrorAction SilentlyContinue } catch {}
     $hazir = $false
@@ -7887,6 +7901,7 @@ try {
             throw 'Disk bicimi istenen stile cevrilemedi.'
         }
     }
+    YuzdeYaz 7
     $ekPart = $null
     if ($ntfsGpt) {
         if ($anaBoyut -le 0 -or $ekOffset -le 0) {
@@ -7904,6 +7919,7 @@ try {
             throw "NTFS bölümleri oluşturulamadı: $($_.Exception.Message)"
         }
         DurumYaz 'usbUefiNtfsHazirlaniyor'
+        YuzdeYaz 8
         $imgYol = Join-Path $env:TEMP ("format-araci-uefi-ntfs-" + [guid]::NewGuid().ToString('N') + ".img")
         try {
             Invoke-WebRequest -Uri $uefiNtfsUrl -OutFile $imgYol -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop | Out-Null
@@ -7950,6 +7966,7 @@ try {
             if ($akis) { try { $akis.Dispose() } catch {} }
         }
         try { Update-HostStorageCache -ErrorAction SilentlyContinue } catch {}
+        YuzdeYaz 9
     } elseif ($diskBoyut -gt 30GB -and $fsType -ne 'NTFS') {
         $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter -ErrorAction Stop
     } else {
@@ -7973,6 +7990,7 @@ try {
     }
     if (-not $harf) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü harfi atanamadı.'; throw 'USB sürücü harfi alınamadı.' }
     $fsSecim = if ($fsType -eq 'NTFS') { 'NTFS' } else { 'FAT32' }
+    YuzdeYaz 9
     $fmtTamam = $false
     $fmtHata = ''
     for ($i = 1; $i -le 3; $i++) {
@@ -7998,7 +8016,9 @@ try {
     if (-not (Test-Path -LiteralPath $hedef)) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü erişilebilir değil.'; throw 'USB sürücüsüne erişilemedi.' }
 
     DurumYaz 'usbKopyalaniyor'
+    YuzdeYaz 10
     $wimYolu = Join-Path (Join-Path $kaynak 'sources') 'install.wim'
+    $wimBoyut = [int64]0
     $wimBol = $false
     if ($fsType -ne 'NTFS' -and (Test-Path -LiteralPath $wimYolu)) {
         $wimBoyut = [int64](Get-Item -LiteralPath $wimYolu).Length
@@ -8006,20 +8026,64 @@ try {
     }
     $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1')
     if ($wimBol) { $rcArgs += @('/XF', 'install.wim') }
-    & robocopy.exe @rcArgs | Out-Null
-    $kod = $LASTEXITCODE
+    $kopyaToplam = if ($wimBol) { [int64]($isoBoyut - $wimBoyut) } else { [int64]$isoBoyut }
+    if ($kopyaToplam -le 0) { $kopyaToplam = [int64]$isoBoyut }
+    if ($kopyaToplam -le 0) { $kopyaToplam = 1 }
+    $surucuBilgi = $null
+    $bosBos = [int64]0
+    try {
+        $surucuBilgi = New-Object System.IO.DriveInfo($harf)
+        $bosBos = [int64]$surucuBilgi.AvailableFreeSpace
+    } catch {}
+    $rcProc = Start-Process -FilePath 'robocopy.exe' -ArgumentList ($rcArgs -join ' ') -PassThru -WindowStyle Hidden
+    while (-not $rcProc.HasExited) {
+        $yazilan = [int64]0
+        if ($surucuBilgi) {
+            try {
+                $yazilan = $bosBos - [int64]$surucuBilgi.AvailableFreeSpace
+                if ($yazilan -lt 0) { $yazilan = 0 }
+            } catch {}
+        }
+        $oran = [double]$yazilan / [double]$kopyaToplam
+        if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
+        YuzdeYaz ([int](10 + [math]::Floor($oran * 72)))
+        Start-Sleep -Milliseconds 700
+    }
+    $rcProc.WaitForExit()
+    $kod = [int]$rcProc.ExitCode
+    YuzdeYaz 82
     if ($kod -ge 8) { $result.HataAnahtari = 'usbKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     if ($wimBol) {
         DurumYaz 'usbWimBolunuyor'
+        YuzdeYaz 82
         $hedefSources = Join-Path $hedef 'sources'
         if (-not (Test-Path -LiteralPath $hedefSources)) { New-Item -ItemType Directory -Path $hedefSources -Force -ErrorAction Stop | Out-Null }
         $swm = Join-Path $hedefSources 'install.swm'
         $dismArgs = @('/English', '/Split-Image', ('/ImageFile:{0}' -f $wimYolu), ('/SWMFile:{0}' -f $swm), '/FileSize:3800')
-        & dism.exe @dismArgs | Out-Null
-        if ($LASTEXITCODE -ne 0) { $result.HataAnahtari = 'usbBolunemedi'; $result.HataArg = $LASTEXITCODE; throw "Büyük kurulum dosyası parçalara bölünemedi (DISM kodu $LASTEXITCODE)." }
+        $bolmeBaslangic = [int64]0
+        if ($surucuBilgi) { try { $bolmeBaslangic = [int64]$surucuBilgi.AvailableFreeSpace } catch {} }
+        $dismProc = Start-Process -FilePath 'dism.exe' -ArgumentList ($dismArgs -join ' ') -PassThru -WindowStyle Hidden
+        while (-not $dismProc.HasExited) {
+            $swmToplam = [int64]0
+            if ($surucuBilgi) {
+                try {
+                    $swmToplam = $bolmeBaslangic - [int64]$surucuBilgi.AvailableFreeSpace
+                    if ($swmToplam -lt 0) { $swmToplam = 0 }
+                } catch {}
+            }
+            $oran = if ($wimBoyut -gt 0) { [double]$swmToplam / [double]$wimBoyut } else { 1 }
+            if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
+            YuzdeYaz ([int](82 + [math]::Floor($oran * 8)))
+            Start-Sleep -Milliseconds 700
+        }
+        $dismProc.WaitForExit()
+        $dismKod = [int]$dismProc.ExitCode
+        if ($dismKod -ne 0) { $result.HataAnahtari = 'usbBolunemedi'; $result.HataArg = $dismKod; throw "Büyük kurulum dosyası parçalara bölünemedi (DISM kodu $dismKod)." }
     }
+    YuzdeYaz 90
 
     DurumYaz 'usbAyarlariUygulaniyor'
+    YuzdeYaz 91
     $aa = $null
     if ($bypass -or $yerelHesap -or $hesapOlustur) {
         if ([string]::IsNullOrEmpty($autounattendXml)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
@@ -8083,6 +8147,7 @@ try {
     }
     if ($aa -or $vmdHedef) {
         DurumYaz 'usbOnyuklemeDuzenleniyor'
+        YuzdeYaz 94
         $bootWim = Join-Path (Join-Path $hedef 'sources') 'boot.wim'
         if (-not (Test-Path -LiteralPath $bootWim)) {
             $result.HataAnahtari = 'usbDogrulanamadi'
@@ -8134,6 +8199,7 @@ try {
         }
     }
 
+    YuzdeYaz 96
     if ($partStyle -eq 'MBR') {
         $bsYol = Join-Path (Join-Path $kaynak 'boot') 'bootsect.exe'
         if (-not (Test-Path -LiteralPath $bsYol)) {
@@ -8151,7 +8217,9 @@ try {
         }
     }
 
+    YuzdeYaz 97
     DurumYaz 'usbDogrulaniyor'
+    YuzdeYaz 98
     $sourHedef = Join-Path $hedef 'sources'
     if (-not (Test-Path -LiteralPath (Join-Path $sourHedef 'boot.wim'))) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (boot.wim).' }
     $kurulumDosyasiVar = (Test-Path -LiteralPath (Join-Path $sourHedef 'install.wim')) -or (Test-Path -LiteralPath (Join-Path $sourHedef 'install.esd')) -or (Test-Path -LiteralPath (Join-Path $sourHedef 'install.swm'))
@@ -8163,6 +8231,7 @@ try {
         if ($ekler.Count -lt 1) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (UEFI:NTFS bölümü).' }
     }
     try { Write-VolumeCache -DriveLetter ([char]$harf) -ErrorAction SilentlyContinue } catch {}
+    YuzdeYaz 100
     $result.Success = $true
     $result.Harf = $harf
 } catch {
@@ -8257,10 +8326,13 @@ $BtnUsbBaslat.Add_Click({
     if ($PnlUsbSecim) { $PnlUsbSecim.Visibility = 'Collapsed' }
     if ($TxtUsbIslemBaslik) { $TxtUsbIslemBaslik.Text = $m.usbIslemBaslik }
     if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $m.usbAdimIso }
+    if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = '%0' }
+    if ($PrgUsbIslem) { $PrgUsbIslem.Value = 0 }
     if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
     if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Visible' }
     if ($window) { $window.Activate() }
     try { Remove-Item -LiteralPath $script:UsbDurumDosyasi -Force -ErrorAction SilentlyContinue } catch {}
+    try { Remove-Item -LiteralPath $script:UsbYuzdeDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     $sc = $script:UsbSecim
     $script:UsbJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:UsbJobScript)) -ArgumentList $sc.DiskNo, $sc.Iso, $sc.Hazirlik, $sc.Bypass, $sc.YerelHesap, $sc.HesapOlustur, $sc.Vmd, $script:UsbDurumDosyasi, $sc.AutounattendXml, $sc.KullaniciAdi, $sc.PartStyle, $sc.DosyaSistemi
     if (-not $script:UsbTimer) {
@@ -8271,6 +8343,21 @@ $BtnUsbBaslat.Add_Click({
             $mm = $script:Diller[$script:aktifDil]
             $durum = ''
             try { if (Test-Path -LiteralPath $script:UsbDurumDosyasi) { $durum = ([string](Get-Content -LiteralPath $script:UsbDurumDosyasi -Raw -ErrorAction SilentlyContinue)).Trim() } } catch {}
+            $yuzde = $null
+            try {
+                if (Test-Path -LiteralPath $script:UsbYuzdeDosyasi) {
+                    $hamYuzde = ([string](Get-Content -LiteralPath $script:UsbYuzdeDosyasi -Raw -ErrorAction SilentlyContinue)).Trim()
+                    $sayi = 0
+                    if ([int]::TryParse($hamYuzde, [ref]$sayi)) {
+                        if ($sayi -lt 0) { $sayi = 0 } elseif ($sayi -gt 100) { $sayi = 100 }
+                        $yuzde = $sayi
+                    }
+                }
+            } catch {}
+            if ($null -ne $yuzde) {
+                if ($PrgUsbIslem) { $PrgUsbIslem.Value = $yuzde }
+                if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = "%$yuzde" }
+            }
             $adimMetni = $mm.usbAdimHazirlaniyor
             switch ($durum) {
                 'isoKontrolEdiliyor' { $adimMetni = $mm.usbAdimIso }
@@ -8302,6 +8389,8 @@ $BtnUsbBaslat.Add_Click({
                 KurulumGirdileriniKilitle $false
                 if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
                 if ($res -and $res.Success) {
+                    if ($PrgUsbIslem) { $PrgUsbIslem.Value = 100 }
+                    if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = '%100' }
                     GenelMesajGoster ({ param($mm2) @{ Baslik = $mm2.usbTamamBaslik; Mesaj = $mm2.usbTamamMesaj } })
                 } else {
                     $hataMetni = $mm.usbHataBaslik
