@@ -20,6 +20,41 @@ $Diller = @{
         adminAtla         = "Geri sayımı atla"
         adminIptal        = "İptal"
         adminYenidenBaslatilamadi = "Yönetici olarak yeniden başlatılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
+        btnUsbYaz        = "USB'ye yazdır (Rufus gibi)"
+        usbNot           = "USB belleğe önyüklenebilir kurulum medyası hazırlar; bilgisayardaki disklere dokunmaz."
+        usbPanelBaslik   = "USB'ye Yazdır"
+        usbPanelAciklama = "Takılı USB disklerden birini seçin. Kurulum medyası seçilen USB'ye yazılır; hedef bilgisayarı USB'den açarak kurabilirsiniz."
+        usbDiskEtiket    = "USB disk"
+        usbYenile        = "Yenile"
+        usbDiskListeBos  = "Takılı USB disk bulunamadı. USB belleği takıp Yenile'ye basın."
+        usbDiskSatir     = "Disk {0} — {1} ({2} GB)"
+        usbBootEtiket    = "Önyükleme biçimi"
+        usbBootUefi      = "UEFI (GPT)"
+        usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
+        usbBootAciklama  = "Modern UEFI sistemler için UEFI (GPT) seçin. Yalnızca eski BIOS sistemler içinse Legacy (MBR) seçin."
+        usbUyari         = "DİKKAT: Seçili USB diskteki tüm bölümler ve veriler silinecek. Bu işlem geri alınamaz."
+        usbOnay          = "USB'deki tüm verilerin silineceğini anlıyorum."
+        usbBaslat        = "Yazdırmayı Başlat"
+        usbVazgec        = "Vazgeç"
+        usbIslemBaslik   = "USB hazırlanıyor"
+        usbIslemUyari    = "İşlem bitene kadar USB belleği çıkarmayın ve programı kapatmayın."
+        usbAdimIso       = "ISO dosyası bağlanıyor..."
+        usbAdimHazirlaniyor = "USB disk temizleniyor ve biçimlendiriliyor..."
+        usbAdimKopyalama = "Windows dosyaları USB'ye kopyalanıyor (birkaç dakika sürebilir)..."
+        usbAdimBolme     = "Büyük kurulum dosyası FAT32 için parçalara bölünüyor..."
+        usbAdimAyarlar   = "Kurulum ayarları uygulanıyor..."
+        usbAdimOnyukleme = "Önyükleme dosyaları düzenleniyor (boot.wim)..."
+        usbAdimDogrulama = "Yazma işlemi doğrulanıyor..."
+        usbTamamBaslik   = "USB hazır!"
+        usbTamamMesaj    = "Kurulum USB'si hazır. USB belleği güvenle çıkarabilirsiniz.`n`nHedef bilgisayarı USB'den önyükleyip Windows kurulumunu başlatabilirsiniz."
+        usbHataBaslik    = "USB'ye yazılamadı"
+        usbDiskBulunamadi = "Seçili USB disk bulunamadı. Takılı olduğundan emin olun."
+        usbDiskUygunDegil = "Seçili disk bir USB disk değil veya sistem diski."
+        usbDiskKucuk     = "USB disk boyutu, ISO içeriğini almaya yetmiyor."
+        usbKopyalanamadi = "Dosyalar USB'ye kopyalanamadı (robocopy kodu {0})."
+        usbBolunemedi    = "Büyük kurulum dosyası parçalara bölünemedi (DISM kodu {0})."
+        usbDogrulanamadi = "USB'ye yazılan kurulum dosyaları doğrulanamadı."
+        usbDiskHazirlanamadi = "USB disk hazırlanamadı: {0}"
         adminGeriSayim   = "Geri sayım"
         adminSaniye      = "saniye"
         adminYeniden     = "Yeniden başlatılıyor, lütfen bekleyin..."
@@ -253,6 +288,41 @@ $Diller = @{
         adminAtla         = "Skip countdown"
         adminIptal        = "Cancel"
         adminYenidenBaslatilamadi = "Could not restart as administrator. Check your internet connection and try again."
+        btnUsbYaz        = "Write to USB (like Rufus)"
+        usbNot           = "Creates bootable installation media on a USB flash drive; does not touch the computer's disks."
+        usbPanelBaslik   = "Write to USB"
+        usbPanelAciklama = "Select one of the connected USB disks. The installation media is written to the selected USB; you can boot the target computer from the USB to install."
+        usbDiskEtiket    = "USB disk"
+        usbYenile        = "Refresh"
+        usbDiskListeBos  = "No USB disk found. Plug in the USB flash drive and press Refresh."
+        usbDiskSatir     = "Disk {0} — {1} ({2} GB)"
+        usbBootEtiket    = "Boot mode"
+        usbBootUefi      = "UEFI (GPT)"
+        usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
+        usbBootAciklama  = "Choose UEFI (GPT) for modern UEFI systems. Choose Legacy (MBR) only for old BIOS systems."
+        usbUyari         = "WARNING: All partitions and data on the selected USB disk will be erased. This cannot be undone."
+        usbOnay          = "I understand that all data on the USB will be erased."
+        usbBaslat        = "Start Writing"
+        usbVazgec        = "Cancel"
+        usbIslemBaslik   = "Preparing USB"
+        usbIslemUyari    = "Do not remove the USB flash drive or close the program until the operation finishes."
+        usbAdimIso       = "Mounting the ISO file..."
+        usbAdimHazirlaniyor = "Erasing and formatting the USB disk..."
+        usbAdimKopyalama = "Copying Windows files to the USB (may take several minutes)..."
+        usbAdimBolme     = "Splitting the large installation file for FAT32..."
+        usbAdimAyarlar   = "Applying setup settings..."
+        usbAdimOnyukleme = "Editing boot files (boot.wim)..."
+        usbAdimDogrulama = "Verifying the written files..."
+        usbTamamBaslik   = "USB is ready!"
+        usbTamamMesaj    = "Installation USB is ready. You can safely remove the USB flash drive.`n`nBoot the target computer from the USB to start Windows Setup."
+        usbHataBaslik    = "Could not write to USB"
+        usbDiskBulunamadi = "Selected USB disk was not found. Make sure it is connected."
+        usbDiskUygunDegil = "The selected disk is not a USB disk or is a system disk."
+        usbDiskKucuk     = "The USB disk is not large enough to hold the ISO contents."
+        usbKopyalanamadi = "Files could not be copied to the USB (robocopy code {0})."
+        usbBolunemedi    = "The large installation file could not be split (DISM code {0})."
+        usbDogrulanamadi = "The files written to the USB could not be verified."
+        usbDiskHazirlanamadi = "The USB disk could not be prepared: {0}"
         adminGeriSayim   = "Countdown"
         adminSaniye      = "seconds"
         adminYeniden     = "Restarting, please wait..."
@@ -486,6 +556,41 @@ $Diller = @{
         adminAtla         = "Countdown überspringen"
         adminIptal        = "Abbrechen"
         adminYenidenBaslatilamadi = "Neustart als Administrator fehlgeschlagen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+        btnUsbYaz        = "Auf USB schreiben (wie Rufus)"
+        usbNot           = "Erstellt ein bootfähiges Installationsmedium auf einem USB-Stick; die Datenträger des Computers werden nicht verändert."
+        usbPanelBaslik   = "Auf USB schreiben"
+        usbPanelAciklama = "Wählen Sie einen angeschlossenen USB-Datenträger. Das Installationsmedium wird auf den ausgewählten USB-Stick geschrieben; Sie können den Zielcomputer vom USB-Stick starten."
+        usbDiskEtiket    = "USB-Datenträger"
+        usbYenile        = "Aktualisieren"
+        usbDiskListeBos  = "Kein USB-Datenträger gefunden. USB-Stick anschließen und auf Aktualisieren klicken."
+        usbDiskSatir     = "Datenträger {0} — {1} ({2} GB)"
+        usbBootEtiket    = "Startmodus"
+        usbBootUefi      = "UEFI (GPT)"
+        usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
+        usbBootAciklama  = "Wählen Sie UEFI (GPT) für moderne UEFI-Systeme. Wählen Sie Legacy (MBR) nur für alte BIOS-Systeme."
+        usbUyari         = "ACHTUNG: Alle Partitionen und Daten auf dem ausgewählten USB-Datenträger werden gelöscht. Dies kann nicht rückgängig gemacht werden."
+        usbOnay          = "Mir ist klar, dass alle Daten auf dem USB-Stick gelöscht werden."
+        usbBaslat        = "Schreiben starten"
+        usbVazgec        = "Abbrechen"
+        usbIslemBaslik   = "USB wird vorbereitet"
+        usbIslemUyari    = "USB-Stick nicht entfernen und das Programm nicht schließen, bis der Vorgang abgeschlossen ist."
+        usbAdimIso       = "ISO-Datei wird eingebunden..."
+        usbAdimHazirlaniyor = "USB-Datenträger wird gelöscht und formatiert..."
+        usbAdimKopyalama = "Windows-Dateien werden auf den USB kopiert (kann mehrere Minuten dauern)..."
+        usbAdimBolme     = "Große Installationsdatei wird für FAT32 aufgeteilt..."
+        usbAdimAyarlar   = "Setup-Einstellungen werden angewendet..."
+        usbAdimOnyukleme = "Startdateien werden bearbeitet (boot.wim)..."
+        usbAdimDogrulama = "Geschriebene Dateien werden überprüft..."
+        usbTamamBaslik   = "USB ist bereit!"
+        usbTamamMesaj    = "Der Installations-USB-Stick ist bereit. Sie können den USB-Stick sicher entfernen.`n`nStarten Sie den Zielcomputer vom USB-Stick, um die Windows-Installation zu beginnen."
+        usbHataBaslik    = "Schreiben auf USB fehlgeschlagen"
+        usbDiskBulunamadi = "Der ausgewählte USB-Datenträger wurde nicht gefunden. Stellen Sie sicher, dass er angeschlossen ist."
+        usbDiskUygunDegil = "Der ausgewählte Datenträger ist kein USB-Datenträger oder ein Systemdatenträger."
+        usbDiskKucuk     = "Der USB-Datenträger ist nicht groß genug für den ISO-Inhalt."
+        usbKopyalanamadi = "Dateien konnten nicht auf den USB kopiert werden (robocopy-Code {0})."
+        usbBolunemedi    = "Die große Installationsdatei konnte nicht aufgeteilt werden (DISM-Code {0})."
+        usbDogrulanamadi = "Die auf den USB geschriebenen Dateien konnten nicht überprüft werden."
+        usbDiskHazirlanamadi = "Der USB-Datenträger konnte nicht vorbereitet werden: {0}"
         adminGeriSayim   = "Countdown"
         adminSaniye      = "Sekunden"
         adminYeniden     = "Wird neu gestartet, bitte warten..."
@@ -719,6 +824,41 @@ $Diller = @{
         adminAtla         = "Ignorer le compte à rebours"
         adminIptal        = "Annuler"
         adminYenidenBaslatilamadi = "Impossible de redémarrer en tant qu'administrateur. Vérifiez votre connexion Internet et réessayez."
+        btnUsbYaz        = "Écrire sur USB (comme Rufus)"
+        usbNot           = "Crée un support d'installation amorçable sur une clé USB ; ne touche pas aux disques de l'ordinateur."
+        usbPanelBaslik   = "Écrire sur USB"
+        usbPanelAciklama = "Sélectionnez un disque USB connecté. Le support d'installation est écrit sur l'USB sélectionné ; vous pouvez démarrer l'ordinateur cible depuis l'USB pour installer."
+        usbDiskEtiket    = "Disque USB"
+        usbYenile        = "Actualiser"
+        usbDiskListeBos  = "Aucun disque USB trouvé. Branchez la clé USB puis cliquez sur Actualiser."
+        usbDiskSatir     = "Disque {0} — {1} ({2} GB)"
+        usbBootEtiket    = "Mode de démarrage"
+        usbBootUefi      = "UEFI (GPT)"
+        usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
+        usbBootAciklama  = "Choisissez UEFI (GPT) pour les systèmes UEFI modernes. Choisissez Legacy (MBR) uniquement pour les anciens systèmes BIOS."
+        usbUyari         = "ATTENTION : toutes les partitions et données du disque USB sélectionné seront supprimées. Cette opération est irréversible."
+        usbOnay          = "Je comprends que toutes les données de l'USB seront supprimées."
+        usbBaslat        = "Démarrer l'écriture"
+        usbVazgec        = "Annuler"
+        usbIslemBaslik   = "Préparation de l'USB"
+        usbIslemUyari    = "Ne retirez pas la clé USB et ne fermez pas le programme avant la fin de l'opération."
+        usbAdimIso       = "Montage du fichier ISO..."
+        usbAdimHazirlaniyor = "Effacement et formatage du disque USB..."
+        usbAdimKopyalama = "Copie des fichiers Windows sur l'USB (peut prendre plusieurs minutes)..."
+        usbAdimBolme     = "Division du gros fichier d'installation pour FAT32..."
+        usbAdimAyarlar   = "Application des paramètres d'installation..."
+        usbAdimOnyukleme = "Modification des fichiers de démarrage (boot.wim)..."
+        usbAdimDogrulama = "Vérification des fichiers écrits..."
+        usbTamamBaslik   = "USB prêt !"
+        usbTamamMesaj    = "La clé USB d'installation est prête. Vous pouvez retirer la clé USB en toute sécurité.`n`nDémarrez l'ordinateur cible depuis l'USB pour lancer l'installation de Windows."
+        usbHataBaslik    = "Échec de l'écriture sur USB"
+        usbDiskBulunamadi = "Le disque USB sélectionné est introuvable. Vérifiez qu'il est bien connecté."
+        usbDiskUygunDegil = "Le disque sélectionné n'est pas un disque USB ou est un disque système."
+        usbDiskKucuk     = "Le disque USB est trop petit pour contenir le contenu de l'ISO."
+        usbKopyalanamadi = "Impossible de copier les fichiers sur l'USB (code robocopy {0})."
+        usbBolunemedi    = "Impossible de diviser le gros fichier d'installation (code DISM {0})."
+        usbDogrulanamadi = "Les fichiers écrits sur l'USB n'ont pas pu être vérifiés."
+        usbDiskHazirlanamadi = "Impossible de préparer le disque USB : {0}"
         adminGeriSayim   = "Compte à rebours"
         adminSaniye      = "secondes"
         adminYeniden     = "Redémarrage, veuillez patienter..."
@@ -952,6 +1092,41 @@ $Diller = @{
         adminAtla         = "Omitir cuenta atrás"
         adminIptal        = "Cancelar"
         adminYenidenBaslatilamadi = "No se pudo reiniciar como administrador. Compruebe su conexión a Internet e inténtelo de nuevo."
+        btnUsbYaz        = "Escribir en USB (como Rufus)"
+        usbNot           = "Crea un medio de instalación de arranque en una unidad USB; no modifica los discos del equipo."
+        usbPanelBaslik   = "Escribir en USB"
+        usbPanelAciklama = "Seleccione una unidad USB conectada. El medio de instalación se escribe en la USB seleccionada; puede arrancar el equipo de destino desde la USB para instalar."
+        usbDiskEtiket    = "Unidad USB"
+        usbYenile        = "Actualizar"
+        usbDiskListeBos  = "No se encontró ninguna unidad USB. Conecte la memoria USB y pulse Actualizar."
+        usbDiskSatir     = "Disco {0} — {1} ({2} GB)"
+        usbBootEtiket    = "Modo de arranque"
+        usbBootUefi      = "UEFI (GPT)"
+        usbBootLegacy    = "Legacy BIOS / UEFI-CSM (MBR)"
+        usbBootAciklama  = "Elija UEFI (GPT) para sistemas UEFI modernos. Elija Legacy (MBR) solo para sistemas BIOS antiguos."
+        usbUyari         = "ATENCIÓN: Se borrarán todas las particiones y datos de la unidad USB seleccionada. Esta acción no se puede deshacer."
+        usbOnay          = "Entiendo que se borrarán todos los datos de la USB."
+        usbBaslat        = "Iniciar escritura"
+        usbVazgec        = "Cancelar"
+        usbIslemBaslik   = "Preparando USB"
+        usbIslemUyari    = "No extraiga la memoria USB ni cierre el programa hasta que finalice la operación."
+        usbAdimIso       = "Montando el archivo ISO..."
+        usbAdimHazirlaniyor = "Borrando y formateando la unidad USB..."
+        usbAdimKopyalama = "Copiando archivos de Windows a la USB (puede tardar varios minutos)..."
+        usbAdimBolme     = "Dividiendo el archivo de instalación grande para FAT32..."
+        usbAdimAyarlar   = "Aplicando la configuración de instalación..."
+        usbAdimOnyukleme = "Editando los archivos de arranque (boot.wim)..."
+        usbAdimDogrulama = "Verificando los archivos escritos..."
+        usbTamamBaslik   = "¡USB lista!"
+        usbTamamMesaj    = "El USB de instalación está listo. Puede extraer la memoria USB con seguridad.`n`nArranque el equipo de destino desde la USB para iniciar la instalación de Windows."
+        usbHataBaslik    = "No se pudo escribir en la USB"
+        usbDiskBulunamadi = "No se encontró la unidad USB seleccionada. Asegúrese de que esté conectada."
+        usbDiskUygunDegil = "La unidad seleccionada no es una unidad USB o es una unidad del sistema."
+        usbDiskKucuk     = "La unidad USB no tiene espacio suficiente para el contenido de la ISO."
+        usbKopyalanamadi = "No se pudieron copiar los archivos a la USB (código robocopy {0})."
+        usbBolunemedi    = "No se pudo dividir el archivo de instalación grande (código DISM {0})."
+        usbDogrulanamadi = "No se pudieron verificar los archivos escritos en la USB."
+        usbDiskHazirlanamadi = "No se pudo preparar la unidad USB: {0}"
         adminGeriSayim   = "Cuenta atrás"
         adminSaniye      = "segundos"
         adminYeniden     = "Reiniciando, espere por favor..."
@@ -3264,6 +3439,9 @@ Add-Type -AssemblyName PresentationFramework
 
                             <Button x:Name="BtnBolumOlustur" Style="{StaticResource PillBirincil}" Height="48" MinWidth="330" Padding="30,0"
                                     IsEnabled="False" HorizontalAlignment="Center" Margin="0,26,0,0" FontSize="13.5" FontWeight="SemiBold"/>
+                            <Button x:Name="BtnUsbYaz" Style="{StaticResource PillKoyu}" Height="48" MinWidth="330" Padding="30,0"
+                                    IsEnabled="False" HorizontalAlignment="Center" Margin="0,10,0,0" FontSize="13.5" Foreground="#5EEAD4"/>
+                            <TextBlock x:Name="TxtUsbNot" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,0"/>
                         </StackPanel>
                     </Border>
 
@@ -3276,10 +3454,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.18">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.0">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.18" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.0" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3484,6 +3662,70 @@ Add-Type -AssemblyName PresentationFramework
             </Border>
         </Grid>
 
+        <!-- ===== USB secim overlay ===== -->
+        <Grid x:Name="PnlUsbSecim" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="115">
+            <Border Background="{StaticResource KartArka}" BorderBrush="#818CF8" BorderThickness="1.5" CornerRadius="18"
+                    Padding="30,24,30,24" MaxWidth="600" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <Border Width="54" Height="54" CornerRadius="27" Background="#1E2A44" HorizontalAlignment="Center" Margin="0,0,0,12">
+                        <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="#818CF8"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="TxtUsbPanelBaslik" Text="" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="TxtUsbPanelAciklama" Text="" FontSize="12.5" Foreground="#C3D0E5"
+                               TextWrapping="Wrap" TextAlignment="Center" LineHeight="18" Margin="0,0,0,16"/>
+
+                    <TextBlock x:Name="LblUsbDisk" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="ComboUsbDisk" Grid.Column="0" Style="{StaticResource ListeKutusu}" Height="40" FontSize="12.5"/>
+                        <Button x:Name="BtnUsbListeYenile" Grid.Column="1" Style="{StaticResource PillKoyu}" Width="110" Height="40" Margin="8,0,0,0" FontSize="12"/>
+                    </Grid>
+
+                    <TextBlock x:Name="LblUsbBoot" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
+                        <RadioButton x:Name="RbUsbUefi" GroupName="UsbBoot" Content="" Margin="0,0,24,0"/>
+                        <RadioButton x:Name="RbUsbLegacy" GroupName="UsbBoot" Content=""/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtUsbBootAciklama" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="2,0,0,14"/>
+
+                    <Border Background="#1F180B" BorderBrush="#7A5B18" BorderThickness="1" CornerRadius="12" Padding="16,11,16,11" Margin="0,0,0,12">
+                        <TextBlock x:Name="TxtUsbUyari" Text="" FontSize="12" Foreground="#FCD34D" TextWrapping="Wrap" LineHeight="18"/>
+                    </Border>
+                    <CheckBox x:Name="ChkUsbOnay" Margin="2,0,0,18"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="BtnUsbBaslat" Style="{StaticResource PillBirincil}" Width="210" Height="44" FontSize="12.5" Margin="0,0,10,0"/>
+                        <Button x:Name="BtnUsbVazgec" Style="{StaticResource PillKoyu}" Width="130" Height="44" FontSize="12.5" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ===== USB islem overlay ===== -->
+        <Grid x:Name="PnlUsbIslem" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="116">
+            <Border Background="{StaticResource KartArka}" BorderBrush="#2DD4BF" BorderThickness="1.5" CornerRadius="18"
+                    Padding="34,30" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <Border Width="52" Height="52" CornerRadius="26" Background="#102E38" HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#5EEAD4"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="TxtUsbIslemBaslik" Text="" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"
+                               HorizontalAlignment="Center" Margin="0,0,0,14"/>
+                    <ProgressBar IsIndeterminate="True" Width="300" Height="6" Margin="0,0,0,16"/>
+                    <TextBlock x:Name="TxtUsbIslemAdim" Text="" FontSize="13" Foreground="#E6EDF7"
+                               TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    <TextBlock x:Name="TxtUsbIslemUyari" Text="" FontSize="11.5" Foreground="#FBBF24"
+                               TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
         <Grid x:Name="PnlGenelMesaj" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="120">
             <Border Background="{StaticResource KartArka}" BorderBrush="#60A5FA" BorderThickness="1.5" CornerRadius="18"
                     Padding="34,28" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -3543,6 +3785,26 @@ $BtnIptal     = $window.FindName("BtnIptal")
 $BtnGeri2     = $window.FindName("BtnGeri2")
 $BtnGeri3     = $window.FindName("BtnGeri3")
 $BtnBolumOlustur = $window.FindName("BtnBolumOlustur")
+$BtnUsbYaz = $window.FindName("BtnUsbYaz")
+$TxtUsbNot = $window.FindName("TxtUsbNot")
+$PnlUsbSecim = $window.FindName("PnlUsbSecim")
+$PnlUsbIslem = $window.FindName("PnlUsbIslem")
+$TxtUsbPanelBaslik = $window.FindName("TxtUsbPanelBaslik")
+$TxtUsbPanelAciklama = $window.FindName("TxtUsbPanelAciklama")
+$LblUsbDisk = $window.FindName("LblUsbDisk")
+$ComboUsbDisk = $window.FindName("ComboUsbDisk")
+$BtnUsbListeYenile = $window.FindName("BtnUsbListeYenile")
+$LblUsbBoot = $window.FindName("LblUsbBoot")
+$RbUsbUefi = $window.FindName("RbUsbUefi")
+$RbUsbLegacy = $window.FindName("RbUsbLegacy")
+$TxtUsbBootAciklama = $window.FindName("TxtUsbBootAciklama")
+$TxtUsbUyari = $window.FindName("TxtUsbUyari")
+$ChkUsbOnay = $window.FindName("ChkUsbOnay")
+$BtnUsbBaslat = $window.FindName("BtnUsbBaslat")
+$BtnUsbVazgec = $window.FindName("BtnUsbVazgec")
+$TxtUsbIslemBaslik = $window.FindName("TxtUsbIslemBaslik")
+$TxtUsbIslemAdim = $window.FindName("TxtUsbIslemAdim")
+$TxtUsbIslemUyari = $window.FindName("TxtUsbIslemUyari")
 $PnlBolumTespit = $window.FindName("PnlBolumTespit")
 $TxtBolumTespitBaslik = $window.FindName("TxtBolumTespitBaslik")
 $TxtBolumTespitDikkat = $window.FindName("TxtBolumTespitDikkat")
@@ -3952,7 +4214,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.18"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.0"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -4035,6 +4297,26 @@ function MetinleriGuncelle {
     $BtnGeri3.Style = $window.FindResource("PillBirincil")
     $BtnGeri3.Foreground = $RenkDonusturucu.ConvertFromString('#04121B')
     if ($BtnBolumOlustur) { $BtnBolumOlustur.Content = $m.btnBolumOlustur }
+    if ($BtnUsbYaz) { $BtnUsbYaz.Content = $m.btnUsbYaz }
+    if ($TxtUsbNot) { $TxtUsbNot.Text = $m.usbNot }
+    if ($TxtUsbPanelBaslik) { $TxtUsbPanelBaslik.Text = $m.usbPanelBaslik }
+    if ($TxtUsbPanelAciklama) { $TxtUsbPanelAciklama.Text = $m.usbPanelAciklama }
+    if ($LblUsbDisk) { $LblUsbDisk.Text = $m.usbDiskEtiket }
+    if ($BtnUsbListeYenile) { $BtnUsbListeYenile.Content = $m.usbYenile }
+    if ($LblUsbBoot) { $LblUsbBoot.Text = $m.usbBootEtiket }
+    if ($RbUsbUefi) { $RbUsbUefi.Content = $m.usbBootUefi }
+    if ($RbUsbLegacy) { $RbUsbLegacy.Content = $m.usbBootLegacy }
+    if ($TxtUsbBootAciklama) { $TxtUsbBootAciklama.Text = $m.usbBootAciklama }
+    if ($TxtUsbUyari) { $TxtUsbUyari.Text = $m.usbUyari }
+    if ($ChkUsbOnay) { $ChkUsbOnay.Content = $m.usbOnay }
+    if ($BtnUsbBaslat) { $BtnUsbBaslat.Content = $m.usbBaslat }
+    if ($BtnUsbVazgec) { $BtnUsbVazgec.Content = $m.usbVazgec }
+    if ($TxtUsbIslemBaslik) { $TxtUsbIslemBaslik.Text = $m.usbIslemBaslik }
+    if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
+    if ($PnlUsbSecim -and $PnlUsbSecim.Visibility -eq 'Visible' -and (Get-Command UsbDiskListesiniDoldur -ErrorAction SilentlyContinue)) {
+        if ($ComboUsbDisk) { $ComboUsbDisk.IsEnabled = $true }
+        UsbDiskListesiniDoldur
+    }
     if ($TxtBolumTespitBaslik) { $TxtBolumTespitBaslik.Text = $m.bolumTespitBaslik }
     if ($TxtBolumTespitDikkat) { $TxtBolumTespitDikkat.Text = $m.bolumTespitDikkat }
     if ($TxtBolumTespitAltBaslik) { $TxtBolumTespitAltBaslik.Text = $m.bolumTespitAltBaslik }
@@ -5781,10 +6063,16 @@ function CikistaTemizle {
     try { if ($script:IsoTimer) { $script:IsoTimer.Stop() } } catch {}
     try { if ($script:HashTimer) { $script:HashTimer.Stop() } } catch {}
     try { if ($script:KucultTimer) { $script:KucultTimer.Stop() } } catch {}
+    try { if ($script:UsbTimer) { $script:UsbTimer.Stop() } } catch {}
     if ($script:IsoJob) {
         Stop-Job $script:IsoJob -ErrorAction SilentlyContinue
         Remove-Job $script:IsoJob -Force -ErrorAction SilentlyContinue
         $script:IsoJob = $null
+    }
+    if ($script:UsbJob) {
+        Stop-Job $script:UsbJob -ErrorAction SilentlyContinue
+        Remove-Job $script:UsbJob -Force -ErrorAction SilentlyContinue
+        $script:UsbJob = $null
     }
     if ($script:HashJob) {
         Stop-Job $script:HashJob -ErrorAction SilentlyContinue
@@ -6575,6 +6863,7 @@ $script:KucultJob = $null
 $script:KucultTimer = $null
 function Adim3BolumButonunuGuncelle {
     if (-not $BtnBolumOlustur) { return }
+    $mesgul = [bool]($script:UsbJob -or $script:BolumOlusturJob -or $script:BolumIsoJob -or $script:BolumSilJob)
     $alanOk = ($script:Adim2Tamam -and $null -ne $script:Tarama -and $script:Tarama.CFreeGB -ge 15)
     $kucultOk = ($null -ne $script:KucultulebilirSonuc -and $script:KucultulebilirSonuc.Durum -eq 'ok' -and -not $script:KucultJob)
     # X/Y/Z sürücülerinden birinde zaten bolum varsa buton pasif
@@ -6583,7 +6872,11 @@ function Adim3BolumButonunuGuncelle {
         $vol = Get-Volume -DriveLetter $h -ErrorAction SilentlyContinue
         if ($vol) { $bolumYok = $false; break }
     }
-    $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok)
+    $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok -and -not $mesgul)
+    if ($BtnUsbYaz) {
+        $isoVar = ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya)))
+        $BtnUsbYaz.IsEnabled = ([bool]$script:Adim2Tamam -and [bool]$isoVar -and -not $mesgul)
+    }
 }
 
 function Adim3KucultSonucYaz {
@@ -7325,7 +7618,427 @@ $BtnBolumTamamDevam.Add_Click({
     if ($PnlBolumTamam) { $PnlBolumTamam.Visibility = 'Collapsed' }
 })
 
+# --- USB'ye yazdirma ---
+$script:UsbDurumDosyasi = Join-Path $env:TEMP 'format-araci-usb-durum.txt'
+$script:UsbJob = $null
+$script:UsbTimer = $null
+$script:UsbDiskler = @()
+$script:UsbSecim = $null
+$script:UsbM = $null
+
+function UsbDiskleriniGetir {
+    $liste = @()
+    try {
+        $diskler = Get-Disk -ErrorAction Stop | Where-Object { $_.BusType -eq 'USB' -and -not $_.IsSystem -and -not $_.IsBoot }
+        foreach ($d in @($diskler | Sort-Object Number)) {
+            $gb = [math]::Round(([double]$d.Size / 1GB), 1)
+            $liste += [pscustomobject]@{ Number = [int]$d.Number; Ad = [string]$d.FriendlyName; BoyutGB = $gb; BoyutBytes = [int64]$d.Size }
+        }
+    } catch { $liste = @() }
+    return @($liste)
+}
+
+function UsbSecimButonDurumunuGuncelle {
+    if (-not $BtnUsbBaslat) { return }
+    $diskVar = ($ComboUsbDisk -and $ComboUsbDisk.IsEnabled -and $ComboUsbDisk.SelectedIndex -ge 0 -and @($script:UsbDiskler).Count -gt 0)
+    $onay = ($ChkUsbOnay -and $ChkUsbOnay.IsChecked -eq $true)
+    $BtnUsbBaslat.IsEnabled = [bool]($diskVar -and $onay -and -not $script:UsbJob)
+}
+
+function UsbDiskListesiniDoldur {
+    if (-not $ComboUsbDisk) { return }
+    $m = $script:Diller[$script:aktifDil]
+    $oncekiNumara = $null
+    if ($ComboUsbDisk.SelectedIndex -ge 0 -and $ComboUsbDisk.SelectedIndex -lt @($script:UsbDiskler).Count) {
+        $oncekiNumara = [int]$script:UsbDiskler[$ComboUsbDisk.SelectedIndex].Number
+    }
+    $ComboUsbDisk.Items.Clear()
+    $script:UsbDiskler = @(UsbDiskleriniGetir)
+    $secim = -1
+    for ($i = 0; $i -lt @($script:UsbDiskler).Count; $i++) {
+        $d = $script:UsbDiskler[$i]
+        $gbMetin = ([double]$d.BoyutGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+        $metin = [string]::Format($m.usbDiskSatir, $d.Number, $d.Ad, $gbMetin)
+        [void]$ComboUsbDisk.Items.Add($metin)
+        if ($null -ne $oncekiNumara -and $d.Number -eq $oncekiNumara) { $secim = $i }
+    }
+    if (@($script:UsbDiskler).Count -eq 0) {
+        [void]$ComboUsbDisk.Items.Add($m.usbDiskListeBos)
+        $ComboUsbDisk.IsEnabled = $false
+        $ComboUsbDisk.SelectedIndex = 0
+    } else {
+        $ComboUsbDisk.IsEnabled = $true
+        $ComboUsbDisk.SelectedIndex = if ($secim -ge 0) { $secim } else { 0 }
+    }
+    UsbSecimButonDurumunuGuncelle
+}
+
+function UsbPaneliAc {
+    if (-not $PnlUsbSecim) { return }
+    if ($ChkUsbOnay) { $ChkUsbOnay.IsChecked = $false }
+    if ($RbUsbUefi) { $RbUsbUefi.IsChecked = $true }
+    if ($ComboUsbDisk) { $ComboUsbDisk.Items.Clear(); $ComboUsbDisk.IsEnabled = $true }
+    $script:UsbDiskler = @()
+    UsbDiskListesiniDoldur
+    if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Collapsed' }
+    if ($PnlUsbSecim) { $PnlUsbSecim.Visibility = 'Visible' }
+    if ($window) { $window.Activate() }
+}
+
+function UsbPaneliKapat {
+    if ($PnlUsbSecim) { $PnlUsbSecim.Visibility = 'Collapsed' }
+    if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Collapsed' }
+    if ($ChkUsbOnay) { $ChkUsbOnay.IsChecked = $false }
+}
+
+$script:UsbJobScript = @'
+param($diskNo, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $autounattendXml, $hesapAdi, $partStyle)
+$result = @{ Success = $false; Harf = ''; HataAnahtari = ''; HataArg = $null; Error = ''; Boot = $partStyle }
+$mounted = $false
+function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
+try {
+    DurumYaz 'isoKontrolEdiliyor'
+    if (-not $iso -or -not (Test-Path -LiteralPath $iso)) { $result.HataAnahtari = 'isoDosyaBulunamadi'; throw 'ISO dosyası bulunamadı.' }
+    $disk = Get-Disk -Number ([int]$diskNo) -ErrorAction Stop
+    if (-not $disk -or $disk.BusType -ne 'USB' -or $disk.IsSystem -or $disk.IsBoot) { $result.HataAnahtari = 'usbDiskUygunDegil'; throw 'Seçili disk bir USB disk değil.' }
+    $isoBoyut = [int64](Get-Item -LiteralPath $iso -ErrorAction Stop).Length
+    $diskBoyut = [int64]$disk.Size
+    if ($diskBoyut -lt $isoBoyut) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
+
+    DurumYaz 'isoBaglaniyor'
+    Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
+    $mounted = $true
+    $vol = $null
+    for ($i = 1; $i -le 10; $i++) {
+        $vol = Get-DiskImage -ImagePath $iso | Get-Volume -ErrorAction SilentlyContinue
+        if ($vol -and $vol.DriveLetter) { break }
+        if ($i -lt 10) { Start-Sleep -Seconds 2 }
+    }
+    if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
+    $kaynak = "$($vol.DriveLetter):\"
+
+    DurumYaz 'usbHazirlaniyor'
+    try { Set-Disk -Number ([int]$diskNo) -IsReadOnly $false -ErrorAction SilentlyContinue } catch {}
+    try { Set-Disk -Number ([int]$diskNo) -IsOffline $false -ErrorAction SilentlyContinue } catch {}
+    Clear-Disk -Number ([int]$diskNo) -RemoveData -RemoveOEM -Confirm:$false -ErrorAction Stop
+    Initialize-Disk -Number ([int]$diskNo) -PartitionStyle $partStyle -Confirm:$false -ErrorAction Stop | Out-Null
+    if ($diskBoyut -gt 30GB) {
+        $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter -ErrorAction Stop
+    } else {
+        $part = New-Partition -DiskNumber ([int]$diskNo) -UseMaximumSize -AssignDriveLetter -ErrorAction Stop
+    }
+    Start-Sleep -Seconds 1
+    if ($partStyle -eq 'MBR') {
+        try { Set-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $part.PartitionNumber -IsActive $true -ErrorAction Stop } catch {}
+    }
+    $harf = $null
+    for ($i = 0; $i -lt 30; $i++) {
+        $p2 = Get-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $part.PartitionNumber -ErrorAction SilentlyContinue
+        if ($p2 -and $p2.DriveLetter) { $harf = [string]$p2.DriveLetter; break }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not $harf) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü harfi atanamadı.'; throw 'USB sürücü harfi alınamadı.' }
+    Format-Volume -Partition $part -FileSystem FAT32 -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+    $hedef = "${harf}:\"
+    for ($i = 0; $i -lt 30; $i++) {
+        if (Test-Path -LiteralPath $hedef) { break }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not (Test-Path -LiteralPath $hedef)) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü erişilebilir değil.'; throw 'USB sürücüsüne erişilemedi.' }
+
+    DurumYaz 'usbKopyalaniyor'
+    $wimYolu = Join-Path (Join-Path $kaynak 'sources') 'install.wim'
+    $wimBol = $false
+    if (Test-Path -LiteralPath $wimYolu) {
+        $wimBoyut = [int64](Get-Item -LiteralPath $wimYolu).Length
+        if ($wimBoyut -ge 3800MB) { $wimBol = $true }
+    }
+    $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1')
+    if ($wimBol) { $rcArgs += @('/XF', 'install.wim') }
+    & robocopy.exe @rcArgs | Out-Null
+    $kod = $LASTEXITCODE
+    if ($kod -ge 8) { $result.HataAnahtari = 'usbKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
+    if ($wimBol) {
+        DurumYaz 'usbWimBolunuyor'
+        $hedefSources = Join-Path $hedef 'sources'
+        if (-not (Test-Path -LiteralPath $hedefSources)) { New-Item -ItemType Directory -Path $hedefSources -Force -ErrorAction Stop | Out-Null }
+        $swm = Join-Path $hedefSources 'install.swm'
+        $dismArgs = @('/English', '/Split-Image', ('/ImageFile:{0}' -f $wimYolu), ('/SWMFile:{0}' -f $swm), '/FileSize:3800')
+        & dism.exe @dismArgs | Out-Null
+        if ($LASTEXITCODE -ne 0) { $result.HataAnahtari = 'usbBolunemedi'; $result.HataArg = $LASTEXITCODE; throw "Büyük kurulum dosyası parçalara bölünemedi (DISM kodu $LASTEXITCODE)." }
+    }
+
+    DurumYaz 'usbAyarlariUygulaniyor'
+    $aa = $null
+    if ($bypass -or $yerelHesap -or $hesapOlustur) {
+        if ([string]::IsNullOrEmpty($autounattendXml)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
+        $doc = $null
+        try {
+            $doc = New-Object System.Xml.XmlDocument
+            $doc.LoadXml([string]$autounattendXml)
+        } catch {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        if ($hesapOlustur) {
+            $ad = [string]$hesapAdi
+            $nName = $doc.SelectSingleNode('//*[local-name()="Name"]')
+            $nDisp = $doc.SelectSingleNode('//*[local-name()="DisplayName"]')
+            $nCmd = $doc.SelectSingleNode('//*[local-name()="CommandLine" and contains(text(),"net user")]')
+            $cmdBeklenen = 'net user "' + $ad + '" /logonpasswordchg:yes'
+            if ([string]::IsNullOrWhiteSpace($ad) -or -not $nName -or -not $nDisp -or -not $nCmd -or
+                -not [string]::Equals($nName.InnerText, $ad, [System.StringComparison]::Ordinal) -or
+                -not [string]::Equals($nDisp.InnerText, $ad, [System.StringComparison]::Ordinal) -or
+                -not [string]::Equals($nCmd.InnerText, $cmdBeklenen, [System.StringComparison]::Ordinal)) {
+                $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                throw 'Kurulum ayarları doğrulanamadı.'
+            }
+        }
+        $aa = Join-Path $hedef 'autounattend.xml'
+        $utf8 = New-Object System.Text.UTF8Encoding $false
+        [System.IO.File]::WriteAllText($aa, [string]$autounattendXml, $utf8)
+        $geriOkunan = [System.IO.File]::ReadAllText($aa, $utf8)
+        if (-not [string]::Equals($geriOkunan, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        if ($hesapOlustur) {
+            try {
+                $docGeri = New-Object System.Xml.XmlDocument
+                $docGeri.LoadXml($geriOkunan)
+                $nGeri = $docGeri.SelectSingleNode('//*[local-name()="Name"]')
+                if (-not $nGeri -or -not [string]::Equals($nGeri.InnerText, [string]$hesapAdi, [System.StringComparison]::Ordinal)) {
+                    $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                    throw 'Kurulum ayarları doğrulanamadı.'
+                }
+            } catch {
+                if (-not $result.HataAnahtari) { $result.HataAnahtari = 'isoAyarDogrulanamadi' }
+                throw 'Kurulum ayarları doğrulanamadı.'
+            }
+        }
+    }
+    $vmdHedef = $null
+    if ($vmd) {
+        $vmdKaynak = Join-Path $hazirlik 'VMD_Surucu'
+        if (Test-Path -LiteralPath $vmdKaynak) {
+            $vmdPaket = @(Get-ChildItem -LiteralPath $vmdKaynak -Directory | Select-Object -First 1)
+            if ($vmdPaket.Count -gt 0) {
+                $vmdHedef = Join-Path (Join-Path $hedef '$WinPEDriver$') $vmdPaket[0].Name
+                New-Item -ItemType Directory -Path $vmdHedef -Force -ErrorAction Stop | Out-Null
+                Copy-Item -Path (Join-Path $vmdPaket[0].FullName '*') -Destination $vmdHedef -Recurse -Force -ErrorAction Stop
+                $result.VmdDahil = $true
+            }
+        }
+    }
+    if ($aa -or $vmdHedef) {
+        DurumYaz 'usbOnyuklemeDuzenleniyor'
+        $bootWim = Join-Path (Join-Path $hedef 'sources') 'boot.wim'
+        if (Test-Path -LiteralPath $bootWim) {
+            $mnt = Join-Path $env:TEMP ("format-araci-wim-" + [guid]::NewGuid().ToString('N'))
+            try {
+                (Get-Item -LiteralPath $bootWim).IsReadOnly = $false
+                New-Item -ItemType Directory -Path $mnt -Force -ErrorAction Stop | Out-Null
+                Mount-WindowsImage -ImagePath $bootWim -Index 2 -Path $mnt -ErrorAction Stop | Out-Null
+                if ($aa) {
+                    $wimAa = Join-Path $mnt 'Autounattend.xml'
+                    Copy-Item -LiteralPath $aa -Destination $wimAa -Force -ErrorAction Stop
+                    $wimIcerik = [System.IO.File]::ReadAllText($wimAa, (New-Object System.Text.UTF8Encoding $false))
+                    if (-not [string]::Equals($wimIcerik, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
+                        throw 'WIM içindeki Autounattend.xml doğrulanamadı.'
+                    }
+                }
+                if ($aa -and $bypass) {
+                    $hive = Join-Path $mnt 'Windows\System32\config\SYSTEM'
+                    $regYuklendi = $false
+                    try {
+                        & reg.exe load 'HKLM\RUFUS_OFFLINE_HIVE' $hive | Out-Null
+                        if ($LASTEXITCODE -ne 0) { throw 'Kayıt defteri yüklenemedi.' }
+                        $regYuklendi = $true
+                        foreach ($ad in @('BypassTPMCheck', 'BypassSecureBootCheck', 'BypassRAMCheck', 'BypassCPUCheck')) {
+                            & reg.exe add 'HKLM\RUFUS_OFFLINE_HIVE\Setup\LabConfig' /v $ad /t REG_DWORD /d 1 /f | Out-Null
+                        }
+                    } finally {
+                        if ($regYuklendi) { & reg.exe unload 'HKLM\RUFUS_OFFLINE_HIVE' | Out-Null }
+                    }
+                }
+                if ($vmdHedef) { Add-WindowsDriver -Path $mnt -Driver $vmdHedef -Recurse -Force -ErrorAction Stop | Out-Null }
+                Dismount-WindowsImage -Path $mnt -Save -ErrorAction Stop | Out-Null
+            } catch {
+                try { Dismount-WindowsImage -Path $mnt -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
+                if ($result.HataAnahtari) { throw }
+            } finally {
+                try { if (Test-Path -LiteralPath $mnt) { Remove-Item -LiteralPath $mnt -Recurse -Force -ErrorAction SilentlyContinue } } catch {}
+            }
+        }
+    }
+
+    DurumYaz 'usbDogrulaniyor'
+    $sourHedef = Join-Path $hedef 'sources'
+    if (-not (Test-Path -LiteralPath (Join-Path $sourHedef 'boot.wim'))) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (boot.wim).' }
+    $kurulumDosyasiVar = (Test-Path -LiteralPath (Join-Path $sourHedef 'install.wim')) -or (Test-Path -LiteralPath (Join-Path $sourHedef 'install.esd')) -or (Test-Path -LiteralPath (Join-Path $sourHedef 'install.swm'))
+    if (-not $kurulumDosyasiVar) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (install dosyası).' }
+    $onyukleyiciVar = (Test-Path -LiteralPath (Join-Path $hedef 'bootmgr')) -or (Test-Path -LiteralPath (Join-Path $hedef 'efi\boot'))
+    if (-not $onyukleyiciVar) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (önyükleyici).' }
+    try { Write-VolumeCache -DriveLetter ([char]$harf) -ErrorAction SilentlyContinue } catch {}
+    $result.Success = $true
+    $result.Harf = $harf
+} catch {
+    $result.Error = $_.Exception.Message
+} finally {
+    if ($mounted) { try { Dismount-DiskImage -ImagePath $iso -ErrorAction SilentlyContinue | Out-Null } catch {} }
+}
+$result
+'@
+
+$BtnUsbYaz.Add_Click({
+    $m = $script:Diller[$script:aktifDil]
+    $isAdmin = $false
+    try { $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $isAdmin = $false }
+    if (-not $isAdmin) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = 'Yetki'; Mesaj = 'Bu işlem için uygulamayı yönetici olarak çalıştırın.' } })
+        return
+    }
+    if ($script:UsbJob -or $script:BolumOlusturJob -or $script:BolumIsoJob -or $script:BolumSilJob) { return }
+    if (-not $script:Adim2Tamam -or -not $script:SonHedefDosya -or -not (Test-Path -LiteralPath $script:SonHedefDosya)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.isoDosyaBulunamadi } })
+        return
+    }
+    $hamAd = [string]$TxtKullaniciAdi.Text
+    $hesapAdi = KullaniciAdiTemizle $hamAd
+    $hesapOlusturSecili = ($ChkHesapOlustur.IsChecked -eq $true)
+    if ($hesapOlusturSecili -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.hesapAdiGecersiz } })
+        return
+    }
+    if ($hesapOlusturSecili -and -not [string]::Equals($hesapAdi, $hamAd, [System.StringComparison]::Ordinal)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.ayarDogrulanamadi } })
+        return
+    }
+    KurulumAyarlariniYaz
+    $ayarlar = $script:SonKurulumAyarlari
+    if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.ayarDogrulanamadi } })
+        return
+    }
+    KurulumGirdileriniKilitle $true
+    UsbPaneliAc
+})
+
+$ComboUsbDisk.Add_SelectionChanged({ UsbSecimButonDurumunuGuncelle })
+$ChkUsbOnay.Add_Checked({ UsbSecimButonDurumunuGuncelle })
+$ChkUsbOnay.Add_Unchecked({ UsbSecimButonDurumunuGuncelle })
+$BtnUsbListeYenile.Add_Click({
+    if ($ChkUsbOnay) { $ChkUsbOnay.IsChecked = $false }
+    UsbDiskListesiniDoldur
+})
+$BtnUsbVazgec.Add_Click({
+    UsbPaneliKapat
+    KurulumGirdileriniKilitle $false
+    if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+})
+$BtnUsbBaslat.Add_Click({
+    $m = $script:Diller[$script:aktifDil]
+    if ($script:UsbJob) { return }
+    $idx = $ComboUsbDisk.SelectedIndex
+    $diskler = @($script:UsbDiskler)
+    if ($idx -lt 0 -or $idx -ge $diskler.Count) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.usbHataBaslik; Mesaj = $mm.usbDiskBulunamadi } })
+        return
+    }
+    if ($ChkUsbOnay.IsChecked -ne $true) { return }
+    $disk = $diskler[$idx]
+    $ayarlar = $script:SonKurulumAyarlari
+    $hesapAdi = if ($ayarlar) { [string]$ayarlar.KullaniciAdi } else { '' }
+    $hesapOlusturSecili = ($ayarlar -and [bool]$ayarlar.HesapOlustur)
+    if (-not $ayarlar -or -not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.ayarDogrulanamadi } })
+        return
+    }
+    $partStyle = if ($RbUsbLegacy.IsChecked -eq $true) { 'MBR' } else { 'GPT' }
+    $script:UsbM = $m
+    $script:UsbSecim = @{
+        DiskNo = [int]$disk.Number
+        DiskAd = [string]$disk.Ad
+        Iso = [string]$script:SonHedefDosya
+        Hazirlik = [string]$script:HazirlikKlasoru
+        Bypass = [bool]$ayarlar.Bypass
+        YerelHesap = [bool]$ayarlar.YerelHesap
+        HesapOlustur = [bool]$ayarlar.HesapOlustur
+        Vmd = ($ChkVmd.IsChecked -eq $true)
+        AutounattendXml = [string]$ayarlar.Xml
+        KullaniciAdi = [string]$ayarlar.KullaniciAdi
+        PartStyle = [string]$partStyle
+    }
+    if ($PnlUsbSecim) { $PnlUsbSecim.Visibility = 'Collapsed' }
+    if ($TxtUsbIslemBaslik) { $TxtUsbIslemBaslik.Text = $m.usbIslemBaslik }
+    if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $m.usbAdimIso }
+    if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
+    if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Visible' }
+    if ($window) { $window.Activate() }
+    try { Remove-Item -LiteralPath $script:UsbDurumDosyasi -Force -ErrorAction SilentlyContinue } catch {}
+    $sc = $script:UsbSecim
+    $script:UsbJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:UsbJobScript)) -ArgumentList $sc.DiskNo, $sc.Iso, $sc.Hazirlik, $sc.Bypass, $sc.YerelHesap, $sc.HesapOlustur, $sc.Vmd, $script:UsbDurumDosyasi, $sc.AutounattendXml, $sc.KullaniciAdi, $sc.PartStyle
+    if (-not $script:UsbTimer) {
+        $script:UsbTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:UsbTimer.Interval = [TimeSpan]::FromMilliseconds(300)
+        $script:UsbTimer.Add_Tick({
+            if (-not $script:UsbJob) { $script:UsbTimer.Stop(); return }
+            $mm = $script:Diller[$script:aktifDil]
+            $durum = ''
+            try { if (Test-Path -LiteralPath $script:UsbDurumDosyasi) { $durum = ([string](Get-Content -LiteralPath $script:UsbDurumDosyasi -Raw -ErrorAction SilentlyContinue)).Trim() } } catch {}
+            $adimMetni = $mm.usbAdimHazirlaniyor
+            switch ($durum) {
+                'isoKontrolEdiliyor' { $adimMetni = $mm.usbAdimIso }
+                'isoBaglaniyor' { $adimMetni = $mm.usbAdimIso }
+                'usbHazirlaniyor' { $adimMetni = $mm.usbAdimHazirlaniyor }
+                'usbKopyalaniyor' { $adimMetni = $mm.usbAdimKopyalama }
+                'usbWimBolunuyor' { $adimMetni = $mm.usbAdimBolme }
+                'usbAyarlariUygulaniyor' { $adimMetni = $mm.usbAdimAyarlar }
+                'usbOnyuklemeDuzenleniyor' { $adimMetni = $mm.usbAdimOnyukleme }
+                'usbDogrulaniyor' { $adimMetni = $mm.usbAdimDogrulama }
+            }
+            if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $adimMetni }
+            if ($script:UsbJob.State -in @('Completed', 'Failed', 'Stopped')) {
+                $script:UsbTimer.Stop()
+                $job = $script:UsbJob
+                $res = $null
+                try {
+                    $output = Receive-Job -Job $job -ErrorAction Stop
+                    $res = $output
+                    if ($res -is [array]) { $res = $res[0] }
+                } catch {
+                    $res = @{ Success = $false; Error = $_.Exception.Message }
+                }
+                Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+                $script:UsbJob = $null
+                $script:UsbSecim = $null
+                if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Collapsed' }
+                KurulumGirdileriniKilitle $false
+                if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+                if ($res -and $res.Success) {
+                    GenelMesajGoster ({ param($mm2) @{ Baslik = $mm2.usbTamamBaslik; Mesaj = $mm2.usbTamamMesaj } })
+                } else {
+                    $hataMetni = $mm.usbHataBaslik
+                    if ($res) {
+                        $hataAnahtari = [string]$res.HataAnahtari
+                        if ($hataAnahtari -and $mm.ContainsKey($hataAnahtari)) {
+                            $hataMetni = [string]$mm[$hataAnahtari]
+                            if ($null -ne $res.HataArg) { try { $hataMetni = $hataMetni -f $res.HataArg } catch {} }
+                        } elseif ($res.Error) {
+                            $hataMetni = [string]$res.Error
+                        }
+                    }
+                    GenelMesajGoster ({ param($mm2) @{ Baslik = $mm2.usbHataBaslik; Mesaj = $hataMetni } }).GetNewClosure()
+                }
+                if ($window) { $window.Activate() }
+            }
+        })
+    }
+    $script:UsbTimer.Start()
+})
+
 $BtnBolumOlustur.Add_Click({
+    if ($script:UsbJob) { return }
     $m = $script:Diller[$script:aktifDil]
     $isAdmin = $false
     try { $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $isAdmin = $false }
