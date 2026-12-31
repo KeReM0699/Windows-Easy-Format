@@ -5,6 +5,14 @@
 ![Status](https://img.shields.io/badge/STATUS-UNDER%20DEVELOPMENT-red?style=for-the-badge)
 ![Access](https://img.shields.io/badge/ACCESS-INVITE%20ONLY-black?style=for-the-badge)
 
+
+<div align="center">
+<img src="logo.gif" alt="logo" width="160">
+
+# Windows Easy Format
+
+
+
 </div>
 
 > [!CAUTION]
