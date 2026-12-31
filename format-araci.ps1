@@ -58,6 +58,13 @@ $Diller = @{
         usbOnyuklemeYazilamadi = "USB önyükleme kodu yazılamadı (bootsect kodu {0})."
         usbImajDuzenlenemedi = "Önyükleme dosyaları düzenlenemedi: {0}"
         usbDosyaBuyuk    = "ISO içindeki '{0}' dosyası FAT32 4 GB sınırını aşıyor; bu ISO bu yöntemle yazılamıyor."
+        usbFsEtiket      = "Dosya sistemi"
+        usbFsFat32       = "FAT32 (varsayılan)"
+        usbFsNtfs        = "NTFS (Rufus tarzı)"
+        usbFsAciklama    = "FAT32 ek indirme gerektirmez ve tüm önyükleme yöntemleriyle uyumludur. NTFS, 4 GB dosya sınırını kaldırır ve diskin tamamını kullanır; UEFI için Rufus'un imzalı UEFI:NTFS bileşeni (~1 MB) indirilir."
+        usbAdimUefiNtfs  = "UEFI:NTFS önyükleme bölümü hazırlanıyor..."
+        usbUefiNtfsIndirilemedi = "UEFI:NTFS önyükleme bileşeni indirilemedi veya doğrulanamadı."
+        usbUefiNtfsYazilamadi = "UEFI:NTFS önyükleme bölümü diske yazılamadı: {0}"
         adminGeriSayim   = "Geri sayım"
         adminSaniye      = "saniye"
         adminYeniden     = "Yeniden başlatılıyor, lütfen bekleyin..."
@@ -329,6 +336,13 @@ $Diller = @{
         usbOnyuklemeYazilamadi = "The USB boot code could not be written (bootsect code {0})."
         usbImajDuzenlenemedi = "The boot files could not be modified: {0}"
         usbDosyaBuyuk    = "The file '{0}' in the ISO exceeds the FAT32 4 GB limit; this ISO cannot be written with this method."
+        usbFsEtiket      = "File system"
+        usbFsFat32       = "FAT32 (default)"
+        usbFsNtfs        = "NTFS (Rufus-style)"
+        usbFsAciklama    = "FAT32 needs no extra download and works with all boot methods. NTFS removes the 4 GB file limit and uses the whole disk; for UEFI, Rufus's signed UEFI:NTFS component (~1 MB) is downloaded."
+        usbAdimUefiNtfs  = "Preparing the UEFI:NTFS boot partition..."
+        usbUefiNtfsIndirilemedi = "The UEFI:NTFS boot component could not be downloaded or verified."
+        usbUefiNtfsYazilamadi = "The UEFI:NTFS boot partition could not be written to the disk: {0}"
         adminGeriSayim   = "Countdown"
         adminSaniye      = "seconds"
         adminYeniden     = "Restarting, please wait..."
@@ -600,6 +614,13 @@ $Diller = @{
         usbOnyuklemeYazilamadi = "Der USB-Startcode konnte nicht geschrieben werden (bootsect-Code {0})."
         usbImajDuzenlenemedi = "Die Startdateien konnten nicht geändert werden: {0}"
         usbDosyaBuyuk    = "Die Datei '{0}' im ISO überschreitet das FAT32-Limit von 4 GB; dieses ISO kann mit dieser Methode nicht geschrieben werden."
+        usbFsEtiket      = "Dateisystem"
+        usbFsFat32       = "FAT32 (Standard)"
+        usbFsNtfs        = "NTFS (Rufus-Stil)"
+        usbFsAciklama    = "FAT32 erfordert keinen zusätzlichen Download und funktioniert mit allen Startmethoden. NTFS hebt das 4-GB-Limit auf und nutzt die gesamte Disk; für UEFI wird die signierte UEFI:NTFS-Komponente von Rufus (~1 MB) heruntergeladen."
+        usbAdimUefiNtfs  = "UEFI:NTFS-Startpartition wird vorbereitet..."
+        usbUefiNtfsIndirilemedi = "Die UEFI:NTFS-Startkomponente konnte nicht heruntergeladen oder überprüft werden."
+        usbUefiNtfsYazilamadi = "Die UEFI:NTFS-Startpartition konnte nicht auf den Datenträger geschrieben werden: {0}"
         adminGeriSayim   = "Countdown"
         adminSaniye      = "Sekunden"
         adminYeniden     = "Wird neu gestartet, bitte warten..."
@@ -871,6 +892,13 @@ $Diller = @{
         usbOnyuklemeYazilamadi = "Le code d'amorçage USB n'a pas pu être écrit (code bootsect {0})."
         usbImajDuzenlenemedi = "Les fichiers d'amorçage n'ont pas pu être modifiés : {0}"
         usbDosyaBuyuk    = "Le fichier « {0} » de l'ISO dépasse la limite FAT32 de 4 Go ; cet ISO ne peut pas être écrit avec cette méthode."
+        usbFsEtiket      = "Système de fichiers"
+        usbFsFat32       = "FAT32 (par défaut)"
+        usbFsNtfs        = "NTFS (style Rufus)"
+        usbFsAciklama    = "FAT32 ne nécessite aucun téléchargement supplémentaire et fonctionne avec toutes les méthodes de démarrage. NTFS supprime la limite de 4 Go et utilise tout le disque ; pour l'UEFI, le composant UEFI:NTFS signé de Rufus (~1 Mo) est téléchargé."
+        usbAdimUefiNtfs  = "Préparation de la partition de démarrage UEFI:NTFS..."
+        usbUefiNtfsIndirilemedi = "Le composant de démarrage UEFI:NTFS n'a pas pu être téléchargé ou vérifié."
+        usbUefiNtfsYazilamadi = "La partition de démarrage UEFI:NTFS n'a pas pu être écrite sur le disque : {0}"
         adminGeriSayim   = "Compte à rebours"
         adminSaniye      = "secondes"
         adminYeniden     = "Redémarrage, veuillez patienter..."
@@ -1142,6 +1170,13 @@ $Diller = @{
         usbOnyuklemeYazilamadi = "No se pudo escribir el código de arranque de la USB (código bootsect {0})."
         usbImajDuzenlenemedi = "No se pudieron modificar los archivos de arranque: {0}"
         usbDosyaBuyuk    = "El archivo '{0}' del ISO supera el límite de 4 GB de FAT32; este ISO no se puede escribir con este método."
+        usbFsEtiket      = "Sistema de archivos"
+        usbFsFat32       = "FAT32 (predeterminado)"
+        usbFsNtfs        = "NTFS (estilo Rufus)"
+        usbFsAciklama    = "FAT32 no requiere descargas adicionales y funciona con todos los métodos de arranque. NTFS elimina el límite de 4 GB y usa todo el disco; para UEFI se descarga el componente UEFI:NTFS firmado de Rufus (~1 MB)."
+        usbAdimUefiNtfs  = "Preparando la partición de arranque UEFI:NTFS..."
+        usbUefiNtfsIndirilemedi = "No se pudo descargar o verificar el componente de arranque UEFI:NTFS."
+        usbUefiNtfsYazilamadi = "No se pudo escribir la partición de arranque UEFI:NTFS en el disco: {0}"
         adminGeriSayim   = "Cuenta atrás"
         adminSaniye      = "segundos"
         adminYeniden     = "Reiniciando, espere por favor..."
@@ -3469,10 +3504,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.3">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.4">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.3" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.4" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3551,8 +3586,8 @@ Add-Type -AssemblyName PresentationFramework
         <!-- ===== Islem suruyor overlay ===== -->
         <Grid x:Name="PnlBolumIslem" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="110">
             <Border Background="{StaticResource KartArka}" BorderBrush="#2DD4BF" BorderThickness="1.5" CornerRadius="18"
-                    Padding="34,30" MaxWidth="430" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <StackPanel HorizontalAlignment="Center">
+                    Padding="34,30" MaxWidth="520" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Stretch">
                     <Border Width="52" Height="52" CornerRadius="26" Background="#102E38" HorizontalAlignment="Center" Margin="0,0,0,16">
                         <TextBlock Text="&#xE895;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#5EEAD4"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -3562,7 +3597,7 @@ Add-Type -AssemblyName PresentationFramework
                                TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
                     <TextBlock x:Name="TxtBolumIslemUyari" Text="" FontSize="11.5" Foreground="#FBBF24"
                                TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,8,0,0"/>
-                    <StackPanel x:Name="PnlBolumAdimlar" Margin="0,16,0,0" HorizontalAlignment="Left"/>
+                    <StackPanel x:Name="PnlBolumAdimlar" Margin="0,16,0,0" HorizontalAlignment="Stretch"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -3708,6 +3743,13 @@ Add-Type -AssemblyName PresentationFramework
                     </StackPanel>
                     <TextBlock x:Name="TxtUsbBootAciklama" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="2,0,0,14"/>
 
+                    <TextBlock x:Name="LblUsbFs" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="2,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
+                        <RadioButton x:Name="RbUsbFsFat32" GroupName="UsbFs" Content="" Margin="0,0,24,0"/>
+                        <RadioButton x:Name="RbUsbFsNtfs" GroupName="UsbFs" Content=""/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtUsbFsAciklama" Text="" FontSize="11.5" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="2,0,0,14"/>
+
                     <Border Background="#1F180B" BorderBrush="#7A5B18" BorderThickness="1" CornerRadius="12" Padding="16,11,16,11" Margin="0,0,0,12">
                         <TextBlock x:Name="TxtUsbUyari" Text="" FontSize="12" Foreground="#FCD34D" TextWrapping="Wrap" LineHeight="18"/>
                     </Border>
@@ -3813,6 +3855,10 @@ $LblUsbBoot = $window.FindName("LblUsbBoot")
 $RbUsbUefi = $window.FindName("RbUsbUefi")
 $RbUsbLegacy = $window.FindName("RbUsbLegacy")
 $TxtUsbBootAciklama = $window.FindName("TxtUsbBootAciklama")
+$LblUsbFs = $window.FindName("LblUsbFs")
+$RbUsbFsFat32 = $window.FindName("RbUsbFsFat32")
+$RbUsbFsNtfs = $window.FindName("RbUsbFsNtfs")
+$TxtUsbFsAciklama = $window.FindName("TxtUsbFsAciklama")
 $TxtUsbUyari = $window.FindName("TxtUsbUyari")
 $ChkUsbOnay = $window.FindName("ChkUsbOnay")
 $BtnUsbBaslat = $window.FindName("BtnUsbBaslat")
@@ -4229,7 +4275,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.3"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.4"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -4322,6 +4368,10 @@ function MetinleriGuncelle {
     if ($RbUsbUefi) { $RbUsbUefi.Content = $m.usbBootUefi }
     if ($RbUsbLegacy) { $RbUsbLegacy.Content = $m.usbBootLegacy }
     if ($TxtUsbBootAciklama) { $TxtUsbBootAciklama.Text = $m.usbBootAciklama }
+    if ($LblUsbFs) { $LblUsbFs.Text = $m.usbFsEtiket }
+    if ($RbUsbFsFat32) { $RbUsbFsFat32.Content = $m.usbFsFat32 }
+    if ($RbUsbFsNtfs) { $RbUsbFsNtfs.Content = $m.usbFsNtfs }
+    if ($TxtUsbFsAciklama) { $TxtUsbFsAciklama.Text = $m.usbFsAciklama }
     if ($TxtUsbUyari) { $TxtUsbUyari.Text = $m.usbUyari }
     if ($ChkUsbOnay) { $ChkUsbOnay.Content = $m.usbOnay }
     if ($BtnUsbBaslat) { $BtnUsbBaslat.Content = $m.usbBaslat }
@@ -7548,21 +7598,31 @@ function BolumAdimlariniGuncelle {
         $bitti = $script:BolumAdimTumuTamam -or ($aktifIndeks -ge 0 -and $i -lt $aktifIndeks)
         $suanki = (-not $script:BolumAdimTumuTamam) -and ($i -eq $aktifIndeks)
         $renk = if ($bitti) { '#5EEAD4' } elseif ($suanki) { '#FFFFFF' } else { '#64748B' }
-        $satir = New-Object System.Windows.Controls.StackPanel
-        $satir.Orientation = 'Horizontal'
+        $satir = New-Object System.Windows.Controls.Grid
         $satir.Margin = '0,3,0,0'
+        $kol1 = New-Object System.Windows.Controls.ColumnDefinition
+        $kol1.Width = New-Object System.Windows.GridLength(22)
+        $kol2 = New-Object System.Windows.Controls.ColumnDefinition
+        $kol2.Width = New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)
+        $satir.ColumnDefinitions.Add($kol1) | Out-Null
+        $satir.ColumnDefinitions.Add($kol2) | Out-Null
         $ikon = New-Object System.Windows.Controls.TextBlock
-        $ikon.Width = 22
         $ikon.FontSize = 13
+        $ikon.VerticalAlignment = 'Top'
         $ikon.Text = if ($bitti) { '✓' } elseif ($suanki) { '▶' } else { '○' }
         $ikon.Foreground = $RenkDonusturucu.ConvertFromString($renk)
         $yazi = New-Object System.Windows.Controls.TextBlock
         $yazi.FontSize = 12.5
+        $yazi.TextWrapping = 'Wrap'
+        $yazi.TextAlignment = 'Left'
+        $yazi.VerticalAlignment = 'Top'
         $metinAdim = [string]$mm[$ad.M]
         if ($metinAdim -match '\{0\}') { try { $metinAdim = ($metinAdim -f $script:TespitBolumHarfi) } catch {} }
         $yazi.Text = $metinAdim
         $yazi.Foreground = $RenkDonusturucu.ConvertFromString($renk)
         if ($suanki) { $yazi.FontWeight = [System.Windows.FontWeights]::SemiBold }
+        [System.Windows.Controls.Grid]::SetColumn($ikon, 0)
+        [System.Windows.Controls.Grid]::SetColumn($yazi, 1)
         $satir.Children.Add($ikon) | Out-Null
         $satir.Children.Add($yazi) | Out-Null
         $PnlBolumAdimlar.Children.Add($satir) | Out-Null
@@ -7714,6 +7774,7 @@ function UsbPaneliAc {
     if (-not $PnlUsbSecim) { return }
     if ($ChkUsbOnay) { $ChkUsbOnay.IsChecked = $false }
     if ($RbUsbUefi) { $RbUsbUefi.IsChecked = $true }
+    if ($RbUsbFsFat32) { $RbUsbFsFat32.IsChecked = $true }
     if ($ComboUsbDisk) { $ComboUsbDisk.Items.Clear(); $ComboUsbDisk.IsEnabled = $true }
     $script:UsbDiskler = @()
     UsbDiskListesiniDoldur
@@ -7729,9 +7790,13 @@ function UsbPaneliKapat {
 }
 
 $script:UsbJobScript = @'
-param($diskNo, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $autounattendXml, $hesapAdi, $partStyle)
-$result = @{ Success = $false; Harf = ''; HataAnahtari = ''; HataArg = $null; Error = ''; Boot = $partStyle }
+param($diskNo, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $autounattendXml, $hesapAdi, $partStyle, $fsType)
+$result = @{ Success = $false; Harf = ''; HataAnahtari = ''; HataArg = $null; Error = ''; Boot = $partStyle; DosyaSistemi = $fsType }
 $mounted = $false
+$uefiNtfsUrl = 'https://raw.githubusercontent.com/pbatard/rufus/v4.16/res/uefi/uefi-ntfs.img'
+$uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E'
+$uefiNtfsBoyut = 1048576
+if (-not $fsType) { $fsType = 'FAT32' }
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
 try {
     DurumYaz 'isoKontrolEdiliyor'
@@ -7740,8 +7805,21 @@ try {
     if (-not $disk -or $disk.BusType -ne 'USB' -or $disk.IsSystem -or $disk.IsBoot) { $result.HataAnahtari = 'usbDiskUygunDegil'; throw 'Seçili disk bir USB disk değil.' }
     $isoBoyut = [int64](Get-Item -LiteralPath $iso -ErrorAction Stop).Length
     $diskBoyut = [int64]$disk.Size
-    $kullanilabilirBoyut = if ($diskBoyut -gt 30GB) { [int64]30GB } else { $diskBoyut }
-    if ($diskBoyut -lt $isoBoyut -or $kullanilabilirBoyut -lt $isoBoyut) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
+    $sektorBoyut = [int64]512
+    try { if ($disk.LogicalSectorSize -and [int64]$disk.LogicalSectorSize -gt 0) { $sektorBoyut = [int64]$disk.LogicalSectorSize } } catch {}
+    $ntfsGpt = ($fsType -eq 'NTFS' -and $partStyle -eq 'GPT')
+    $ekBoyut = [int64]1MB
+    $ekOffset = [int64]0
+    $anaBoyut = [int64]0
+    if ($ntfsGpt) {
+        $gptSon = [int64]($diskBoyut - (33 * $sektorBoyut))
+        $ekOffset = [int64]([math]::Floor([double]($gptSon - $ekBoyut) / 1MB) * 1MB)
+        $anaBoyut = [int64]($ekOffset - 1MB)
+    }
+    $kullanilabilirBoyut = if ($fsType -eq 'NTFS') {
+        if ($ntfsGpt) { $anaBoyut } else { $diskBoyut }
+    } elseif ($diskBoyut -gt 30GB) { [int64]30GB } else { [int64]$diskBoyut }
+    if ($diskBoyut -lt $isoBoyut -or $kullanilabilirBoyut -lt $isoBoyut -or ($ntfsGpt -and $anaBoyut -le 0)) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
 
     DurumYaz 'isoBaglaniyor'
     Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
@@ -7755,7 +7833,7 @@ try {
     if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
     $kaynak = "$($vol.DriveLetter):\"
     $kaynakSources = Join-Path $kaynak 'sources'
-    if (Test-Path -LiteralPath $kaynakSources) {
+    if ($fsType -ne 'NTFS' -and (Test-Path -LiteralPath $kaynakSources)) {
         $buyukDosya = @(Get-ChildItem -LiteralPath $kaynakSources -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge 4GB -and $_.Name -ne 'install.wim' } | Select-Object -First 1)
         if ($buyukDosya.Count -gt 0) {
             $result.HataAnahtari = 'usbDosyaBuyuk'
@@ -7809,7 +7887,70 @@ try {
             throw 'Disk bicimi istenen stile cevrilemedi.'
         }
     }
-    if ($diskBoyut -gt 30GB) {
+    $ekPart = $null
+    if ($ntfsGpt) {
+        if ($anaBoyut -le 0 -or $ekOffset -le 0) {
+            $result.HataAnahtari = 'usbDiskHazirlanamadi'
+            $result.HataArg = 'NTFS bölüm düzeni hesaplanamadı.'
+            throw 'NTFS bölüm düzeni hesaplanamadı.'
+        }
+        try {
+            $part = New-Partition -DiskNumber ([int]$diskNo) -Offset 1MB -Size $anaBoyut -AssignDriveLetter -ErrorAction Stop
+            $ekPart = New-Partition -DiskNumber ([int]$diskNo) -Offset $ekOffset -Size $ekBoyut -GptType '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}' -ErrorAction Stop
+            Set-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $ekPart.PartitionNumber -NoDefaultDriveLetter $true -ErrorAction Stop
+        } catch {
+            $result.HataAnahtari = 'usbDiskHazirlanamadi'
+            $result.HataArg = $_.Exception.Message
+            throw "NTFS bölümleri oluşturulamadı: $($_.Exception.Message)"
+        }
+        DurumYaz 'usbUefiNtfsHazirlaniyor'
+        $imgYol = Join-Path $env:TEMP ("format-araci-uefi-ntfs-" + [guid]::NewGuid().ToString('N') + ".img")
+        try {
+            Invoke-WebRequest -Uri $uefiNtfsUrl -OutFile $imgYol -UseBasicParsing -TimeoutSec 60 -ErrorAction Stop | Out-Null
+            $img = [System.IO.File]::ReadAllBytes($imgYol)
+        } catch {
+            $result.HataAnahtari = 'usbUefiNtfsIndirilemedi'
+            $result.HataArg = $_.Exception.Message
+            throw "UEFI:NTFS bileşeni indirilemedi: $($_.Exception.Message)"
+        } finally {
+            try { if (Test-Path -LiteralPath $imgYol) { Remove-Item -LiteralPath $imgYol -Force -ErrorAction SilentlyContinue } } catch {}
+        }
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try { $ozet = (($sha.ComputeHash($img) | ForEach-Object { $_.ToString('X2') }) -join '') } finally { $sha.Dispose() }
+        if ($img.Length -ne $uefiNtfsBoyut -or $ozet -ne $uefiNtfsSha) {
+            $result.HataAnahtari = 'usbUefiNtfsIndirilemedi'
+            $result.HataArg = 'boyut veya SHA-256 uyuşmuyor'
+            throw 'UEFI:NTFS imajı doğrulanamadı.'
+        }
+        $akis = $null
+        try {
+            $akis = New-Object System.IO.FileStream("\\.\PhysicalDrive$([int]$diskNo)", [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::ReadWrite, 4096, [System.IO.FileOptions]::WriteThrough)
+            [void]$akis.Seek([int64]$ekOffset, [System.IO.SeekOrigin]::Begin)
+            $akis.Write($img, 0, $img.Length)
+            try { $akis.Flush($true) } catch { $akis.Flush() }
+            [void]$akis.Seek([int64]$ekOffset, [System.IO.SeekOrigin]::Begin)
+            $geri = New-Object byte[] -ArgumentList $img.Length
+            $okunan = 0
+            while ($okunan -lt $geri.Length) {
+                $n = $akis.Read($geri, $okunan, $geri.Length - $okunan)
+                if ($n -le 0) { break }
+                $okunan += $n
+            }
+            if ($okunan -ne $img.Length) { throw 'Geri okunan bayt sayısı uyuşmuyor.' }
+            $shaGeri = [System.Security.Cryptography.SHA256]::Create()
+            try { $ozetGeri = (($shaGeri.ComputeHash($geri) | ForEach-Object { $_.ToString('X2') }) -join '') } finally { $shaGeri.Dispose() }
+            if ($ozetGeri -ne $uefiNtfsSha) { throw 'Geri okuma SHA-256 değeri uyuşmuyor.' }
+        } catch {
+            if (-not $result.HataAnahtari) {
+                $result.HataAnahtari = 'usbUefiNtfsYazilamadi'
+                $result.HataArg = $_.Exception.Message
+            }
+            throw "UEFI:NTFS bölümü diske yazılamadı: $($_.Exception.Message)"
+        } finally {
+            if ($akis) { try { $akis.Dispose() } catch {} }
+        }
+        try { Update-HostStorageCache -ErrorAction SilentlyContinue } catch {}
+    } elseif ($diskBoyut -gt 30GB -and $fsType -ne 'NTFS') {
         $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter -ErrorAction Stop
     } else {
         $part = New-Partition -DiskNumber ([int]$diskNo) -UseMaximumSize -AssignDriveLetter -ErrorAction Stop
@@ -7831,11 +7972,12 @@ try {
         Start-Sleep -Milliseconds 500
     }
     if (-not $harf) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü harfi atanamadı.'; throw 'USB sürücü harfi alınamadı.' }
+    $fsSecim = if ($fsType -eq 'NTFS') { 'NTFS' } else { 'FAT32' }
     $fmtTamam = $false
     $fmtHata = ''
     for ($i = 1; $i -le 3; $i++) {
         try {
-            Format-Volume -Partition $part -FileSystem FAT32 -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+            Format-Volume -Partition $part -FileSystem $fsSecim -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
             $fmtTamam = $true
             break
         } catch {
@@ -7858,7 +8000,7 @@ try {
     DurumYaz 'usbKopyalaniyor'
     $wimYolu = Join-Path (Join-Path $kaynak 'sources') 'install.wim'
     $wimBol = $false
-    if (Test-Path -LiteralPath $wimYolu) {
+    if ($fsType -ne 'NTFS' -and (Test-Path -LiteralPath $wimYolu)) {
         $wimBoyut = [int64](Get-Item -LiteralPath $wimYolu).Length
         if ($wimBoyut -ge 4GB) { $wimBol = $true }
     }
@@ -8016,6 +8158,10 @@ try {
     if (-not $kurulumDosyasiVar) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (install dosyası).' }
     $onyukleyiciVar = (Test-Path -LiteralPath (Join-Path $hedef 'bootmgr')) -or (Test-Path -LiteralPath (Join-Path $hedef 'efi\boot'))
     if (-not $onyukleyiciVar) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (önyükleyici).' }
+    if ($ntfsGpt) {
+        $ekler = @(Get-Partition -DiskNumber ([int]$diskNo) -ErrorAction SilentlyContinue | Where-Object { [int64]$_.Offset -eq $ekOffset -and [int64]$_.Size -eq $ekBoyut })
+        if ($ekler.Count -lt 1) { $result.HataAnahtari = 'usbDogrulanamadi'; throw 'USB içeriği doğrulanamadı (UEFI:NTFS bölümü).' }
+    }
     try { Write-VolumeCache -DriveLetter ([char]$harf) -ErrorAction SilentlyContinue } catch {}
     $result.Success = $true
     $result.Harf = $harf
@@ -8092,6 +8238,7 @@ $BtnUsbBaslat.Add_Click({
         return
     }
     $partStyle = if ($RbUsbLegacy.IsChecked -eq $true) { 'MBR' } else { 'GPT' }
+    $fsType = if ($RbUsbFsNtfs.IsChecked -eq $true) { 'NTFS' } else { 'FAT32' }
     $script:UsbM = $m
     $script:UsbSecim = @{
         DiskNo = [int]$disk.Number
@@ -8105,6 +8252,7 @@ $BtnUsbBaslat.Add_Click({
         AutounattendXml = [string]$ayarlar.Xml
         KullaniciAdi = [string]$ayarlar.KullaniciAdi
         PartStyle = [string]$partStyle
+        DosyaSistemi = [string]$fsType
     }
     if ($PnlUsbSecim) { $PnlUsbSecim.Visibility = 'Collapsed' }
     if ($TxtUsbIslemBaslik) { $TxtUsbIslemBaslik.Text = $m.usbIslemBaslik }
@@ -8114,7 +8262,7 @@ $BtnUsbBaslat.Add_Click({
     if ($window) { $window.Activate() }
     try { Remove-Item -LiteralPath $script:UsbDurumDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     $sc = $script:UsbSecim
-    $script:UsbJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:UsbJobScript)) -ArgumentList $sc.DiskNo, $sc.Iso, $sc.Hazirlik, $sc.Bypass, $sc.YerelHesap, $sc.HesapOlustur, $sc.Vmd, $script:UsbDurumDosyasi, $sc.AutounattendXml, $sc.KullaniciAdi, $sc.PartStyle
+    $script:UsbJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:UsbJobScript)) -ArgumentList $sc.DiskNo, $sc.Iso, $sc.Hazirlik, $sc.Bypass, $sc.YerelHesap, $sc.HesapOlustur, $sc.Vmd, $script:UsbDurumDosyasi, $sc.AutounattendXml, $sc.KullaniciAdi, $sc.PartStyle, $sc.DosyaSistemi
     if (-not $script:UsbTimer) {
         $script:UsbTimer = New-Object System.Windows.Threading.DispatcherTimer
         $script:UsbTimer.Interval = [TimeSpan]::FromMilliseconds(300)
@@ -8128,6 +8276,7 @@ $BtnUsbBaslat.Add_Click({
                 'isoKontrolEdiliyor' { $adimMetni = $mm.usbAdimIso }
                 'isoBaglaniyor' { $adimMetni = $mm.usbAdimIso }
                 'usbHazirlaniyor' { $adimMetni = $mm.usbAdimHazirlaniyor }
+                'usbUefiNtfsHazirlaniyor' { $adimMetni = $mm.usbAdimUefiNtfs }
                 'usbKopyalaniyor' { $adimMetni = $mm.usbAdimKopyalama }
                 'usbWimBolunuyor' { $adimMetni = $mm.usbAdimBolme }
                 'usbAyarlariUygulaniyor' { $adimMetni = $mm.usbAdimAyarlar }
