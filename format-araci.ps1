@@ -1593,29 +1593,64 @@ if (-not $isAdmin) {
     $m = $Diller[$aktifDil]
 
     # Logo (sprite sheet -> 84 karelik animasyon, ana penceredeki ile ayni)
+    # Onbellekte varsa aninda yuklenir; yoksa UI thread'i kilitlenmeden asenkron indirilir
     $script:AdminLogo = $null
     $script:AdminLogoKareleri = New-Object System.Collections.ArrayList
+    $script:AdminLogoYol = $null
+    $script:AdminLogoIstek = $null
+    $script:AdminLogoSonuc = $null
+    $script:AdminLogoImg = $null
     try {
         if (-not (Test-Path $script:HazirlikKlasoru)) { New-Item -ItemType Directory -Path $script:HazirlikKlasoru -Force | Out-Null }
-        $logoYol = Join-Path $script:HazirlikKlasoru 'admin-logo-sheet.png'
-        $resp = Invoke-WebRequest "$($script:GitHubRaw)/logo.png" -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop
-        [System.IO.File]::WriteAllBytes($logoYol, $resp.RawContentStream.ToArray())
-        $bmp = New-Object System.Windows.Media.Imaging.BitmapImage
-        $bmp.BeginInit()
-        $bmp.UriSource = [Uri]$logoYol
-        $bmp.CacheOption = 'OnLoad'
-        $bmp.EndInit()
-        $adminLogoKareMs = 1000.0 / 30.0
-        $adminLogoKolon = 12
-        $adminLogoW = 112
-        $adminLogoH = 120
-        $adminLogoKare = 84
-        for ($k = 0; $k -lt $adminLogoKare; $k++) {
-            $cx = ($k % $adminLogoKolon) * $adminLogoW
-            $cy = [int][math]::Floor($k / $adminLogoKolon) * $adminLogoH
-            [void]$script:AdminLogoKareleri.Add((New-Object System.Windows.Media.Imaging.CroppedBitmap($bmp, (New-Object System.Windows.Int32Rect($cx, $cy, $adminLogoW, $adminLogoH)))))
+        $script:AdminLogoYol = Join-Path $script:HazirlikKlasoru 'admin-logo-sheet.png'
+        $script:AdminLogoKur = {
+            param([string]$yol)
+            try {
+                $bmp = New-Object System.Windows.Media.Imaging.BitmapImage
+                $bmp.BeginInit()
+                $bmp.UriSource = [Uri]$yol
+                $bmp.CacheOption = 'OnLoad'
+                $bmp.EndInit()
+                $kareler = New-Object System.Collections.ArrayList
+                for ($k = 0; $k -lt 84; $k++) {
+                    $cx = ($k % 12) * 112
+                    $cy = [int][math]::Floor($k / 12) * 120
+                    [void]$kareler.Add((New-Object System.Windows.Media.Imaging.CroppedBitmap($bmp, (New-Object System.Windows.Int32Rect($cx, $cy, 112, 120)))))
+                }
+                $script:AdminLogoKareleri = $kareler
+                $script:AdminLogo = $kareler[0]
+                return $kareler
+            } catch { return $null }
         }
-        $script:AdminLogo = $script:AdminLogoKareleri[0]
+        $script:AdminLogoAnimBaslat = {
+            param($img)
+            try {
+                if (-not $img -or -not $script:AdminLogoKareleri -or $script:AdminLogoKareleri.Count -eq 0) { return }
+                $kareMs = 1000.0 / 30.0
+                $anim = New-Object System.Windows.Media.Animation.ObjectAnimationUsingKeyFrames
+                $anim.Duration = [TimeSpan]::FromMilliseconds($kareMs * $script:AdminLogoKareleri.Count)
+                $anim.RepeatBehavior = [System.Windows.Media.Animation.RepeatBehavior]::Forever
+                for ($k = 0; $k -lt $script:AdminLogoKareleri.Count; $k++) {
+                    $kf = New-Object System.Windows.Media.Animation.DiscreteObjectKeyFrame
+                    $kf.Value = $script:AdminLogoKareleri[$k]
+                    $kf.KeyTime = [System.Windows.Media.Animation.KeyTime]::FromTimeSpan([TimeSpan]::FromMilliseconds($kareMs * $k))
+                    [void]$anim.KeyFrames.Add($kf)
+                }
+                $img.BeginAnimation([System.Windows.Controls.Image]::SourceProperty, $anim)
+            } catch {}
+        }
+        if ((Test-Path -LiteralPath $script:AdminLogoYol) -and ((Get-Item -LiteralPath $script:AdminLogoYol).Length -gt 1024)) {
+            [void](& $script:AdminLogoKur $script:AdminLogoYol)
+        } else {
+            try {
+                $logoIstek = [System.Net.HttpWebRequest]::Create("$($script:GitHubRaw)/logo.png")
+                $logoIstek.UserAgent = 'Mozilla/5.0'
+                $logoIstek.Timeout = 15000
+                $logoIstek.ReadWriteTimeout = 15000
+                $script:AdminLogoIstek = $logoIstek
+                $script:AdminLogoSonuc = $logoIstek.BeginGetResponse($null, $null)
+            } catch { $script:AdminLogoIstek = $null; $script:AdminLogoSonuc = $null }
+        }
     } catch {}
 
     $script:AdminUyariPencere = New-Object System.Windows.Window
@@ -1677,28 +1712,18 @@ if (-not $isAdmin) {
     $topStack.Orientation = 'Horizontal'
     $topStack.VerticalAlignment = 'Center'
 
-    if ($script:AdminLogo) {
+    if ($script:AdminLogo -or $script:AdminLogoIstek) {
         $logoImg = New-Object System.Windows.Controls.Image
-        $logoImg.Source = $script:AdminLogo
+        if ($script:AdminLogo) { $logoImg.Source = $script:AdminLogo }
         $logoImg.Width = 48
         $logoImg.Height = 51
         $logoImg.Margin = New-Object System.Windows.Thickness 0,0,14,0
         $logoImg.VerticalAlignment = 'Center'
+        $script:AdminLogoImg = $logoImg
         [void]$topStack.Children.Add($logoImg)
 
         # Animasyon: ana programdaki gibi 84 kare, 30 fps (33.33 ms/kare), surekli dongu (WPF saati)
-        try {
-            $adminLogoAnim = New-Object System.Windows.Media.Animation.ObjectAnimationUsingKeyFrames
-            $adminLogoAnim.Duration = [TimeSpan]::FromMilliseconds($adminLogoKareMs * $script:AdminLogoKareleri.Count)
-            $adminLogoAnim.RepeatBehavior = [System.Windows.Media.Animation.RepeatBehavior]::Forever
-            for ($k = 0; $k -lt $script:AdminLogoKareleri.Count; $k++) {
-                $kf = New-Object System.Windows.Media.Animation.DiscreteObjectKeyFrame
-                $kf.Value = $script:AdminLogoKareleri[$k]
-                $kf.KeyTime = [System.Windows.Media.Animation.KeyTime]::FromTimeSpan([TimeSpan]::FromMilliseconds($adminLogoKareMs * $k))
-                [void]$adminLogoAnim.KeyFrames.Add($kf)
-            }
-            $logoImg.BeginAnimation([System.Windows.Controls.Image]::SourceProperty, $adminLogoAnim)
-        } catch {}
+        if ($script:AdminLogo) { & $script:AdminLogoAnimBaslat $logoImg }
 
         # Logo ile baslik/blogu arasinda ince dikey ayirici
         $logoDivider = New-Object System.Windows.Controls.Border
@@ -2015,7 +2040,50 @@ if (-not $isAdmin) {
     })
     $script:AdminUyariTimer.Start()
 
+    if ($script:AdminLogoIstek) {
+        $script:AdminLogoBaslangic = [DateTime]::UtcNow
+        $script:AdminLogoPollTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:AdminLogoPollTimer.Interval = [TimeSpan]::FromMilliseconds(150)
+        $script:AdminLogoPollTimer.Add_Tick({
+            try {
+                if (-not $script:AdminLogoIstek) { $script:AdminLogoPollTimer.Stop(); return }
+                $tamam = $false
+                if ($script:AdminLogoSonuc.IsCompleted) { $tamam = $true }
+                elseif (([DateTime]::UtcNow - $script:AdminLogoBaslangic).TotalSeconds -gt 20) {
+                    try { $script:AdminLogoIstek.Abort() } catch {}
+                    $tamam = $true
+                }
+                if (-not $tamam) { return }
+                $script:AdminLogoPollTimer.Stop()
+                if ($script:AdminLogoSonuc.IsCompleted) {
+                    try {
+                        $yanit = $script:AdminLogoIstek.EndGetResponse($script:AdminLogoSonuc)
+                        $akis = $yanit.GetResponseStream()
+                        $ms = New-Object System.IO.MemoryStream
+                        $akis.CopyTo($ms)
+                        $akis.Dispose(); $yanit.Dispose()
+                        $bayt = $ms.ToArray(); $ms.Dispose()
+                        if ($bayt -and $bayt.Length -gt 1024) {
+                            [System.IO.File]::WriteAllBytes($script:AdminLogoYol, $bayt)
+                            $kareler = & $script:AdminLogoKur $script:AdminLogoYol
+                            if ($kareler -and $script:AdminLogoImg) {
+                                $script:AdminLogoImg.Source = $script:AdminLogo
+                                & $script:AdminLogoAnimBaslat $script:AdminLogoImg
+                            }
+                        }
+                    } catch {}
+                }
+                $script:AdminLogoIstek = $null
+                $script:AdminLogoSonuc = $null
+            } catch { $script:AdminLogoIstek = $null; $script:AdminLogoSonuc = $null }
+        })
+        $script:AdminLogoPollTimer.Start()
+    }
+
     $script:AdminUyariPencere.ShowDialog() | Out-Null
+    try { if ($script:AdminLogoPollTimer) { $script:AdminLogoPollTimer.Stop() } } catch {}
+    try { if ($script:AdminLogoIstek) { $script:AdminLogoIstek.Abort() } } catch {}
+    $script:AdminLogoIstek = $null; $script:AdminLogoSonuc = $null
     Stop-Process -Id $PID -Force
 }
 
@@ -3141,21 +3209,6 @@ Add-Type -AssemblyName PresentationFramework
                     <GradientStop Color="#002DD4BF" Offset="1"/>
                 </RadialGradientBrush>
             </Ellipse.Fill>
-            <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
-            <Ellipse.Triggers>
-                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
-                    <BeginStoryboard>
-                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="60" Duration="0:0:10">
-                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="0" To="40" Duration="0:0:12">
-                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger>
-            </Ellipse.Triggers>
         </Ellipse>
         <Ellipse Grid.RowSpan="3" Width="660" Height="660" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                  Margin="0,0,-280,-340" IsHitTestVisible="False" Opacity="0.8">
@@ -3166,21 +3219,6 @@ Add-Type -AssemblyName PresentationFramework
                     <GradientStop Color="#00818CF8" Offset="1"/>
                 </RadialGradientBrush>
             </Ellipse.Fill>
-            <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
-            <Ellipse.Triggers>
-                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
-                    <BeginStoryboard>
-                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="-70" Duration="0:0:13">
-                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="0" To="-50" Duration="0:0:11">
-                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger>
-            </Ellipse.Triggers>
         </Ellipse>
 
         <!-- ===== Baslik cubugu (suruklenebilir) ===== -->
@@ -3582,10 +3620,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.8">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.9">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.8" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.9" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4152,15 +4190,21 @@ function VersiyonListesiniYenile($aile) {
     }
     $adaylar = @('26H2','26H1','25H2','24H2','23H2','22H2','21H2','2024 LTSC')
     if (-not $script:VersiyonOnbellek) { $script:VersiyonOnbellek = @{} }
+    if (-not $script:MassgraveCache) { $script:MassgraveCache = @{} }
+    $seciliVersiyon = if ($ComboVersiyon.SelectedItem) { [string]$ComboVersiyon.SelectedItem.Tag } else { $null }
+    $eksikVeri = $false
     if ($script:VersiyonOnbellek.ContainsKey($anahtar)) {
         $kalan = @($script:VersiyonOnbellek[$anahtar])
     } else {
         $kalan = @()
         if ($RbMassgrave.IsChecked -eq $true) {
             # Sayfa dosya adlarindaki surum belirteclerinden tek seferde turetilir (satir satir yoklama yok)
-            MassgraveSayfasiYukle 'Windows 11'
-            MassgraveSayfasiYukle 'Windows ARM64'
-            MassgraveSayfasiYukle 'Windows 11 LTSC'
+            foreach ($sfMg in @('Windows 11','Windows ARM64','Windows 11 LTSC')) {
+                if (-not $script:MassgraveCache.ContainsKey($sfMg)) {
+                    MassgraveSayfasiArkaPlandaYukle $sfMg
+                    $eksikVeri = $true
+                }
+            }
             $dosyaMetniAlt = ((@('Windows 11','Windows ARM64','Windows 11 LTSC') | ForEach-Object { @($script:MassgraveCache[$_]) } | Where-Object { $_.Dosya -match 'windows_11|ge_release_svc_refresh' } | ForEach-Object { $_.Dosya }) -join '|').ToLowerInvariant()
             foreach ($v in $adaylar) {
                 $token = if ($v -eq '2024 LTSC') { 'ltsc_2024' } else { $v.ToLowerInvariant() + '_' }
@@ -4168,26 +4212,45 @@ function VersiyonListesiniYenile($aile) {
             }
         } elseif ($RbOsClick.IsChecked -eq $true) {
             # Kok sayfadaki OsVersion listesinden tek seferde alinir
-            $pKok = OsClickSayfa 'Windows:Windows_11'
-            $mevcut = if ($pKok) { @($pKok.searchResults.OsVersion.items | ForEach-Object { [string]$_.name }) } else { @() }
-            $kalan = @($adaylar | Where-Object { $mevcut -contains $_ })
+            $pKok = OsClickSayfa 'Windows:Windows_11' -Onbellekten
+            if (-not $pKok) {
+                $eksikVeri = $true
+            } else {
+                $mevcut = @($pKok.searchResults.OsVersion.items | ForEach-Object { [string]$_.name })
+                $kalan = @($adaylar | Where-Object { $mevcut -contains $_ })
+            }
         }
-        $script:VersiyonOnbellek[$anahtar] = @($kalan)
+        if (-not $eksikVeri) { $script:VersiyonOnbellek[$anahtar] = @($kalan) }
+        elseif ($kalan.Count -eq 0) {
+            # Veri yuklenirken eski bos sonucu gostermemek icin bekleme metni gosterilir
+            $item = New-Object System.Windows.Controls.ComboBoxItem
+            $item.Content = '…'; $item.Tag = '__BEKLIYOR__'; $item.IsEnabled = $false
+            $ComboVersiyon.Items.Clear()
+            [void]$ComboVersiyon.Items.Add($item)
+            $ComboVersiyon.SelectedIndex = -1
+            $ComboVersiyon.IsEnabled = $false
+            $script:SonVersiyonAnahtar = $null; $script:VersiyonDolduruyor = $false
+            return
+        }
     }
     $ComboVersiyon.Items.Clear()
+    $bulunanVersiyon = $null
     foreach ($v in $kalan) {
         $item = New-Object System.Windows.Controls.ComboBoxItem
         $item.Content = $v; $item.Tag = $v
         [void]$ComboVersiyon.Items.Add($item)
+        if ($seciliVersiyon -and $v -eq $seciliVersiyon) { $bulunanVersiyon = $item }
     }
-    $ComboVersiyon.SelectedIndex = -1
+    if ($bulunanVersiyon) { $ComboVersiyon.SelectedItem = $bulunanVersiyon } else { $ComboVersiyon.SelectedIndex = -1 }
     $ComboVersiyon.IsEnabled = ($kalan.Count -gt 0)
-    $script:SonVersiyonAnahtar = $anahtar; $script:VersiyonDolduruyor = $false
+    if ($eksikVeri) { $script:SonVersiyonAnahtar = $null } else { $script:SonVersiyonAnahtar = $anahtar }
+    $script:VersiyonDolduruyor = $false
 }
 function EdisyonListesiniYenile($aile) {
     $secili = if ($ComboEdisyon.SelectedItem) { [string]$ComboEdisyon.SelectedItem } else { $null }
     $tum = @($WindowsAileleri[$aile].Edisyonler)
     $izinli = $tum
+    $script:KatalogEksik = $false
     if ($RbMicrosoft.IsChecked -eq $true) {
         if ($aile -notin @('Windows 11','Windows 10','Windows Server')) { $izinli = @() }
         elseif ($aile -eq 'Windows Server') { $izinli = @($tum | Where-Object { $_ -match '2025|2022|2019|2016' }) }
@@ -4202,7 +4265,7 @@ function EdisyonListesiniYenile($aile) {
         $izinli = @($tum | Where-Object {
             $edX = $_; $bulundu = $false
             foreach ($miX in @($WindowsAileleri[$aile].Mimariler)) {
-                foreach ($dX in $ISODilleri) { if ($null -ne (MassgraveSatirSec $aile $edX $miX $dX.Kod)) { $bulundu = $true; break } }
+                foreach ($dX in $ISODilleri) { if ($null -ne (MassgraveSatirSec $aile $edX $miX $dX.Kod -Onbellekten)) { $bulundu = $true; break } }
                 if ($bulundu) { break }
             }
             $bulundu
@@ -4220,6 +4283,7 @@ function EdisyonListesiniYenile($aile) {
         elseif ($aile -eq 'Windows 10') { $izinli = @($tum | Where-Object { $_ -ne 'Enterprise' -and $_ -notmatch '^IoT Enterprise' }) }
         elseif ($aile -notin @('Windows 11','Windows 10')) { $izinli = @() }
     } else { $izinli = @() }
+    $script:EdisyonKatalogEksik = [bool]$script:KatalogEksik
     $ComboEdisyon.Items.Clear()
     foreach ($ed in $izinli) { [void]$ComboEdisyon.Items.Add($ed) }
     $bul = $ComboEdisyon.Items | Where-Object { $_ -eq $secili } | Select-Object -First 1
@@ -4231,16 +4295,18 @@ function MimirileriYenile {
     $aileSec = [string]$ComboAile.SelectedItem
     $edisyonSec = [string]$ComboEdisyon.SelectedItem
     $izinli = @($WindowsAileleri[$aileSec].Mimariler)
+    $script:KatalogEksik = $false
     if ($edisyonSec) {
         if ($aileSec -eq 'Windows 7' -and $edisyonSec -eq 'Starter') { $izinli = @('x86') }
         elseif ($RbOsClick.IsChecked -eq $true) {
-            $izinli = @($izinli | Where-Object { @(OsClickDilKodlari $aileSec $edisyonSec $_).Count -gt 0 })
+            $izinli = @($izinli | Where-Object { @(OsClickDilKodlari $aileSec $edisyonSec $_ -Onbellekten).Count -gt 0 })
         } elseif ($RbMassgrave.IsChecked -eq $true) {
-            $izinli = @($izinli | Where-Object { $null -ne (MassgraveSatirSec $aileSec $edisyonSec $_ 'en-US') })
+            $izinli = @($izinli | Where-Object { $null -ne (MassgraveSatirSec $aileSec $edisyonSec $_ 'en-US' -Onbellekten) })
         } elseif ($RbMicrosoft.IsChecked -eq $true) {
             $izinli = @($izinli | Where-Object { MicrosoftDestekliMi $aileSec $_ $edisyonSec })
         }
     }
+    $script:MimariKatalogEksik = [bool]$script:KatalogEksik
     $ComboMimari.Items.Clear()
     foreach ($mi in $izinli) { [void]$ComboMimari.Items.Add($mi) }
     $bul = if ($seciliMi) { $ComboMimari.Items | Where-Object { $_ -eq $seciliMi } | Select-Object -First 1 } else { $null }
@@ -4253,6 +4319,7 @@ function ISODilleriniYenile {
     $izinli = $null
     $desteklenmeyen = $false
     $bosAnahtar = 'dilKutusuBos'
+    $script:KatalogEksik = $false
     if ($null -ne $script:db -and $ComboAile.SelectedItem -and $ComboEdisyon.SelectedItem) {
         $aileSec = [string]$ComboAile.SelectedItem
         $edisyonSec = [string]$ComboEdisyon.SelectedItem
@@ -4260,7 +4327,7 @@ function ISODilleriniYenile {
             # Mimari henuz secilmediyse edisyonun butun mimarilerindeki dil birlesimi gosterilir
             $mimariList = if ($ComboMimari.SelectedItem) { @([string]$ComboMimari.SelectedItem) } else { @($WindowsAileleri[$aileSec].Mimariler) }
             $kodlar = @()
-            foreach ($mi in $mimariList) { $kodlar += @(OsClickDilKodlari $aileSec $edisyonSec $mi) }
+            foreach ($mi in $mimariList) { $kodlar += @(OsClickDilKodlari $aileSec $edisyonSec $mi -Onbellekten) }
             $kodlar = @($kodlar | Sort-Object -Unique)
             if ($kodlar.Count -eq 0) { $desteklenmeyen = $true; $bosAnahtar = 'dilKutusuBosOC' }
             else { $izinli = $kodlar }
@@ -4269,7 +4336,7 @@ function ISODilleriniYenile {
             $kodlar = @()
             foreach ($mi in $mimariList) {
                 foreach ($d in $ISODilleri) {
-                    if ($null -ne (MassgraveSatirSec $aileSec $edisyonSec $mi $d.Kod)) { $kodlar += $d.Kod }
+                    if ($null -ne (MassgraveSatirSec $aileSec $edisyonSec $mi $d.Kod -Onbellekten)) { $kodlar += $d.Kod }
                 }
             }
             $kodlar = @($kodlar | Sort-Object -Unique)
@@ -4288,6 +4355,7 @@ function ISODilleriniYenile {
             }
         }
     }
+    $script:ISODilKatalogEksik = [bool]$script:KatalogEksik
     $ComboISODil.Items.Clear()
     if ($desteklenmeyen) {
         $item = New-Object System.Windows.Controls.ComboBoxItem
@@ -4309,6 +4377,45 @@ function ISODilleriniYenile {
     if ($seciliKod) {
         $bul = $ComboISODil.Items | Where-Object { $_.Tag -eq $seciliKod } | Select-Object -First 1
         if ($bul) { $ComboISODil.SelectedItem = $bul } else { $ComboISODil.SelectedIndex = -1 }
+    }
+}
+# Katalog sayfalari arka planda yuklendikce eksik kalan secim listelerini UI'yi kilitlemeden tazeler
+$script:KatalogTazelemeSuruyor = $false
+$script:KatalogTazelemeTekrar = $false
+$script:KatalogEksik = $false
+$script:EdisyonKatalogEksik = $false
+$script:ISODilKatalogEksik = $false
+$script:MimariKatalogEksik = $false
+function KatalogListeleriniTazele {
+    if ($script:KatalogTazelemeSuruyor) { $script:KatalogTazelemeTekrar = $true; return }
+    $script:KatalogTazelemeSuruyor = $true
+    try {
+        if (-not $script:BaglantiHazirlaniyor -and $ComboAile -and $ComboAile.SelectedItem) {
+            $aileK = [string]$ComboAile.SelectedItem
+            $kaynakKatalog = (($RbMassgrave.IsChecked -eq $true) -or ($RbOsClick.IsChecked -eq $true))
+            if ($kaynakKatalog) {
+                $anahtarK = "$($RbMicrosoft.IsChecked -eq $true)|$($RbMassgrave.IsChecked -eq $true)|$($RbOsClick.IsChecked -eq $true)|$aileK"
+                if ($script:SonVersiyonAnahtar -ne $anahtarK -or $ComboVersiyon.Items.Count -eq 0) {
+                    VersiyonListesiniYenile $aileK
+                }
+                if ((VersiyonSecildiMi) -and ($ComboEdisyon.Items.Count -eq 0 -or $script:EdisyonKatalogEksik)) {
+                    EdisyonListesiniYenile $aileK
+                }
+                $dilBos = ($ComboISODil.Items.Count -eq 0) -or ($ComboISODil.Items.Count -eq 1 -and [string]$ComboISODil.Items[0].Tag -eq '__BOS__')
+                if ($ComboEdisyon.SelectedItem -and ($dilBos -or $script:ISODilKatalogEksik)) {
+                    ISODilleriniYenile
+                }
+                if ($ComboISODil.SelectedItem -and ($ComboMimari.Items.Count -eq 0 -or $script:MimariKatalogEksik)) {
+                    MimirileriYenile
+                }
+            }
+        }
+        if ($script:TaramaHazir -and (Get-Command AdimDurumlariniGuncelle -ErrorAction SilentlyContinue)) { AdimDurumlariniGuncelle }
+    } catch {}
+    $script:KatalogTazelemeSuruyor = $false
+    if ($script:KatalogTazelemeTekrar) {
+        $script:KatalogTazelemeTekrar = $false
+        KatalogListeleriniTazele
     }
 }
 [void](AileListesiniYenile)
@@ -4392,7 +4499,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.8"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.9"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -4965,16 +5072,93 @@ function MgDilKodu($dosya) {
     if ($dosya -match '_([a-z]{2}-[a-z]{2})\.iso$') { return $Matches[1].ToLowerInvariant() }
     return ''
 }
-function MassgraveSayfasiYukle($sayfaAdi) {
-    if ($script:MassgraveCache.ContainsKey($sayfaAdi)) { return }
-    $mg = Prop (Prop $script:db 'isoKaynaklari') 'massgrave'
-    $url = Prop (Prop $mg 'sayfalar') $sayfaAdi
+# --- Non-blocking HTTP get (UI thread'i kilitlemeden katalog sayfalari) ---
+$script:AgIstekleri = @{}
+$script:AgTimer = $null
+function AgIstekleriYokla {
+    if (-not $script:AgIstekleri -or $script:AgIstekleri.Count -eq 0) {
+        if ($script:AgTimer) { $script:AgTimer.Stop() }
+        return
+    }
+    $simdi = [DateTime]::UtcNow
+    foreach ($k in @($script:AgIstekleri.Keys)) {
+        if (-not $script:AgIstekleri.ContainsKey($k)) { continue }
+        $d = $script:AgIstekleri[$k]
+        if (-not $d.Tamam -and $d.Baslangic.AddSeconds(35) -lt $simdi) {
+            try { $d.Istek.Abort() } catch {}
+            $d.Hata = $true
+            $d.Tamam = $true
+        }
+        if (-not $d.Tamam -and $d.Sonuc.IsCompleted) {
+            try {
+                $yanit = $d.Istek.EndGetResponse($d.Sonuc)
+                $akis = $yanit.GetResponseStream()
+                if ($d.Ikili) {
+                    $ms = New-Object System.IO.MemoryStream
+                    $akis.CopyTo($ms)
+                    $d.Veri = $ms.ToArray()
+                    $ms.Dispose()
+                } else {
+                    $okuyucu = New-Object System.IO.StreamReader($akis)
+                    $d.Veri = $okuyucu.ReadToEnd()
+                    $okuyucu.Dispose()
+                }
+                $akis.Dispose(); $yanit.Dispose()
+            } catch { $d.Hata = $true }
+            $d.Tamam = $true
+        }
+        if (-not $d.Tamam) { continue }
+        $script:AgIstekleri.Remove($k)
+        if ($d.GeriCagri) { try { & $d.GeriCagri $d.Veri $d.Hata $d.Arg } catch {} }
+    }
+    if ($script:AgIstekleri.Count -eq 0 -and $script:AgTimer) { $script:AgTimer.Stop() }
+}
+function AgGetBaslat {
+    param([string]$anahtar, [string]$url, [scriptblock]$geriCagri, $Arg = $null, [switch]$Ikili)
+    if (-not $anahtar -or -not $url) { return $false }
+    if (-not $script:AgIstekleri) { $script:AgIstekleri = @{} }
+    if ($script:AgIstekleri.ContainsKey($anahtar)) { return $true }
+    try {
+        $istek = [System.Net.HttpWebRequest]::Create($url)
+        $istek.UserAgent = 'Mozilla/5.0'
+        $istek.Timeout = 30000
+        $istek.ReadWriteTimeout = 30000
+        $istek.AllowAutoRedirect = $true
+        $durum = @{
+            Istek = $istek
+            Sonuc = $istek.BeginGetResponse($null, $null)
+            Baslangic = [DateTime]::UtcNow
+            GeriCagri = $geriCagri
+            Arg = $Arg
+            Ikili = [bool]$Ikili
+            Tamam = $false
+            Veri = $null
+            Hata = $false
+        }
+        $script:AgIstekleri[$anahtar] = $durum
+        if (-not $script:AgTimer) {
+            $script:AgTimer = New-Object System.Windows.Threading.DispatcherTimer
+            $script:AgTimer.Interval = [TimeSpan]::FromMilliseconds(150)
+            $script:AgTimer.Add_Tick({ AgIstekleriYokla })
+        }
+        if (-not $script:AgTimer.IsEnabled) { $script:AgTimer.Start() }
+        return $true
+    } catch { return $false }
+}
+function AgIstekleriniDurdur {
+    try {
+        if ($script:AgTimer) { $script:AgTimer.Stop() }
+        foreach ($d in @($script:AgIstekleri.Values)) { try { $d.Istek.Abort() } catch {} }
+        $script:AgIstekleri = @{}
+    } catch {}
+}
+$script:MassgraveBekleyen = @{}
+function MassgraveHtmlIsle($sayfaAdi, $html) {
     $satirlar = @()
     try {
-        $html = (Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 25 -ErrorAction Stop).Content
         # Satir satir ayir: hucrede hem Buzzheavier hem ZeroFS baglantisi olabilir, ikisi de alinir.
         # Link metni "...iso (Buzzheavier)" biciminde de olabilir (eski sayfalar).
-        foreach ($satirHtml in ($html -split '<tr>')) {
+        foreach ($satirHtml in ([string]$html -split '<tr>')) {
             $mm = [regex]::Match($satirHtml, '<td[^>]*>[^<]+<td[^>]*>([^<]+)')
             $miHucre = if ($mm.Success) { $mm.Groups[1].Value.Trim() } else { $null }
             foreach ($m in [regex]::Matches($satirHtml, '<a href=(?<url>[^\s>]+)[^>]*>(?<dosya>[^<]+\.iso)(?:\s*\([^)]+\))?</a>')) {
@@ -5000,11 +5184,48 @@ function MassgraveSayfasiYukle($sayfaAdi) {
         }
     } catch {}
     $script:MassgraveCache[$sayfaAdi] = $satirlar
+    if ($script:MassgraveBekleyen) { [void]$script:MassgraveBekleyen.Remove($sayfaAdi) }
+}
+function MassgraveSayfasiYukle($sayfaAdi) {
+    if ($script:MassgraveCache.ContainsKey($sayfaAdi)) {
+        if ($script:MassgraveBekleyen) { [void]$script:MassgraveBekleyen.Remove($sayfaAdi) }
+        return
+    }
+    $mg = Prop (Prop $script:db 'isoKaynaklari') 'massgrave'
+    $url = Prop (Prop $mg 'sayfalar') $sayfaAdi
+    $html = $null
+    try { $html = (Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 25 -ErrorAction Stop).Content } catch { $html = $null }
+    if ($null -ne $html) { MassgraveHtmlIsle $sayfaAdi $html }
+    else { $script:MassgraveCache[$sayfaAdi] = @(); if ($script:MassgraveBekleyen) { [void]$script:MassgraveBekleyen.Remove($sayfaAdi) } }
     if ($script:BaglantiHazirlaniyor) { BaglantiTazele }
 }
-function MassgraveSatirSec($aile, $edisyon, $mimari, $dilKod) {
-    $dk = ([string]$dilKod).ToLowerInvariant()
-    $verAlt = (VersiyonEtiketi).ToLowerInvariant()
+function MassgraveSayfasiArkaPlandaYukle($sayfaAdi) {
+    if ($script:MassgraveCache.ContainsKey($sayfaAdi)) { return }
+    if (-not $script:MassgraveBekleyen) { $script:MassgraveBekleyen = @{} }
+    if ($script:MassgraveBekleyen.ContainsKey($sayfaAdi)) { return }
+    $mg = Prop (Prop $script:db 'isoKaynaklari') 'massgrave'
+    $url = Prop (Prop $mg 'sayfalar') $sayfaAdi
+    if (-not $url) { $script:MassgraveCache[$sayfaAdi] = @(); return }
+    $script:MassgraveBekleyen[$sayfaAdi] = $true
+    $ok = AgGetBaslat "mg:$sayfaAdi" $url {
+        param($icerik, $hata, $arg)
+        $sf = [string]$arg
+        if ($hata -or $null -eq $icerik) {
+            if (-not $script:MassgraveCache.ContainsKey($sf)) { $script:MassgraveCache[$sf] = @() }
+            if ($script:MassgraveBekleyen) { [void]$script:MassgraveBekleyen.Remove($sf) }
+        } else {
+            MassgraveHtmlIsle $sf ([string]$icerik)
+        }
+        if ($script:BaglantiHazirlaniyor) { BaglantiTazele }
+        elseif (Get-Command KatalogListeleriniTazele -ErrorAction SilentlyContinue) { KatalogListeleriniTazele }
+        elseif ($script:TaramaHazir -and (Get-Command AdimDurumlariniGuncelle -ErrorAction SilentlyContinue)) { AdimDurumlariniGuncelle }
+    } -Arg $sayfaAdi
+    if (-not $ok) {
+        [void]$script:MassgraveBekleyen.Remove($sayfaAdi)
+        if (-not $script:MassgraveCache.ContainsKey($sayfaAdi)) { $script:MassgraveCache[$sayfaAdi] = @() }
+    }
+}
+function MassgraveSayfaAdlari($aile, $edisyon, $mimari) {
     $sayfa = if ($aile -eq 'Windows Server') { 'Windows Server' }
              elseif ($mimari -eq 'ARM64') { 'Windows ARM64' }
              elseif ($edisyon -match 'LTSC|IoT Enterprise') { "$aile LTSC" }
@@ -5015,11 +5236,23 @@ function MassgraveSatirSec($aile, $edisyon, $mimari, $dilKod) {
         $sayfalar = @("$aile LTSC", $aile)
         if ($mimari -eq 'ARM64') { $sayfalar = @('Windows ARM64', "$aile LTSC") }
     }
+    return @($sayfalar)
+}
+function MassgraveSatirSec($aile, $edisyon, $mimari, $dilKod, [switch]$Onbellekten) {
+    $dk = ([string]$dilKod).ToLowerInvariant()
+    $verAlt = (VersiyonEtiketi).ToLowerInvariant()
+    $sayfalar = @(MassgraveSayfaAdlari $aile $edisyon $mimari)
     $satirlar = @()
+    $eksikSayfa = $false
     foreach ($sf in $sayfalar) {
-        MassgraveSayfasiYukle $sf
+        if ($Onbellekten) {
+            if (-not $script:MassgraveCache.ContainsKey($sf)) { $eksikSayfa = $true; $script:KatalogEksik = $true; MassgraveSayfasiArkaPlandaYukle $sf; continue }
+        } else {
+            MassgraveSayfasiYukle $sf
+        }
         $satirlar += @($script:MassgraveCache[$sf] | Where-Object { $_.DilKod -ieq $dk -and $_.Mimari -ieq $mimari })
     }
+    if ($eksikSayfa -and $satirlar.Count -eq 0) { return $null }
     if ($aile -eq 'Windows Server') {
         if ($edisyon -match '2008 R2') { $satirlar = @($satirlar | Where-Object { $_.Dosya -match 'windows_server_2008_r2' }) }
         elseif ($edisyon -match '2012 R2') { $satirlar = @($satirlar | Where-Object { $_.Dosya -match 'windows_server_2012_r2' }) }
@@ -5072,6 +5305,7 @@ function MassgraveSatirSec($aile, $edisyon, $mimari, $dilKod) {
     return ($satirlar | Sort-Object Oncelik, @{ Expression = 'Dosya'; Descending = $true } | Select-Object -First 1)
 }
 $script:ChromeTaskAdi = $null
+$script:ChromeTaskAdlari = New-Object System.Collections.ArrayList
 function ChromeIleBaslat($chromeYolu, $argMetni) {
     # Tarayici gorev zamanlayici uzerinden sinirli yetkiyle (LeastPrivilege) baslatilir;
     # yonetici surecinden dogrudan baslatilan Chrome hata ayiklama portunu acmadan kapanir.
@@ -5096,14 +5330,20 @@ function ChromeIleBaslat($chromeYolu, $argMetni) {
     & schtasks.exe /Run /TN $taskAdi 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) { & schtasks.exe /Delete /TN $taskAdi /F 2>$null | Out-Null; return $null }
     $script:ChromeTaskAdi = $taskAdi
+    if ($null -eq $script:ChromeTaskAdlari) { $script:ChromeTaskAdlari = New-Object System.Collections.ArrayList }
+    if (-not $script:ChromeTaskAdlari.Contains($taskAdi)) { [void]$script:ChromeTaskAdlari.Add($taskAdi) }
     return $taskAdi
 }
 function ChromeTaskTemizle {
-    if ($script:ChromeTaskAdi) {
-        & schtasks.exe /End /TN $script:ChromeTaskAdi 2>$null | Out-Null
-        & schtasks.exe /Delete /TN $script:ChromeTaskAdi /F 2>$null | Out-Null
-        $script:ChromeTaskAdi = $null
+    $adlar = @()
+    if ($script:ChromeTaskAdi) { $adlar += [string]$script:ChromeTaskAdi }
+    if ($script:ChromeTaskAdlari) { foreach ($a in @($script:ChromeTaskAdlari)) { if ($a) { $adlar += [string]$a } } }
+    foreach ($ad in @($adlar | Select-Object -Unique)) {
+        & schtasks.exe /End /TN $ad 2>$null | Out-Null
+        & schtasks.exe /Delete /TN $ad /F 2>$null | Out-Null
     }
+    $script:ChromeTaskAdi = $null
+    if ($script:ChromeTaskAdlari) { $script:ChromeTaskAdlari.Clear() }
 }
 function CDPListeAl($port) {
     try {
@@ -5439,20 +5679,70 @@ function BuzzheavierIndirmeBaglantisiAl($sayfaUrl) {
 
 # --- OS.click Katalog (Inertia JSON; 3253 resmi Microsoft ISO) ---
 $script:OsClickCache = @{}
-function OsClickSayfa($yol) {
-    if ($script:OsClickCache.ContainsKey($yol)) { return $script:OsClickCache[$yol] }
+$script:OsClickHataZaman = @{}
+$script:OsClickBekleyen = @{}
+function OsClickYanitIsle($yol, $icerik) {
     try {
-        $r = Invoke-WebRequest "https://os.click/en/$yol" -UseBasicParsing -TimeoutSec 25 -ErrorAction Stop
-        $json = [regex]::Match($r.Content, 'data-page="([^"]+)"').Groups[1].Value -replace '&quot;','"' -replace '&amp;','&'
-        $p = ($json | ConvertFrom-Json).props
-        $script:OsClickCache[$yol] = $p
-        if ($script:BaglantiHazirlaniyor) { BaglantiTazele }
-        return $p
+        $json = [regex]::Match([string]$icerik, 'data-page="([^"]+)"').Groups[1].Value -replace '&quot;','"' -replace '&amp;','&'
+        if (-not $json) { return $null }
+        return ($json | ConvertFrom-Json).props
     } catch { return $null }
 }
-function OsClickOnek($aile, $edisyon) {
+function OsClickSayfa($yol, [switch]$Onbellekten) {
+    if ($script:OsClickCache.ContainsKey($yol)) { return $script:OsClickCache[$yol] }
+    if ($script:OsClickHataZaman -and $script:OsClickHataZaman.ContainsKey($yol)) {
+        if (([DateTime]::UtcNow - $script:OsClickHataZaman[$yol]).TotalSeconds -lt 45) { return $null }
+    }
+    if ($Onbellekten) {
+        $script:KatalogEksik = $true
+        if (Get-Command OsClickYolArkaPlandaYukle -ErrorAction SilentlyContinue) { try { OsClickYolArkaPlandaYukle $yol } catch {} }
+        return $null
+    }
+    try {
+        $r = Invoke-WebRequest "https://os.click/en/$yol" -UseBasicParsing -TimeoutSec 25 -ErrorAction Stop
+        $p = OsClickYanitIsle $yol $r.Content
+        if ($null -eq $p) { $script:OsClickHataZaman[$yol] = [DateTime]::UtcNow; return $null }
+        $script:OsClickCache[$yol] = $p
+        if ($script:OsClickHataZaman.ContainsKey($yol)) { [void]$script:OsClickHataZaman.Remove($yol) }
+        if ($script:BaglantiHazirlaniyor) { BaglantiTazele }
+        return $p
+    } catch { $script:OsClickHataZaman[$yol] = [DateTime]::UtcNow; return $null }
+}
+function OsClickYolArkaPlandaYukle($yol) {
+    if (-not $yol) { return }
+    if ($script:OsClickCache.ContainsKey($yol)) { return }
+    if (-not $script:OsClickBekleyen) { $script:OsClickBekleyen = @{} }
+    if ($script:OsClickBekleyen.ContainsKey($yol)) { return }
+    if ($script:OsClickHataZaman -and $script:OsClickHataZaman.ContainsKey($yol)) {
+        if (([DateTime]::UtcNow - $script:OsClickHataZaman[$yol]).TotalSeconds -lt 45) { return }
+    }
+    $script:OsClickBekleyen[$yol] = $true
+    $ok = AgGetBaslat "oc:$yol" "https://os.click/en/$yol" {
+        param($icerik, $hata, $arg)
+        $y = [string]$arg
+        if ($script:OsClickBekleyen) { [void]$script:OsClickBekleyen.Remove($y) }
+        if ($hata -or $null -eq $icerik) {
+            $script:OsClickHataZaman[$y] = [DateTime]::UtcNow
+        } else {
+            $p = OsClickYanitIsle $y ([string]$icerik)
+            if ($null -ne $p) {
+                $script:OsClickCache[$y] = $p
+                if ($script:OsClickHataZaman -and $script:OsClickHataZaman.ContainsKey($y)) { [void]$script:OsClickHataZaman.Remove($y) }
+            } else { $script:OsClickHataZaman[$y] = [DateTime]::UtcNow }
+        }
+        if ($script:BaglantiHazirlaniyor) { BaglantiTazele }
+        elseif (Get-Command KatalogListeleriniTazele -ErrorAction SilentlyContinue) { KatalogListeleriniTazele }
+        elseif ($script:TaramaHazir -and (Get-Command AdimDurumlariniGuncelle -ErrorAction SilentlyContinue)) { AdimDurumlariniGuncelle }
+    } -Arg $yol
+    if (-not $ok) {
+        [void]$script:OsClickBekleyen.Remove($yol)
+        if (-not $script:OsClickHataZaman) { $script:OsClickHataZaman = @{} }
+        $script:OsClickHataZaman[$yol] = [DateTime]::UtcNow
+    }
+}
+function OsClickOnek($aile, $edisyon, [switch]$Onbellekten) {
     $parca = @('Windows', ($aile -replace ' ', '_'))
-    $p = OsClickSayfa ($parca -join ':')
+    $p = OsClickSayfa ($parca -join ':') -Onbellekten:$Onbellekten
     if (-not $p) { return $null }
     if ($aile -eq 'Windows 11' -or $aile -eq 'Windows 10') {
         $surum = $null
@@ -5465,7 +5755,8 @@ function OsClickOnek($aile, $edisyon) {
         $parca += $surum.name
         $parca += $surum.osBuilds[0].name
         if ($edisyon -match 'LTSC') {
-            $pe = OsClickSayfa ($parca -join ':')
+            $pe = OsClickSayfa ($parca -join ':') -Onbellekten:$Onbellekten
+            if (-not $pe) { return $null }
             $edler = @($pe.searchResults.OsEdition.items | ForEach-Object { $_.name })
             $ed = if ($edisyon -match 'IoT' -and $edler -contains 'IoT Enterprise') { 'IoT Enterprise' } elseif ($edler -contains 'Enterprise') { 'Enterprise' } elseif ($edler.Count) { $edler[0] } else { return $null }
             $parca += $ed
@@ -5476,7 +5767,7 @@ function OsClickOnek($aile, $edisyon) {
         $build = @($p.searchResults.OsBuild.items | Sort-Object name -Descending | Select-Object -First 1)[0]
         if (-not $build) { return $null }
         $parca += $build.name
-        $p2 = OsClickSayfa ($parca -join ':')
+        $p2 = OsClickSayfa ($parca -join ':') -Onbellekten:$Onbellekten
         if (-not $p2) { return $null }
         $edler = @($p2.searchResults.OsEdition.items | ForEach-Object { $_.name })
         $ed = if ($edler -contains $edisyon) { $edisyon } elseif ($edler -contains 'Multi-Edition') { 'Multi-Edition' } else { return $null }
@@ -5500,15 +5791,15 @@ function OsClickDilId($dilKod, $ids) {
     if ($ids -contains $kisa) { return $kisa }
     return $null
 }
-function OsClickDilKodlari($aile, $edisyon, $mimari) {
-    $onek = OsClickOnek $aile $edisyon
+function OsClickDilKodlari($aile, $edisyon, $mimari, [switch]$Onbellekten) {
+    $onek = OsClickOnek $aile $edisyon -Onbellekten:$Onbellekten
     if (-not $onek) { return @() }
-    $p = OsClickSayfa ($onek -join ':')
+    $p = OsClickSayfa ($onek -join ':') -Onbellekten:$Onbellekten
     if (-not $p -or -not $p.searchResults.OsLanguage.items) { return @() }
     $ids = @($p.searchResults.OsLanguage.items | ForEach-Object { [string]$_.id })
     # Ornek bir dil ile mimari varligini kontrol et
     $ilkDil = $ids[0]
-    $pm = OsClickSayfa (($onek + $ilkDil) -join ':')
+    $pm = OsClickSayfa (($onek + $ilkDil) -join ':') -Onbellekten:$Onbellekten
     if ($pm -and $pm.searchResults.OsArchitecture.items -and
         @($pm.searchResults.OsArchitecture.items | Where-Object { $_.id -ieq $mimari }).Count -eq 0) { return @() }
     $kodlar = @()
@@ -5517,15 +5808,15 @@ function OsClickDilKodlari($aile, $edisyon, $mimari) {
     }
     return $kodlar
 }
-function OsClickBaglanti($aile, $edisyon, $mimari, $dilKod) {
-    $onek = OsClickOnek $aile $edisyon
+function OsClickBaglanti($aile, $edisyon, $mimari, $dilKod, [switch]$Onbellekten) {
+    $onek = OsClickOnek $aile $edisyon -Onbellekten:$Onbellekten
     if (-not $onek) { return $null }
-    $p = OsClickSayfa ($onek -join ':')
+    $p = OsClickSayfa ($onek -join ':') -Onbellekten:$Onbellekten
     $ids = if ($p) { @($p.searchResults.OsLanguage.items | ForEach-Object { [string]$_.id }) } else { @() }
     $dilId = OsClickDilId $dilKod $ids
     if (-not $dilId) { return $null }
     $yol = ($onek + $dilId + $mimari.ToLowerInvariant()) -join ':'
-    $p2 = OsClickSayfa $yol
+    $p2 = OsClickSayfa $yol -Onbellekten:$Onbellekten
     $link = if ($p2) { $p2.searchResults.OsLink.selected } else { $null }
     if (-not $link -or -not $link.urlSecure) { return $null }
     $u = [string]$link.urlSecure
@@ -6241,11 +6532,69 @@ function GorevZamanlayiciArtiklariniTemizle {
             }
     } catch {}
 }
+function AltSurecleriSonlandir {
+    # Job host sonlandirilinca finally bloklari calismaz; arka planda kalan gizli tarayici,
+    # robocopy/dism/diskpart gibi alt surecleri ve gecici profilleri temizler.
+    try {
+        $gorevler = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object {
+            $_.TaskName -like 'FormatAraciChrome_*' -or $_.TaskName -like 'FormatAraciChromeJob_*'
+        })
+        foreach ($g in $gorevler) {
+            & schtasks.exe /End /TN $g.TaskName 2>$null | Out-Null
+            & schtasks.exe /Delete /TN $g.TaskName /F 2>$null | Out-Null
+        }
+    } catch {}
+    try {
+        Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -match 'wf-(mg|bz|oc|browser)-' } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    } catch {}
+    try {
+        # Bu uygulamanin torun surecleri (job host -> robocopy/dism/diskpart/bootsect/reg) her zaman guvenle sonlandirilir
+        $tumSurecler = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Select-Object ProcessId, ParentProcessId, Name)
+        $kuyruk = New-Object System.Collections.Generic.Queue[int]
+        $kuyruk.Enqueue([int]$PID)
+        $altSurecler = New-Object System.Collections.ArrayList
+        while ($kuyruk.Count -gt 0) {
+            $ebeveyn = $kuyruk.Dequeue()
+            foreach ($pr in $tumSurecler) {
+                if ([int]$pr.ParentProcessId -eq $ebeveyn -and [int]$pr.ProcessId -ne [int]$PID) {
+                    [void]$altSurecler.Add($pr)
+                    $kuyruk.Enqueue([int]$pr.ProcessId)
+                }
+            }
+        }
+        $hedefAdlar = @('robocopy.exe','dism.exe','diskpart.exe','bootsect.exe','reg.exe')
+        foreach ($pr in $altSurecler) {
+            if ($hedefAdlar -contains ([string]$pr.Name).ToLowerInvariant()) {
+                Stop-Process -Id ([int]$pr.ProcessId) -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } catch {}
+    try {
+        Get-CimInstance Win32_Process -Filter "Name='robocopy.exe' OR Name='dism.exe' OR Name='diskpart.exe' OR Name='bootsect.exe' OR Name='reg.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -match 'format-araci|format_tool|WinPE_Hazirlik|Split-Image|WinPEDriver|FA_OFFLINE' } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    } catch {}
+    try {
+        $oc = Join-Path $env:TEMP 'format_tool'
+        if (Test-Path -LiteralPath $oc) {
+            Get-ChildItem -LiteralPath $oc -Force -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -like 'wf-*' -or $_.Name -like 'task*.xml' } |
+                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch {}
+}
 function CikistaTemizle {
     $yeniden = [bool]$script:YenidenBaslatiliyor
     foreach ($t in @($script:IsoTimer, $script:HashTimer, $script:KucultTimer, $script:UsbTimer, $script:BolumOlusturTimer, $script:BolumSilTimer, $script:BolumTamamTimer, $script:DenetimTimer, $script:AdminUyariTimer)) {
         try { if ($t) { $t.Stop() } } catch {}
     }
+    try { if ($script:KullaniciAdiDebounceTimer) { $script:KullaniciAdiDebounceTimer.Stop() } } catch {}
+    try { if ($script:CrdownloadTimer) { $script:CrdownloadTimer.Stop() } } catch {}
+    if (Get-Command AgIstekleriniDurdur -ErrorAction SilentlyContinue) { try { AgIstekleriniDurdur } catch {} }
+    # Job host henuz hayattayken torun surecleri (robocopy/dism vb.) sonlandir
+    if (Get-Command AltSurecleriSonlandir -ErrorAction SilentlyContinue) { try { AltSurecleriSonlandir } catch {} }
     $aktifIsVardi = $false
     foreach ($ad in @('IsoJob','UsbJob','HashJob','KucultJob','BolumOlusturJob','BolumIsoJob','BolumSilJob','DenetimJob')) {
         $j = Get-Variable -Name $ad -Scope Script -ValueOnly -ErrorAction SilentlyContinue
@@ -6270,17 +6619,7 @@ function CikistaTemizle {
         if ($script:OsClickIndirme -and $script:SonHedefDosya) { OsClickTemizle $script:SonHedefDosya }
         $script:OsClickIndirme = $false
     } catch {}
-    try {
-        Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" -ErrorAction SilentlyContinue |
-            Where-Object { $_.CommandLine -match 'wf-(mg|bz|oc)-' } |
-            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-        $oc = Join-Path $env:TEMP 'format_tool'
-        if (Test-Path -LiteralPath $oc) {
-            Get-ChildItem -LiteralPath $oc -Force -ErrorAction SilentlyContinue |
-                Where-Object { $_.Name -like 'wf-*' -or $_.Name -like 'task*.xml' } |
-                Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-        }
-    } catch {}
+    if (Get-Command AltSurecleriSonlandir -ErrorAction SilentlyContinue) { try { AltSurecleriSonlandir } catch {} }
     try {
         foreach ($f in @($script:BolumDurumDosyasi, $script:UsbDurumDosyasi, $script:UsbYuzdeDosyasi)) {
             if ($f -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }
@@ -6324,15 +6663,19 @@ function IndirmeKlasoruArtiklariniTemizle {
             Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
     } catch {}
 }
+$script:CrdownloadTimer = $null
 function CrdownloadTemizliginiBaslat {
-    $t = New-Object System.Windows.Threading.DispatcherTimer
-    $t.Interval = [TimeSpan]::FromSeconds(7)
-    $t.Add_Tick({
-        param($s, $e)
-        $s.Stop()
-        try { EskiCrdownloadleriTemizle } catch {}
-    })
-    $t.Start()
+    if (-not $script:CrdownloadTimer) {
+        $script:CrdownloadTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:CrdownloadTimer.Interval = [TimeSpan]::FromSeconds(7)
+        $script:CrdownloadTimer.Add_Tick({
+            param($s, $e)
+            $s.Stop()
+            try { EskiCrdownloadleriTemizle } catch {}
+        })
+    }
+    $script:CrdownloadTimer.Stop()
+    $script:CrdownloadTimer.Start()
 }
 function IndirmeyiIptalEt {
     $m = $script:Diller[$script:aktifDil]
@@ -6353,6 +6696,8 @@ function IndirmeyiIptalEt {
     GorevZamanlayiciArtiklariniTemizle
     $script:OsClickIndirme = $false
     if ($script:IsoSw) { $script:IsoSw.Stop() }
+    if (Get-Command AltSurecleriSonlandir -ErrorAction SilentlyContinue) { try { AltSurecleriSonlandir } catch {} }
+    $script:IsoTaramaZamani = [DateTime]::MinValue
     IndirmeKlasorunuTemizle
     $script:IsoBilgi = ''
     $script:IsoDetay = $null
@@ -6567,11 +6912,17 @@ function ISOIndirmeyiBaslat {
         $beklenen = $script:IsoBeklenenBayt
         $yuzde = if ($beklenen -gt 0) { [Math]::Min(100.0, [double]$yuklenen / $beklenen * 100.0) } else { 0.0 }
         $yuzdeMetin = $yuzde.ToString('0.00', [System.Globalization.CultureInfo]::InvariantCulture)
-        $PrgIndirme2.Value = $yuzde
-        $TxtYuzde.Text = "%$yuzdeMetin"
-        $TxtIndirilen.Text = BoyutBicim $yuklenen
-        $TxtKalan.Text = if ($beklenen -gt 0) { BoyutBicim ([Math]::Max([long]0, [long]($beklenen - $yuklenen))) } else { '-' }
-        $TxtSure.Text = SureBicim $script:IsoSw.Elapsed.TotalSeconds
+        if ($yuzdeMetin -ne $script:IsoSonYuzdeMetin) {
+            $script:IsoSonYuzdeMetin = $yuzdeMetin
+            $PrgIndirme2.Value = $yuzde
+            $TxtYuzde.Text = "%$yuzdeMetin"
+        }
+        $indirilenMetin = BoyutBicim $yuklenen
+        if ($indirilenMetin -ne $script:IsoSonIndirilen) { $script:IsoSonIndirilen = $indirilenMetin; $TxtIndirilen.Text = $indirilenMetin }
+        $kalanMetin = if ($beklenen -gt 0) { BoyutBicim ([Math]::Max([long]0, [long]($beklenen - $yuklenen))) } else { '-' }
+        if ($kalanMetin -ne $script:IsoSonKalan) { $script:IsoSonKalan = $kalanMetin; $TxtKalan.Text = $kalanMetin }
+        $sureMetin = SureBicim $script:IsoSw.Elapsed.TotalSeconds
+        if ($sureMetin -ne $script:IsoSonSure) { $script:IsoSonSure = $sureMetin; $TxtSure.Text = $sureMetin }
 
         $simdi = $script:IsoSw.Elapsed.TotalSeconds
         $deltaT = $simdi - $script:IsoOncekZaman
@@ -6601,7 +6952,8 @@ function ISOIndirmeyiBaslat {
             $window.Title = "$($md.guiBaslik) — %$yuzdeMetin"
         }
         $script:IndirmeDurumKodu = if ($script:IsoIptal) { 'iptalEdildi' } else { 'suruyor' }
-        $TxtIndirmeDurum.Text = if ($script:IsoIptal) { $md.indirmeIptalEdildi } else { $md.indirmeSuruyor }
+        $durumMetni = if ($script:IsoIptal) { $md.indirmeIptalEdildi } else { $md.indirmeSuruyor }
+        if ($TxtIndirmeDurum.Text -ne $durumMetni) { $TxtIndirmeDurum.Text = $durumMetni }
 
         if ($script:IsoIptal) {
             IndirmeyiIptalEt
@@ -6658,6 +7010,7 @@ function ISOIndirmeyiBaslat {
                     if ($script:OsClickIndirme -and (Test-Path "$($script:SonHedefDosya).boyut")) { Remove-Item "$($script:SonHedefDosya).boyut" -Force }
                     $script:OsClickIndirme = $false
                     $script:Adim2Tamam = $true
+                    $script:IsoTaramaZamani = [DateTime]::MinValue
                     $TxtYuzde.Text = '%100.00'
                     $PrgIndirme2.Value = 100
                     $script:IndirmeDurumKodu = 'tamam'
@@ -6753,15 +7106,19 @@ function HesapAdiUygunMu {
     return (KullaniciAdiGecerliMi (KullaniciAdiTemizle ([string]$TxtKullaniciAdi.Text)))
 }
 
+$script:SonHesapAdiUyariDurumu = $null
 function HesapAdiUyarisiniGuncelle {
     if (-not $TxtKullaniciAdi) { return $true }
     $uygun = HesapAdiUygunMu
-    if ($uygun) {
-        $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderBrushProperty)
-        $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderThicknessProperty)
-    } else {
-        $TxtKullaniciAdi.BorderBrush = $RenkDonusturucu.ConvertFromString('#FB7185')
-        $TxtKullaniciAdi.BorderThickness = [System.Windows.Thickness]::new(1.5)
+    if ($script:SonHesapAdiUyariDurumu -ne $uygun) {
+        $script:SonHesapAdiUyariDurumu = $uygun
+        if ($uygun) {
+            $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderBrushProperty)
+            $TxtKullaniciAdi.ClearValue([System.Windows.Controls.Control]::BorderThicknessProperty)
+        } else {
+            $TxtKullaniciAdi.BorderBrush = $RenkDonusturucu.ConvertFromString('#FB7185')
+            $TxtKullaniciAdi.BorderThickness = [System.Windows.Thickness]::new(1.5)
+        }
     }
     return $uygun
 }
@@ -6817,8 +7174,10 @@ function KurulumGirdileriniKilitle {
 
 function KurulumAyarlariniYaz {
     if ($script:KurulumGirdileriKilitli) { return }
+    if ($script:KullaniciAdiDebounceTimer) { $script:KullaniciAdiDebounceTimer.Stop() }
     $script:SonKurulumAyarlari = $null
     if (-not (Test-Path $script:IndirmeKlasoru)) { return }
+    if ($null -eq $script:KurulumDosyaImzalari) { $script:KurulumDosyaImzalari = @{} }
     if (-not (Test-Path $script:HazirlikKlasoru)) { New-Item -ItemType Directory -Path $script:HazirlikKlasoru -Force | Out-Null }
     $bypass = ($ChkBypass.IsChecked -eq $true)
     $yerelHesap = ($ChkYerelHesap.IsChecked -eq $true)
@@ -6843,7 +7202,12 @@ function KurulumAyarlariniYaz {
         )
         $cmdSatirlari += $labSatirlari
     }
-    [System.IO.File]::WriteAllLines((Join-Path $script:HazirlikKlasoru 'WinPE_Hazirlik.cmd'), $cmdSatirlari, (New-Object System.Text.UTF8Encoding $false))
+    $cmdYol = Join-Path $script:HazirlikKlasoru 'WinPE_Hazirlik.cmd'
+    $cmdImza = ($cmdSatirlari -join "`r`n")
+    if ($script:KurulumDosyaImzalari[$cmdYol] -cne $cmdImza -or -not (Test-Path -LiteralPath $cmdYol)) {
+        [System.IO.File]::WriteAllLines($cmdYol, $cmdSatirlari, (New-Object System.Text.UTF8Encoding $false))
+        $script:KurulumDosyaImzalari[$cmdYol] = $cmdImza
+    }
 
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine('<?xml version="1.0" encoding="utf-8"?>')
@@ -6896,11 +7260,27 @@ function KurulumAyarlariniYaz {
     }
     [void]$sb.AppendLine('</unattend>')
     $xmlMetni = $sb.ToString()
-    [System.IO.File]::WriteAllText((Join-Path $script:HazirlikKlasoru 'autounattend.xml'), $xmlMetni, (New-Object System.Text.UTF8Encoding $false))
+    $xmlYol = Join-Path $script:HazirlikKlasoru 'autounattend.xml'
+    if ($script:KurulumDosyaImzalari[$xmlYol] -cne $xmlMetni -or -not (Test-Path -LiteralPath $xmlYol)) {
+        [System.IO.File]::WriteAllText($xmlYol, $xmlMetni, (New-Object System.Text.UTF8Encoding $false))
+        $script:KurulumDosyaImzalari[$xmlYol] = $xmlMetni
+    }
 
     $vmdManifest = Join-Path $script:HazirlikKlasoru 'VMD_Surucu.txt'
     if ($ChkVmd.IsChecked -and $script:Tarama -and $script:Tarama.VmdVar) {
-        if (VMDSurucuyuIndir) {
+        # Surucu dosyalari yalnizca USB/bolum yazimi oncesinde indirilir; burada yalnizca hazir mi diye bakilir
+        $vmdHazir = $false
+        try {
+            $vmdDosyalar = @($script:Tarama.VmdDosyalar)
+            $vmdKlasor = Join-Path $script:HazirlikKlasoru "VMD_Surucu\$($script:Tarama.VmdPaketId)"
+            if ($vmdDosyalar.Count -gt 0 -and (Test-Path -LiteralPath $vmdKlasor)) {
+                $vmdHazir = $true
+                foreach ($vmdD in $vmdDosyalar) {
+                    if (-not (Test-Path -LiteralPath (Join-Path $vmdKlasor $vmdD))) { $vmdHazir = $false; break }
+                }
+            }
+        } catch { $vmdHazir = $false }
+        if ($vmdHazir) {
             $satirlar = @(
                 "HWID=$($script:Tarama.VmdHWID)",
                 "CIHAZ=$($script:Tarama.VmdAd)",
@@ -6910,12 +7290,18 @@ function KurulumAyarlariniYaz {
                 "SURUCU_KLASOR=$($script:Tarama.VmdSurucuKlasor)",
                 "EKLENECEK=dism /Image:<WinPE> /Add-Driver /Driver:`"$($script:Tarama.VmdSurucuKlasor)`" /Recurse"
             )
-            [System.IO.File]::WriteAllLines($vmdManifest, $satirlar, (New-Object System.Text.UTF8Encoding $false))
-        } elseif (Test-Path $vmdManifest) {
+            $vmdImza = ($satirlar -join "`r`n")
+            if ($script:KurulumDosyaImzalari[$vmdManifest] -cne $vmdImza -or -not (Test-Path -LiteralPath $vmdManifest)) {
+                [System.IO.File]::WriteAllLines($vmdManifest, $satirlar, (New-Object System.Text.UTF8Encoding $false))
+                $script:KurulumDosyaImzalari[$vmdManifest] = $vmdImza
+            }
+        } elseif (Test-Path -LiteralPath $vmdManifest) {
             Remove-Item $vmdManifest -Force
+            if ($script:KurulumDosyaImzalari.ContainsKey($vmdManifest)) { [void]$script:KurulumDosyaImzalari.Remove($vmdManifest) }
         }
-    } elseif (Test-Path $vmdManifest) {
+    } elseif (Test-Path -LiteralPath $vmdManifest) {
         Remove-Item $vmdManifest -Force
+        if ($script:KurulumDosyaImzalari.ContainsKey($vmdManifest)) { [void]$script:KurulumDosyaImzalari.Remove($vmdManifest) }
     }
     $script:SonKurulumAyarlari = [pscustomobject]@{
         Xml            = $xmlMetni
@@ -6978,6 +7364,20 @@ function DenetimiBaslat {
 }
 
 # --- Adimlarin aktiflik durumu ---
+$script:IsoTaramaZamani = [DateTime]::MinValue
+$script:IsoTaramaSonuc = $null
+function IsoDosyasiniBul {
+    $simdi = [DateTime]::UtcNow
+    if (($simdi - $script:IsoTaramaZamani).TotalMilliseconds -lt 800) { return $script:IsoTaramaSonuc }
+    $sonuc = $null
+    try {
+        $sonuc = Get-ChildItem $script:IndirmeKlasoru -Filter '*.iso' -ErrorAction SilentlyContinue |
+                 Where-Object { $_.Length -gt 100MB } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    } catch { $sonuc = $null }
+    $script:IsoTaramaZamani = $simdi
+    $script:IsoTaramaSonuc = $sonuc
+    return $sonuc
+}
 function AdimDurumlariniGuncelle {
     $m = $script:Diller[$script:aktifDil]
     $Tab1.Header = $m.tab1Baslik
@@ -6999,13 +7399,15 @@ function AdimDurumlariniGuncelle {
     if ($adim1Tamam -and $RbMicrosoft.IsChecked -eq $true) {
         $indirilebilir = MicrosoftDestekliMi $aileSec $mimariSec $edisyonSec
     } elseif ($adim1Tamam -and $RbMassgrave.IsChecked -eq $true) {
-        $indirilebilir = ($null -ne (MassgraveSatirSec $aileSec $edisyonSec $mimariSec ([string]$ComboISODil.SelectedItem.Tag)))
+        $indirilebilir = ($null -ne (MassgraveSatirSec $aileSec $edisyonSec $mimariSec ([string]$ComboISODil.SelectedItem.Tag) -Onbellekten))
     } elseif ($adim1Tamam -and $RbOsClick.IsChecked -eq $true) {
-        $indirilebilir = ($null -ne (OsClickBaglanti $aileSec $edisyonSec $mimariSec ([string]$ComboISODil.SelectedItem.Tag)))
+        $indirilebilir = ($null -ne (OsClickBaglanti $aileSec $edisyonSec $mimariSec ([string]$ComboISODil.SelectedItem.Tag) -Onbellekten))
     }
     $hesapAdiUygun = HesapAdiUyarisiniGuncelle
     $BtnHazirla.IsEnabled = ($adim1Tamam -and $indirilebilir -and $hesapAdiUygun -and -not $script:IsoJob -and -not $script:HashJob)
     if (-not $adim1Tamam -and -not $script:IsoJob -and -not $script:HashJob) {
+        if ($script:AdimDurumBekliyorUygulandi) { } else {
+        $script:AdimDurumBekliyorUygulandi = $true
         $TxtIndirmeDurum.Text = $m.indirmeBekliyor
         $TxtDosya2.Text = ''
         $TxtBuild2.Text = ''
@@ -7025,11 +7427,13 @@ function AdimDurumlariniGuncelle {
         $window.Title = $m.guiBaslik
         IndirmeDurumuYenile
         $BtnIptal.IsEnabled = $false
+        }
+    } else {
+        $script:AdimDurumBekliyorUygulandi = $false
     }
 
     # 3. Adim: tam ISO indirildiginde aktif
-    $iso = Get-ChildItem $script:IndirmeKlasoru -Filter '*.iso' -ErrorAction SilentlyContinue |
-           Where-Object { $_.Length -gt 100MB } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $iso = IsoDosyasiniBul
     if ($iso) {
         $script:Adim2Tamam = $true
         $Tab3.IsEnabled = ($Tab1.IsSelected -eq $false)
@@ -7070,11 +7474,10 @@ function Adim3BolumButonunuGuncelle {
     $mesgul = [bool]($script:UsbJob -or $script:BolumOlusturJob -or $script:BolumIsoJob -or $script:BolumSilJob)
     $alanOk = ($script:Adim2Tamam -and $null -ne $script:Tarama -and $script:Tarama.CFreeGB -ge 15)
     $kucultOk = ($null -ne $script:KucultulebilirSonuc -and $script:KucultulebilirSonuc.Durum -eq 'ok' -and -not $script:KucultJob)
-    # X/Y/Z sürücülerinden birinde zaten bolum varsa buton pasif
+    # X/Y/Z sürücülerinden birinde zaten bolum varsa buton pasif (agir Get-Volume yerine hizli harf kontrolu)
     $bolumYok = $true
     foreach ($h in @('X','Y','Z')) {
-        $vol = Get-Volume -DriveLetter $h -ErrorAction SilentlyContinue
-        if ($vol) { $bolumYok = $false; break }
+        if (Test-Path -LiteralPath "${h}:\" -ErrorAction SilentlyContinue) { $bolumYok = $false; break }
     }
     $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok -and -not $mesgul)
     if ($BtnUsbYaz) {
@@ -8393,6 +8796,7 @@ $BtnUsbYaz.Add_Click({
         GenelMesajGoster ({ param($mm) @{ Baslik = $mm.genelHataBaslik; Mesaj = $mm.ayarDogrulanamadi } })
         return
     }
+    if ($ChkVmd.IsChecked -eq $true -and $script:Tarama -and $script:Tarama.VmdVar) { try { [void](VMDSurucuyuIndir) } catch {} }
     KurulumAyarlariniYaz
     $ayarlar = $script:SonKurulumAyarlari
     if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
@@ -8455,6 +8859,8 @@ $BtnUsbBaslat.Add_Click({
     if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $m.usbAdimIso }
     if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = '%0' }
     if ($PrgUsbIslem) { $PrgUsbIslem.Value = 0 }
+    $script:UsbSonYuzde = $null
+    $script:UsbSonAdim = $null
     if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
     if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Visible' }
     if ($window) { $window.Activate() }
@@ -8481,7 +8887,8 @@ $BtnUsbBaslat.Add_Click({
                     }
                 }
             } catch {}
-            if ($null -ne $yuzde) {
+            if ($null -ne $yuzde -and $yuzde -ne $script:UsbSonYuzde) {
+                $script:UsbSonYuzde = $yuzde
                 if ($PrgUsbIslem) { $PrgUsbIslem.Value = $yuzde }
                 if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = "%$yuzde" }
             }
@@ -8497,7 +8904,10 @@ $BtnUsbBaslat.Add_Click({
                 'usbOnyuklemeDuzenleniyor' { $adimMetni = $mm.usbAdimOnyukleme }
                 'usbDogrulaniyor' { $adimMetni = $mm.usbAdimDogrulama }
             }
-            if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $adimMetni }
+            if ($adimMetni -ne $script:UsbSonAdim) {
+                $script:UsbSonAdim = $adimMetni
+                if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $adimMetni }
+            }
             if ($script:UsbJob.State -in @('Completed', 'Failed', 'Stopped')) {
                 $script:UsbTimer.Stop()
                 $job = $script:UsbJob
@@ -8561,6 +8971,7 @@ $BtnBolumOlustur.Add_Click({
     }
 
     # Tiklama anindaki ayarlari dondur (snapshot) ve dogrula
+    if ($ChkVmd.IsChecked -eq $true -and $script:Tarama -and $script:Tarama.VmdVar) { try { [void](VMDSurucuyuIndir) } catch {} }
     KurulumAyarlariniYaz
     $ayarlar = $script:SonKurulumAyarlari
     if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
@@ -9150,6 +9561,20 @@ $TxtKullaniciAdi.Add_PreviewKeyDown({
         $e.Handled = $true
     }
 })
+$script:KullaniciAdiDebounceTimer = New-Object System.Windows.Threading.DispatcherTimer
+$script:KullaniciAdiDebounceTimer.Interval = [TimeSpan]::FromMilliseconds(250)
+$script:KullaniciAdiDebounceTimer.Add_Tick({
+    $script:KullaniciAdiDebounceTimer.Stop()
+    KurulumAyarlariniYaz
+    HesapAdiUyarisiniGuncelle | Out-Null
+    if ($script:TaramaHazir) { AdimDurumlariniGuncelle }
+})
+function KullaniciAdiDegisiminiHemenUygula {
+    if ($script:KullaniciAdiDebounceTimer) { $script:KullaniciAdiDebounceTimer.Stop() }
+    KurulumAyarlariniYaz
+    HesapAdiUyarisiniGuncelle | Out-Null
+    if ($script:TaramaHazir) { AdimDurumlariniGuncelle }
+}
 $TxtKullaniciAdi.Add_TextChanged({
     $ham = [string]$TxtKullaniciAdi.Text
     $kirp = $ham.TrimStart()
@@ -9160,6 +9585,12 @@ $TxtKullaniciAdi.Add_TextChanged({
         $TxtKullaniciAdi.CaretIndex = [Math]::Min([Math]::Max(0, $imlec - $fark), $TxtKullaniciAdi.Text.Length)
         return
     }
+    HesapAdiUyarisiniGuncelle | Out-Null
+    if ($script:KullaniciAdiDebounceTimer) {
+        $script:KullaniciAdiDebounceTimer.Stop()
+        $script:KullaniciAdiDebounceTimer.Start()
+        return
+    }
     KurulumAyarlariniYaz; HesapAdiUyarisiniGuncelle | Out-Null; if ($script:TaramaHazir) { AdimDurumlariniGuncelle }
 })
 $TxtKullaniciAdi.Add_LostFocus({
@@ -9168,6 +9599,7 @@ $TxtKullaniciAdi.Add_LostFocus({
         $TxtKullaniciAdi.Text = $temiz
         $TxtKullaniciAdi.CaretIndex = $TxtKullaniciAdi.Text.Length
     }
+    KullaniciAdiDegisiminiHemenUygula
 })
 $ChkVmd.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkVmd.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
@@ -9490,40 +9922,56 @@ $window.Add_Closed({
     CikistaTemizle
 })
 
-# Seffaf animasyonlu logo (sprite sheet) SUNUCUDAN indirilir ve oynatilir
+# Seffaf animasyonlu logo (sprite sheet): onbellekten aninda, yoksa arka planda indirilir (UI kilitlenmez)
 try {
     if (-not (Test-Path $script:HazirlikKlasoru)) { New-Item -ItemType Directory -Path $script:HazirlikKlasoru -Force | Out-Null }
-    $logoYol = Join-Path $script:HazirlikKlasoru 'logo-sheet.png'
-    $resp = Invoke-WebRequest "$($script:GitHubRaw)/logo.png" -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop
-    [System.IO.File]::WriteAllBytes($logoYol, $resp.RawContentStream.ToArray())
-    $sheet = New-Object System.Windows.Media.Imaging.BitmapImage
-    $sheet.BeginInit()
-    $sheet.UriSource = [Uri]$logoYol
-    $sheet.CacheOption = 'OnLoad'
-    $sheet.EndInit()
-    $logoFps = 33
-    $logoKolon = 12
-    $logoGenislik = 112
-    $logoYukseklik = 120
-    $logoKareSay = 84
-    # Kareler bir kez olusturulur; animasyonu WPF calistirir (PowerShell zamanlayicisi yok)
-    $logoKareleri = New-Object System.Collections.ArrayList
-    for ($k = 0; $k -lt $logoKareSay; $k++) {
-        $cx = ($k % $logoKolon) * $logoGenislik
-        $cy = [int][math]::Floor($k / $logoKolon) * $logoYukseklik
-        [void]$logoKareleri.Add((New-Object System.Windows.Media.Imaging.CroppedBitmap($sheet, (New-Object System.Windows.Int32Rect($cx, $cy, $logoGenislik, $logoYukseklik)))))
+    $script:LogoYol = Join-Path $script:HazirlikKlasoru 'logo-sheet.png'
+    $script:LogoAnimKur = {
+        param([string]$yol)
+        try {
+            $sheet = New-Object System.Windows.Media.Imaging.BitmapImage
+            $sheet.BeginInit()
+            $sheet.UriSource = [Uri]$yol
+            $sheet.CacheOption = 'OnLoad'
+            $sheet.EndInit()
+            $logoFps = 33
+            $logoKolon = 12
+            $logoGenislik = 112
+            $logoYukseklik = 120
+            $logoKareSay = 84
+            $logoKareleri = New-Object System.Collections.ArrayList
+            for ($k = 0; $k -lt $logoKareSay; $k++) {
+                $cx = ($k % $logoKolon) * $logoGenislik
+                $cy = [int][math]::Floor($k / $logoKolon) * $logoYukseklik
+                [void]$logoKareleri.Add((New-Object System.Windows.Media.Imaging.CroppedBitmap($sheet, (New-Object System.Windows.Int32Rect($cx, $cy, $logoGenislik, $logoYukseklik)))))
+            }
+            $img = $window.FindName("LogoResim")
+            if (-not $img) { return }
+            $img.Source = $logoKareleri[0]
+            $logoAnim = New-Object System.Windows.Media.Animation.ObjectAnimationUsingKeyFrames
+            $logoAnim.Duration = [TimeSpan]::FromMilliseconds($logoFps * $logoKareSay)
+            $logoAnim.RepeatBehavior = [System.Windows.Media.Animation.RepeatBehavior]::Forever
+            for ($k = 0; $k -lt $logoKareSay; $k++) {
+                $kf = New-Object System.Windows.Media.Animation.DiscreteObjectKeyFrame
+                $kf.Value = $logoKareleri[$k]
+                $kf.KeyTime = [System.Windows.Media.Animation.KeyTime]::FromTimeSpan([TimeSpan]::FromMilliseconds($logoFps * $k))
+                [void]$logoAnim.KeyFrames.Add($kf)
+            }
+            $img.BeginAnimation([System.Windows.Controls.Image]::SourceProperty, $logoAnim)
+        } catch {}
     }
-    $LogoResim.Source = $logoKareleri[0]
-    $logoAnim = New-Object System.Windows.Media.Animation.ObjectAnimationUsingKeyFrames
-    $logoAnim.Duration = [TimeSpan]::FromMilliseconds($logoFps * $logoKareSay)
-    $logoAnim.RepeatBehavior = [System.Windows.Media.Animation.RepeatBehavior]::Forever
-    for ($k = 0; $k -lt $logoKareSay; $k++) {
-        $kf = New-Object System.Windows.Media.Animation.DiscreteObjectKeyFrame
-        $kf.Value = $logoKareleri[$k]
-        $kf.KeyTime = [System.Windows.Media.Animation.KeyTime]::FromTimeSpan([TimeSpan]::FromMilliseconds($logoFps * $k))
-        [void]$logoAnim.KeyFrames.Add($kf)
+    if ((Test-Path -LiteralPath $script:LogoYol) -and ((Get-Item -LiteralPath $script:LogoYol).Length -gt 1024)) {
+        & $script:LogoAnimKur $script:LogoYol
+    } else {
+        [void](AgGetBaslat 'logo' "$($script:GitHubRaw)/logo.png" {
+            param($veri, $hata, $arg)
+            if ($hata -or $null -eq $veri) { return }
+            try {
+                [System.IO.File]::WriteAllBytes([string]$arg, [byte[]]$veri)
+                if ($script:LogoAnimKur) { & $script:LogoAnimKur ([string]$arg) }
+            } catch {}
+        } -Arg $script:LogoYol -Ikili)
     }
-    $LogoResim.BeginAnimation([System.Windows.Controls.Image]::SourceProperty, $logoAnim)
 } catch {}
 
 function FormatToolBolumTespitVeTemizle {
