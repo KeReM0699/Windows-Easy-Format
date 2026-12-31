@@ -3620,10 +3620,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.1">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.2">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.1" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.2" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4499,7 +4499,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.1"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.2"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8334,6 +8334,14 @@ function YuzdeYaz([int]$p) {
     if ($p -lt 0) { $p = 0 } elseif ($p -gt 100) { $p = 100 }
     try { [System.IO.File]::WriteAllText(($durum + '.yuzde'), [string]$p) } catch {}
 }
+function DiskYazilanOku([int]$diskNo) {
+    try {
+        $perf = Get-CimInstance -ClassName Win32_PerfRawData_PerfDisk_PhysicalDisk -Property Name, DiskWriteBytesPersec -ErrorAction Stop |
+            Where-Object { $_.Name -match ('^' + $diskNo + '(\s|$)') } | Select-Object -First 1
+        if ($perf -and $null -ne $perf.DiskWriteBytesPersec) { return [int64]$perf.DiskWriteBytesPersec }
+    } catch {}
+    return [int64]-1
+}
 try {
     DurumYaz 'isoKontrolEdiliyor'
     YuzdeYaz 1
@@ -8607,6 +8615,7 @@ try {
         if ($wimBoyut -ge 4GB) { $wimBol = $true }
     }
     $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1', '/MT:8')
+    if ($fsType -eq 'NTFS') { $rcArgs += '/J' }
     if ($wimBol) { $rcArgs += @('/XF', 'install.wim') }
     $kopyaToplam = if ($wimBol) { [int64]($isoBoyut - $wimBoyut) } else { [int64]$isoBoyut }
     if ($kopyaToplam -le 0) { $kopyaToplam = [int64]$isoBoyut }
@@ -8622,6 +8631,8 @@ try {
         $surucuBilgi = New-Object System.IO.DriveInfo($harf)
         $bosBos = [int64]$surucuBilgi.AvailableFreeSpace
     } catch {}
+    $diskYazmaOnceki = [int64]-1
+    try { $diskYazmaOnceki = DiskYazilanOku ([int]$diskNo) } catch {}
     $rcProc = Start-Process -FilePath 'robocopy.exe' -ArgumentList ($rcArgs -join ' ') -PassThru -WindowStyle Hidden
     while (-not $rcProc.HasExited) {
         $yazilan = [int64]0
@@ -8629,9 +8640,18 @@ try {
             try {
                 $yazilan = $bosBos - [int64]$surucuBilgi.AvailableFreeSpace
                 if ($yazilan -lt 0) { $yazilan = 0 }
-                if ($yazilan -gt $kopyaToplam) { $yazilan = $kopyaToplam }
             } catch {}
         }
+        # Fiziksel diske gercekten yazilan baytlari izle; boylece onbellek yuzunden
+        # ilerleme cubugu one atlamaz veya uzun sure sabit kalmaz.
+        $diskYazilan = [int64]-1
+        if ($diskYazmaOnceki -ge 0) {
+            $diskGuncel = DiskYazilanOku ([int]$diskNo)
+            if ($diskGuncel -ge $diskYazmaOnceki) { $diskYazilan = $diskGuncel - $diskYazmaOnceki }
+        }
+        if ($diskYazilan -ge 0) { $yazilan = $diskYazilan }
+        if ($yazilan -lt 0) { $yazilan = 0 }
+        if ($yazilan -gt $kopyaToplam) { $yazilan = $kopyaToplam }
         $oran = [double]$yazilan / [double]$yazimToplam
         if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
         YuzdeYaz ([int](10 + [math]::Floor($oran * 78)))
@@ -8641,6 +8661,16 @@ try {
     $kod = [int]$rcProc.ExitCode
     $kopyaSonYuzde = [int](10 + [math]::Floor(([double]$kopyaToplam / [double]$yazimToplam) * 78))
     if ($kopyaSonYuzde -gt 88) { $kopyaSonYuzde = 88 }
+    if ($diskYazmaOnceki -ge 0) {
+        $diskGuncel = DiskYazilanOku ([int]$diskNo)
+        if ($diskGuncel -ge $diskYazmaOnceki) {
+            $diskFark = $diskGuncel - $diskYazmaOnceki
+            if ($diskFark -lt 0) { $diskFark = 0 }
+            if ($diskFark -gt $kopyaToplam) { $diskFark = $kopyaToplam }
+            $diskYuzde = [int](10 + [math]::Floor(([double]$diskFark / [double]$yazimToplam) * 78))
+            if ($diskYuzde -lt $kopyaSonYuzde) { $kopyaSonYuzde = $diskYuzde }
+        }
+    }
     YuzdeYaz $kopyaSonYuzde
     if ($kod -ge 8) { $result.HataAnahtari = 'usbKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     if ($wimBol) {
@@ -8661,7 +8691,15 @@ try {
                     if ($swmToplam -lt 0) { $swmToplam = 0 }
                 } catch {}
             }
+            $diskToplam = [int64]-1
+            if ($diskYazmaOnceki -ge 0) {
+                $diskGuncel = DiskYazilanOku ([int]$diskNo)
+                if ($diskGuncel -ge $diskYazmaOnceki) { $diskToplam = $diskGuncel - $diskYazmaOnceki }
+            }
             $toplamYazilan = [int64]$kopyaToplam + [int64]$swmToplam
+            if ($diskToplam -ge 0) { $toplamYazilan = $diskToplam }
+            if ($toplamYazilan -lt 0) { $toplamYazilan = 0 }
+            if ($toplamYazilan -gt $yazimToplam) { $toplamYazilan = $yazimToplam }
             $oran = [double]$toplamYazilan / [double]$yazimToplam
             if ($oran -lt 0) { $oran = 0 } elseif ($oran -gt 1) { $oran = 1 }
             YuzdeYaz ([int](10 + [math]::Floor($oran * 78)))
