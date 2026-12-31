@@ -1505,9 +1505,9 @@ function AracYenidenBaslat {
     $dosya = AracScriptiniIndir
     $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $dosya + '"'))
     if ($Yonetici) {
-        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argList -ErrorAction Stop
+        Start-Process -FilePath 'powershell.exe' -Verb RunAs -WindowStyle Hidden -ArgumentList $argList -ErrorAction Stop
     } else {
-        Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -ErrorAction Stop
+        Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -ArgumentList $argList -ErrorAction Stop
     }
 }
 
@@ -6060,29 +6060,17 @@ function GorevZamanlayiciArtiklariniTemizle {
     } catch {}
 }
 function CikistaTemizle {
-    try { if ($script:IsoTimer) { $script:IsoTimer.Stop() } } catch {}
-    try { if ($script:HashTimer) { $script:HashTimer.Stop() } } catch {}
-    try { if ($script:KucultTimer) { $script:KucultTimer.Stop() } } catch {}
-    try { if ($script:UsbTimer) { $script:UsbTimer.Stop() } } catch {}
-    if ($script:IsoJob) {
-        Stop-Job $script:IsoJob -ErrorAction SilentlyContinue
-        Remove-Job $script:IsoJob -Force -ErrorAction SilentlyContinue
-        $script:IsoJob = $null
+    $yeniden = [bool]$script:YenidenBaslatiliyor
+    foreach ($t in @($script:IsoTimer, $script:HashTimer, $script:KucultTimer, $script:UsbTimer, $script:BolumOlusturTimer, $script:BolumSilTimer, $script:BolumTamamTimer, $script:DenetimTimer, $script:AdminUyariTimer)) {
+        try { if ($t) { $t.Stop() } } catch {}
     }
-    if ($script:UsbJob) {
-        Stop-Job $script:UsbJob -ErrorAction SilentlyContinue
-        Remove-Job $script:UsbJob -Force -ErrorAction SilentlyContinue
-        $script:UsbJob = $null
-    }
-    if ($script:HashJob) {
-        Stop-Job $script:HashJob -ErrorAction SilentlyContinue
-        Remove-Job $script:HashJob -Force -ErrorAction SilentlyContinue
-        $script:HashJob = $null
-    }
-    if ($script:KucultJob) {
-        Stop-Job $script:KucultJob -ErrorAction SilentlyContinue
-        Remove-Job $script:KucultJob -Force -ErrorAction SilentlyContinue
-        $script:KucultJob = $null
+    foreach ($ad in @('IsoJob','UsbJob','HashJob','KucultJob','BolumOlusturJob','BolumIsoJob','BolumSilJob','DenetimJob')) {
+        $j = Get-Variable -Name $ad -Scope Script -ValueOnly -ErrorAction SilentlyContinue
+        if ($j) {
+            Stop-Job $j -ErrorAction SilentlyContinue
+            Remove-Job $j -Force -ErrorAction SilentlyContinue
+        }
+        Set-Variable -Name $ad -Scope Script -Value $null -ErrorAction SilentlyContinue
     }
     try { ChromeTaskTemizle } catch {}
     try {
@@ -6101,10 +6089,31 @@ function CikistaTemizle {
         }
     } catch {}
     try {
-        if ($script:HazirlikKlasoru -and (Test-Path -LiteralPath $script:HazirlikKlasoru)) {
-            Remove-Item -LiteralPath $script:HazirlikKlasoru -Recurse -Force -ErrorAction SilentlyContinue
+        foreach ($f in @($script:BolumDurumDosyasi, $script:UsbDurumDosyasi)) {
+            if ($f -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }
         }
     } catch {}
+    try {
+        Get-ChildItem -LiteralPath $env:TEMP -Force -Directory -Filter 'format-araci-wim-*' -ErrorAction SilentlyContinue | ForEach-Object {
+            try { Dismount-WindowsImage -Path $_.FullName -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
+            Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch {}
+    if (-not $yeniden) {
+        try {
+            if ($script:HazirlikKlasoru -and (Test-Path -LiteralPath $script:HazirlikKlasoru)) {
+                Remove-Item -LiteralPath $script:HazirlikKlasoru -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        } catch {}
+        try {
+            $tf = Join-Path $env:TEMP 'format_tool'
+            $aracKopya = Join-Path $tf 'format-araci.ps1'
+            if (Test-Path -LiteralPath $aracKopya) { Remove-Item -LiteralPath $aracKopya -Force -ErrorAction SilentlyContinue }
+            if ((Test-Path -LiteralPath $tf) -and -not (Get-ChildItem -LiteralPath $tf -Force -ErrorAction SilentlyContinue)) {
+                Remove-Item -LiteralPath $tf -Force -ErrorAction SilentlyContinue
+            }
+        } catch {}
+    }
     IndirmeKlasoruArtiklariniTemizle
     GorevZamanlayiciArtiklariniTemizle
 }
@@ -8951,6 +8960,7 @@ $BtnHazirla.Add_Click({
 })
 
 $script:CikisIzin = $false
+$script:YenidenBaslatiliyor = $false
 $BtnYenile.Add_Click({
     $mm = $script:Diller[$script:aktifDil]
     try {
@@ -8959,10 +8969,7 @@ $BtnYenile.Add_Click({
         [System.Windows.MessageBox]::Show($mm.adminYenidenBaslatilamadi, $mm.adminBaslik, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning) | Out-Null
         return
     }
-    if ($script:IsoJob) {
-        Stop-Job $script:IsoJob -ErrorAction SilentlyContinue
-        Remove-Job $script:IsoJob -Force -ErrorAction SilentlyContinue
-    }
+    $script:YenidenBaslatiliyor = $true
     $script:CikisIzin = $true
     $window.Close()
 })
