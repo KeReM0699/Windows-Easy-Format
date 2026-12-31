@@ -1,6 +1,8 @@
 <div align="center">
+<img src="logo.gif" alt="logo" width="160">
 
 # Windows Easy Format
+
 
 **Application PowerShell en un seul fichier qui prépare l'installation de Windows sur le disque interne**
 
