@@ -1,6 +1,8 @@
 <div align="center">
+<img src="logo.gif" alt="logo" width="160">
 
 # Windows Easy Format
+
 
 **A single-file PowerShell application that stages a Windows installation on your internal disk**
 
