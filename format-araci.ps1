@@ -3620,10 +3620,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.0">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.1">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.0" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.1" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4499,7 +4499,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.0"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.1"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8324,6 +8324,7 @@ param($diskNo, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $duru
 $result = @{ Success = $false; Harf = ''; HataAnahtari = ''; HataArg = $null; Error = ''; Boot = $partStyle; DosyaSistemi = $fsType }
 $mounted = $false
 $isoBaglanti = $null
+$ProgressPreference = 'SilentlyContinue'
 $uefiNtfsUrl = 'https://raw.githubusercontent.com/pbatard/rufus/v4.16/res/uefi/uefi-ntfs.img'
 $uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E'
 $uefiNtfsBoyut = 1048576
@@ -8543,12 +8544,13 @@ try {
         }
     }
     $fsSecim = if ($fsType -eq 'NTFS') { 'NTFS' } else { 'FAT32' }
+    $kumeBoyut = if ($fsType -eq 'NTFS') { 4096 } else { 32768 }
     YuzdeYaz 9
     $fmtTamam = $false
     $fmtHata = ''
     for ($i = 1; $i -le 3; $i++) {
         try {
-            Format-Volume -Partition $part -FileSystem $fsSecim -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+            Format-Volume -Partition $part -FileSystem $fsSecim -AllocationUnitSize $kumeBoyut -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
             $fmtTamam = $true
             break
         } catch {
@@ -8604,7 +8606,7 @@ try {
         $wimBoyut = [int64](Get-Item -LiteralPath $wimYolu).Length
         if ($wimBoyut -ge 4GB) { $wimBol = $true }
     }
-    $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1')
+    $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1', '/MT:8')
     if ($wimBol) { $rcArgs += @('/XF', 'install.wim') }
     $kopyaToplam = if ($wimBol) { [int64]($isoBoyut - $wimBoyut) } else { [int64]$isoBoyut }
     if ($kopyaToplam -le 0) { $kopyaToplam = [int64]$isoBoyut }
@@ -8647,7 +8649,7 @@ try {
         $hedefSources = Join-Path $hedef 'sources'
         if (-not (Test-Path -LiteralPath $hedefSources)) { New-Item -ItemType Directory -Path $hedefSources -Force -ErrorAction Stop | Out-Null }
         $swm = Join-Path $hedefSources 'install.swm'
-        $dismArgs = @('/English', '/Split-Image', ('/ImageFile:{0}' -f $wimYolu), ('/SWMFile:{0}' -f $swm), '/FileSize:3800')
+        $dismArgs = @('/English', '/Quiet', '/Split-Image', ('/ImageFile:{0}' -f $wimYolu), ('/SWMFile:{0}' -f $swm), '/FileSize:3800')
         $bolmeBaslangic = [int64]0
         if ($surucuBilgi) { try { $bolmeBaslangic = [int64]$surucuBilgi.AvailableFreeSpace } catch {} }
         $dismProc = Start-Process -FilePath 'dism.exe' -ArgumentList ($dismArgs -join ' ') -PassThru -WindowStyle Hidden
@@ -9162,6 +9164,7 @@ param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum,
 $result = @{ Success = $false; Harf = $harf; Error = '' }
 $mounted = $false
 $isoBaglanti = $null
+$ProgressPreference = 'SilentlyContinue'
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
 try {
     DurumYaz 'isoKontrolEdiliyor'
@@ -9199,7 +9202,7 @@ try {
     }
     DurumYaz 'imajAyiklaniyor'
     $hedef = "${harf}:\"
-    & robocopy.exe $kaynak $hedef /E /NFL /NDL /NJH /NJS /NP /R:1 /W:1 | Out-Null
+    & robocopy.exe $kaynak $hedef /E /NFL /NDL /NJH /NJS /NP /R:1 /W:1 /MT:8 | Out-Null
     $kod = $LASTEXITCODE
     if ($kod -ge 8) { $result.HataAnahtari = 'isoKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     DurumYaz 'isoAyarlariUygulaniyor'
