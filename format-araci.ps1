@@ -6098,6 +6098,8 @@ function CikistaTemizle {
             try { Dismount-WindowsImage -Path $_.FullName -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
             Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
         }
+        Get-ChildItem -LiteralPath $env:TEMP -Force -File -Filter 'format-araci-dp-*.txt' -ErrorAction SilentlyContinue |
+            Remove-Item -Force -ErrorAction SilentlyContinue
     } catch {}
     if (-not $yeniden) {
         try {
