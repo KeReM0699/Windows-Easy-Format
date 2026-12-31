@@ -55,6 +55,9 @@ $Diller = @{
         usbBolunemedi    = "Büyük kurulum dosyası parçalara bölünemedi (DISM kodu {0})."
         usbDogrulanamadi = "USB'ye yazılan kurulum dosyaları doğrulanamadı."
         usbDiskHazirlanamadi = "USB disk hazırlanamadı: {0}"
+        usbOnyuklemeYazilamadi = "USB önyükleme kodu yazılamadı (bootsect kodu {0})."
+        usbImajDuzenlenemedi = "Önyükleme dosyaları düzenlenemedi: {0}"
+        usbDosyaBuyuk    = "ISO içindeki '{0}' dosyası FAT32 4 GB sınırını aşıyor; bu ISO bu yöntemle yazılamıyor."
         adminGeriSayim   = "Geri sayım"
         adminSaniye      = "saniye"
         adminYeniden     = "Yeniden başlatılıyor, lütfen bekleyin..."
@@ -323,6 +326,9 @@ $Diller = @{
         usbBolunemedi    = "The large installation file could not be split (DISM code {0})."
         usbDogrulanamadi = "The files written to the USB could not be verified."
         usbDiskHazirlanamadi = "The USB disk could not be prepared: {0}"
+        usbOnyuklemeYazilamadi = "The USB boot code could not be written (bootsect code {0})."
+        usbImajDuzenlenemedi = "The boot files could not be modified: {0}"
+        usbDosyaBuyuk    = "The file '{0}' in the ISO exceeds the FAT32 4 GB limit; this ISO cannot be written with this method."
         adminGeriSayim   = "Countdown"
         adminSaniye      = "seconds"
         adminYeniden     = "Restarting, please wait..."
@@ -591,6 +597,9 @@ $Diller = @{
         usbBolunemedi    = "Die große Installationsdatei konnte nicht aufgeteilt werden (DISM-Code {0})."
         usbDogrulanamadi = "Die auf den USB geschriebenen Dateien konnten nicht überprüft werden."
         usbDiskHazirlanamadi = "Der USB-Datenträger konnte nicht vorbereitet werden: {0}"
+        usbOnyuklemeYazilamadi = "Der USB-Startcode konnte nicht geschrieben werden (bootsect-Code {0})."
+        usbImajDuzenlenemedi = "Die Startdateien konnten nicht geändert werden: {0}"
+        usbDosyaBuyuk    = "Die Datei '{0}' im ISO überschreitet das FAT32-Limit von 4 GB; dieses ISO kann mit dieser Methode nicht geschrieben werden."
         adminGeriSayim   = "Countdown"
         adminSaniye      = "Sekunden"
         adminYeniden     = "Wird neu gestartet, bitte warten..."
@@ -859,6 +868,9 @@ $Diller = @{
         usbBolunemedi    = "Impossible de diviser le gros fichier d'installation (code DISM {0})."
         usbDogrulanamadi = "Les fichiers écrits sur l'USB n'ont pas pu être vérifiés."
         usbDiskHazirlanamadi = "Impossible de préparer le disque USB : {0}"
+        usbOnyuklemeYazilamadi = "Le code d'amorçage USB n'a pas pu être écrit (code bootsect {0})."
+        usbImajDuzenlenemedi = "Les fichiers d'amorçage n'ont pas pu être modifiés : {0}"
+        usbDosyaBuyuk    = "Le fichier « {0} » de l'ISO dépasse la limite FAT32 de 4 Go ; cet ISO ne peut pas être écrit avec cette méthode."
         adminGeriSayim   = "Compte à rebours"
         adminSaniye      = "secondes"
         adminYeniden     = "Redémarrage, veuillez patienter..."
@@ -1127,6 +1139,9 @@ $Diller = @{
         usbBolunemedi    = "No se pudo dividir el archivo de instalación grande (código DISM {0})."
         usbDogrulanamadi = "No se pudieron verificar los archivos escritos en la USB."
         usbDiskHazirlanamadi = "No se pudo preparar la unidad USB: {0}"
+        usbOnyuklemeYazilamadi = "No se pudo escribir el código de arranque de la USB (código bootsect {0})."
+        usbImajDuzenlenemedi = "No se pudieron modificar los archivos de arranque: {0}"
+        usbDosyaBuyuk    = "El archivo '{0}' del ISO supera el límite de 4 GB de FAT32; este ISO no se puede escribir con este método."
         adminGeriSayim   = "Cuenta atrás"
         adminSaniye      = "segundos"
         adminYeniden     = "Reiniciando, espere por favor..."
@@ -3454,10 +3469,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.2">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.3">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.2" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.3" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4214,7 +4229,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.2"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.3"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6064,14 +6079,25 @@ function CikistaTemizle {
     foreach ($t in @($script:IsoTimer, $script:HashTimer, $script:KucultTimer, $script:UsbTimer, $script:BolumOlusturTimer, $script:BolumSilTimer, $script:BolumTamamTimer, $script:DenetimTimer, $script:AdminUyariTimer)) {
         try { if ($t) { $t.Stop() } } catch {}
     }
+    $aktifIsVardi = $false
     foreach ($ad in @('IsoJob','UsbJob','HashJob','KucultJob','BolumOlusturJob','BolumIsoJob','BolumSilJob','DenetimJob')) {
         $j = Get-Variable -Name $ad -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($j) {
+            $aktifIsVardi = $true
             Stop-Job $j -ErrorAction SilentlyContinue
             Remove-Job $j -Force -ErrorAction SilentlyContinue
         }
         Set-Variable -Name $ad -Scope Script -Value $null -ErrorAction SilentlyContinue
     }
+    if ($aktifIsVardi) {
+        try {
+            $isoAcik = $null
+            if ($script:UsbSecim -and $script:UsbSecim.Iso) { $isoAcik = [string]$script:UsbSecim.Iso }
+            elseif ($script:SonHedefDosya) { $isoAcik = [string]$script:SonHedefDosya }
+            if ($isoAcik) { Dismount-DiskImage -ImagePath $isoAcik -ErrorAction SilentlyContinue | Out-Null }
+        } catch {}
+    }
+    $script:UsbSecim = $null
     try { ChromeTaskTemizle } catch {}
     try {
         if ($script:OsClickIndirme -and $script:SonHedefDosya) { OsClickTemizle $script:SonHedefDosya }
@@ -7714,7 +7740,8 @@ try {
     if (-not $disk -or $disk.BusType -ne 'USB' -or $disk.IsSystem -or $disk.IsBoot) { $result.HataAnahtari = 'usbDiskUygunDegil'; throw 'Seçili disk bir USB disk değil.' }
     $isoBoyut = [int64](Get-Item -LiteralPath $iso -ErrorAction Stop).Length
     $diskBoyut = [int64]$disk.Size
-    if ($diskBoyut -lt $isoBoyut) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
+    $kullanilabilirBoyut = if ($diskBoyut -gt 30GB) { [int64]30GB } else { $diskBoyut }
+    if ($diskBoyut -lt $isoBoyut -or $kullanilabilirBoyut -lt $isoBoyut) { $result.HataAnahtari = 'usbDiskKucuk'; throw 'USB disk boyutu yetersiz.' }
 
     DurumYaz 'isoBaglaniyor'
     Mount-DiskImage -ImagePath $iso -ErrorAction Stop | Out-Null
@@ -7727,6 +7754,15 @@ try {
     }
     if (-not $vol -or -not $vol.DriveLetter) { $result.HataAnahtari = 'isoSurucuHarfAlinamadi'; throw 'ISO sürücü harfi alınamadı.' }
     $kaynak = "$($vol.DriveLetter):\"
+    $kaynakSources = Join-Path $kaynak 'sources'
+    if (Test-Path -LiteralPath $kaynakSources) {
+        $buyukDosya = @(Get-ChildItem -LiteralPath $kaynakSources -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -ge 4GB -and $_.Name -ne 'install.wim' } | Select-Object -First 1)
+        if ($buyukDosya.Count -gt 0) {
+            $result.HataAnahtari = 'usbDosyaBuyuk'
+            $result.HataArg = [string]$buyukDosya[0].Name
+            throw 'ISO içindeki dosya FAT32 4 GB sınırını aşıyor.'
+        }
+    }
 
     DurumYaz 'usbHazirlaniyor'
     try { Set-Disk -Number ([int]$diskNo) -IsReadOnly $false -ErrorAction SilentlyContinue } catch {}
@@ -7780,7 +7816,13 @@ try {
     }
     Start-Sleep -Seconds 1
     if ($partStyle -eq 'MBR') {
-        try { Set-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $part.PartitionNumber -IsActive $true -ErrorAction Stop } catch {}
+        try {
+            Set-Partition -DiskNumber ([int]$diskNo) -PartitionNumber $part.PartitionNumber -IsActive $true -ErrorAction Stop
+        } catch {
+            $result.HataAnahtari = 'usbDiskHazirlanamadi'
+            $result.HataArg = $_.Exception.Message
+            throw "MBR bolumu aktif isaretlenemedi: $($_.Exception.Message)"
+        }
     }
     $harf = $null
     for ($i = 0; $i -lt 30; $i++) {
@@ -7789,7 +7831,23 @@ try {
         Start-Sleep -Milliseconds 500
     }
     if (-not $harf) { $result.HataAnahtari = 'usbDiskHazirlanamadi'; $result.HataArg = 'Sürücü harfi atanamadı.'; throw 'USB sürücü harfi alınamadı.' }
-    Format-Volume -Partition $part -FileSystem FAT32 -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+    $fmtTamam = $false
+    $fmtHata = ''
+    for ($i = 1; $i -le 3; $i++) {
+        try {
+            Format-Volume -Partition $part -FileSystem FAT32 -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+            $fmtTamam = $true
+            break
+        } catch {
+            $fmtHata = $_.Exception.Message
+            if ($i -lt 3) { Start-Sleep -Seconds 2 }
+        }
+    }
+    if (-not $fmtTamam) {
+        $result.HataAnahtari = 'usbDiskHazirlanamadi'
+        $result.HataArg = $fmtHata
+        throw "USB bicimlendirilemedi: $fmtHata"
+    }
     $hedef = "${harf}:\"
     for ($i = 0; $i -lt 30; $i++) {
         if (Test-Path -LiteralPath $hedef) { break }
@@ -7802,7 +7860,7 @@ try {
     $wimBol = $false
     if (Test-Path -LiteralPath $wimYolu) {
         $wimBoyut = [int64](Get-Item -LiteralPath $wimYolu).Length
-        if ($wimBoyut -ge 3800MB) { $wimBol = $true }
+        if ($wimBoyut -ge 4GB) { $wimBol = $true }
     }
     $rcArgs = @($kaynak, $hedef, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1')
     if ($wimBol) { $rcArgs += @('/XF', 'install.wim') }
@@ -7884,42 +7942,70 @@ try {
     if ($aa -or $vmdHedef) {
         DurumYaz 'usbOnyuklemeDuzenleniyor'
         $bootWim = Join-Path (Join-Path $hedef 'sources') 'boot.wim'
-        if (Test-Path -LiteralPath $bootWim) {
-            $mnt = Join-Path $env:TEMP ("format-araci-wim-" + [guid]::NewGuid().ToString('N'))
-            try {
-                (Get-Item -LiteralPath $bootWim).IsReadOnly = $false
-                New-Item -ItemType Directory -Path $mnt -Force -ErrorAction Stop | Out-Null
-                Mount-WindowsImage -ImagePath $bootWim -Index 2 -Path $mnt -ErrorAction Stop | Out-Null
-                if ($aa) {
-                    $wimAa = Join-Path $mnt 'Autounattend.xml'
-                    Copy-Item -LiteralPath $aa -Destination $wimAa -Force -ErrorAction Stop
-                    $wimIcerik = [System.IO.File]::ReadAllText($wimAa, (New-Object System.Text.UTF8Encoding $false))
-                    if (-not [string]::Equals($wimIcerik, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
-                        throw 'WIM içindeki Autounattend.xml doğrulanamadı.'
-                    }
+        if (-not (Test-Path -LiteralPath $bootWim)) {
+            $result.HataAnahtari = 'usbDogrulanamadi'
+            throw 'USB içeriği doğrulanamadı (boot.wim).'
+        }
+        $mnt = Join-Path $env:TEMP ("format-araci-wim-" + [guid]::NewGuid().ToString('N'))
+        try {
+            (Get-Item -LiteralPath $bootWim).IsReadOnly = $false
+            New-Item -ItemType Directory -Path $mnt -Force -ErrorAction Stop | Out-Null
+            Mount-WindowsImage -ImagePath $bootWim -Index 2 -Path $mnt -ErrorAction Stop | Out-Null
+            if ($aa) {
+                $wimAa = Join-Path $mnt 'Autounattend.xml'
+                Copy-Item -LiteralPath $aa -Destination $wimAa -Force -ErrorAction Stop
+                $wimIcerik = [System.IO.File]::ReadAllText($wimAa, (New-Object System.Text.UTF8Encoding $false))
+                if (-not [string]::Equals($wimIcerik, [string]$autounattendXml, [System.StringComparison]::Ordinal)) {
+                    throw 'WIM içindeki Autounattend.xml doğrulanamadı.'
                 }
-                if ($aa -and $bypass) {
-                    $hive = Join-Path $mnt 'Windows\System32\config\SYSTEM'
-                    $regYuklendi = $false
-                    try {
-                        & reg.exe load 'HKLM\RUFUS_OFFLINE_HIVE' $hive | Out-Null
-                        if ($LASTEXITCODE -ne 0) { throw 'Kayıt defteri yüklenemedi.' }
-                        $regYuklendi = $true
-                        foreach ($ad in @('BypassTPMCheck', 'BypassSecureBootCheck', 'BypassRAMCheck', 'BypassCPUCheck')) {
-                            & reg.exe add 'HKLM\RUFUS_OFFLINE_HIVE\Setup\LabConfig' /v $ad /t REG_DWORD /d 1 /f | Out-Null
-                        }
-                    } finally {
-                        if ($regYuklendi) { & reg.exe unload 'HKLM\RUFUS_OFFLINE_HIVE' | Out-Null }
-                    }
-                }
-                if ($vmdHedef) { Add-WindowsDriver -Path $mnt -Driver $vmdHedef -Recurse -Force -ErrorAction Stop | Out-Null }
-                Dismount-WindowsImage -Path $mnt -Save -ErrorAction Stop | Out-Null
-            } catch {
-                try { Dismount-WindowsImage -Path $mnt -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
-                if ($result.HataAnahtari) { throw }
-            } finally {
-                try { if (Test-Path -LiteralPath $mnt) { Remove-Item -LiteralPath $mnt -Recurse -Force -ErrorAction SilentlyContinue } } catch {}
             }
+            if ($aa -and $bypass) {
+                $hive = Join-Path $mnt 'Windows\System32\config\SYSTEM'
+                $hiveAd = 'FA_OFFLINE_' + [guid]::NewGuid().ToString('N')
+                $regYuklendi = $false
+                try {
+                    & reg.exe load "HKLM\$hiveAd" $hive | Out-Null
+                    if ($LASTEXITCODE -ne 0) { throw 'Kayıt defteri yüklenemedi.' }
+                    $regYuklendi = $true
+                    foreach ($ad in @('BypassTPMCheck', 'BypassSecureBootCheck', 'BypassRAMCheck', 'BypassCPUCheck')) {
+                        & reg.exe add "HKLM\$hiveAd\Setup\LabConfig" /v $ad /t REG_DWORD /d 1 /f | Out-Null
+                        if ($LASTEXITCODE -ne 0) { throw 'Bypass ayarları yazılamadı.' }
+                    }
+                } finally {
+                    if ($regYuklendi) {
+                        & reg.exe unload "HKLM\$hiveAd" | Out-Null
+                        Start-Sleep -Milliseconds 300
+                    }
+                }
+            }
+            if ($vmdHedef) { Add-WindowsDriver -Path $mnt -Driver $vmdHedef -Recurse -Force -ErrorAction Stop | Out-Null }
+            Dismount-WindowsImage -Path $mnt -Save -ErrorAction Stop | Out-Null
+        } catch {
+            try { Dismount-WindowsImage -Path $mnt -Discard -ErrorAction SilentlyContinue | Out-Null } catch {}
+            if (-not $result.HataAnahtari) {
+                $result.HataAnahtari = 'usbImajDuzenlenemedi'
+                $result.HataArg = $_.Exception.Message
+            }
+            throw
+        } finally {
+            try { if (Test-Path -LiteralPath $mnt) { Remove-Item -LiteralPath $mnt -Recurse -Force -ErrorAction SilentlyContinue } } catch {}
+        }
+    }
+
+    if ($partStyle -eq 'MBR') {
+        $bsYol = Join-Path (Join-Path $kaynak 'boot') 'bootsect.exe'
+        if (-not (Test-Path -LiteralPath $bsYol)) {
+            $bsYol = Join-Path $env:SystemRoot 'System32\bootsect.exe'
+        }
+        $bsKod = -1
+        if (Test-Path -LiteralPath $bsYol) {
+            & $bsYol /nt60 "${harf}:" /force /mbr | Out-Null
+            $bsKod = $LASTEXITCODE
+        }
+        if ($bsKod -ne 0) {
+            $result.HataAnahtari = 'usbOnyuklemeYazilamadi'
+            $result.HataArg = $bsKod
+            throw "USB önyükleme kodu yazılamadı (bootsect kodu $bsKod)."
         }
     }
 
