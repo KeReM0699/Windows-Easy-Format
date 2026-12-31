@@ -19,6 +19,7 @@ $Diller = @{
         adminSimdiMetin   = "Geri sayım bittiğinde ya da aşağıdaki `"Geri sayımı atla`" butonuna bastığınızda program kapanıp yönetici olarak yeniden açılacak.`n`nWindows, `"Bu uygulamanın cihazınızda değişiklik yapmasına izin vermek istiyor musunuz?`" sorusunu soran bir pencere gösterecektir. Programı çalıştırıp devam edebilmek için bu pencerede `"Evet`" seçeneğine tıklamalısınız.`n`nProgram yeniden açıldığında kaldığınız yerden devam edebilirsiniz.`n`nİzin vermek veya çalıştırmak istemiyorsanız 300 saniye içinde `"İptal`" butonuna basabilir ya da sorulan soruya `"Hayır`" diyebilirsiniz.`n`nBu durumda program kapanır ve bilgisayarınızda hiçbir değişiklik yapılmaz."
         adminAtla         = "Geri sayımı atla"
         adminIptal        = "İptal"
+        adminYenidenBaslatilamadi = "Yönetici olarak yeniden başlatılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
         adminGeriSayim   = "Geri sayım"
         adminSaniye      = "saniye"
         adminYeniden     = "Yeniden başlatılıyor, lütfen bekleyin..."
@@ -251,6 +252,7 @@ $Diller = @{
         adminSimdiMetin   = "When the countdown ends or when you click the Skip countdown button below, the program will close and reopen as administrator.`n`nWindows will show a window asking: `"Do you want to allow this app to make changes to your device?`"`n`nYou must click `"Yes`" in that window to run the program and continue.`n`nWhen the program reopens, you can continue where you left off.`n`nIf you do not want to allow or run it, click the `"Cancel`" button within 300 seconds, or click `"No`" to the question.`n`nIn that case, the program closes and no changes are made to your computer."
         adminAtla         = "Skip countdown"
         adminIptal        = "Cancel"
+        adminYenidenBaslatilamadi = "Could not restart as administrator. Check your internet connection and try again."
         adminGeriSayim   = "Countdown"
         adminSaniye      = "seconds"
         adminYeniden     = "Restarting, please wait..."
@@ -483,6 +485,7 @@ $Diller = @{
         adminSimdiMetin   = "Wenn der Countdown endet oder Sie unten auf die Schaltfläche Countdown überspringen klicken, wird das Programm geschlossen und als Administrator neu geöffnet.`n`nWindows zeigt ein Fenster mit der Frage: `"Möchten Sie zulassen, dass diese App Änderungen an Ihrem Gerät vornimmt?`"`n`nSie müssen in diesem Fenster auf `"Ja`" klicken, um das Programm auszuführen und fortzufahren.`n`nWenn das Programm neu geöffnet wird, können Sie dort weitermachen, wo Sie aufgehört haben.`n`nWenn Sie dies nicht zulassen oder ausführen möchten, klicken Sie innerhalb von 300 Sekunden auf die Schaltfläche `"Abbrechen`" oder antworten Sie mit `"Nein`" auf die Frage.`n`nIn diesem Fall wird das Programm geschlossen und es werden keine Änderungen an Ihrem Computer vorgenommen."
         adminAtla         = "Countdown überspringen"
         adminIptal        = "Abbrechen"
+        adminYenidenBaslatilamadi = "Neustart als Administrator fehlgeschlagen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
         adminGeriSayim   = "Countdown"
         adminSaniye      = "Sekunden"
         adminYeniden     = "Wird neu gestartet, bitte warten..."
@@ -715,6 +718,7 @@ $Diller = @{
         adminSimdiMetin   = "Lorsque le compte à rebours se termine ou lorsque vous cliquez sur le bouton Ignorer le compte à rebours ci-dessous, le programme se ferme et se rouvre en tant qu'administrateur.`n`nWindows affiche une fenêtre demandant : `"Voulez-vous autoriser cette application à apporter des modifications à votre appareil ?`"`n`nVous devez cliquer sur `"Oui`" dans cette fenêtre pour exécuter le programme et continuer.`n`nLorsque le programme se rouvre, vous pouvez reprendre là où vous en étiez.`n`nSi vous ne souhaitez pas autoriser ou exécuter, cliquez sur le bouton `"Annuler`" dans les 300 secondes, ou répondez `"Non`" à la question.`n`nDans ce cas, le programme se ferme et aucune modification n'est apportée à votre ordinateur."
         adminAtla         = "Ignorer le compte à rebours"
         adminIptal        = "Annuler"
+        adminYenidenBaslatilamadi = "Impossible de redémarrer en tant qu'administrateur. Vérifiez votre connexion Internet et réessayez."
         adminGeriSayim   = "Compte à rebours"
         adminSaniye      = "secondes"
         adminYeniden     = "Redémarrage, veuillez patienter..."
@@ -947,6 +951,7 @@ $Diller = @{
         adminSimdiMetin   = "Cuando termine la cuenta atrás o cuando haga clic en el botón Omitir cuenta atrás de abajo, el programa se cerrará y se volverá a abrir como administrador.`n`nWindows mostrará una ventana que pregunta: `"¿Desea permitir que esta aplicación haga cambios en su dispositivo?`"`n`nDebe hacer clic en `"Sí`" en esa ventana para ejecutar el programa y continuar.`n`nCuando el programa se vuelva a abrir, podrá continuar donde lo dejó.`n`nSi no desea permitir o ejecutar, haga clic en el botón `"Cancelar`" en un plazo de 300 segundos, o responda `"No`" a la pregunta.`n`nEn ese caso, el programa se cierra y no se realiza ningún cambio en su equipo."
         adminAtla         = "Omitir cuenta atrás"
         adminIptal        = "Cancelar"
+        adminYenidenBaslatilamadi = "No se pudo reiniciar como administrador. Compruebe su conexión a Internet e inténtelo de nuevo."
         adminGeriSayim   = "Cuenta atrás"
         adminSaniye      = "segundos"
         adminYeniden     = "Reiniciando, espere por favor..."
@@ -1298,6 +1303,36 @@ $script:HazirlikKlasoru = Join-Path $script:TempKlasoru 'data'
 # --- Sistem Dili Algilama (5 dilde yoksa Ingilizce) ---
 $sisDil = [System.Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName
 $aktifDil = if ($Diller.ContainsKey($sisDil)) { $sisDil } else { 'en' }
+
+# --- Script'i yerel kopyadan baslatma (yeniden baslatma / yukseltme) ---
+function AracScriptiniIndir {
+    $kaynak = "$($script:GitHubRaw)/format-araci.ps1"
+    $hedefDizin = Join-Path $env:TEMP 'format_tool'
+    if (-not (Test-Path -LiteralPath $hedefDizin)) { New-Item -ItemType Directory -Path $hedefDizin -Force | Out-Null }
+    $hedefDosya = Join-Path $hedefDizin 'format-araci.ps1'
+    $geciciDosya = Join-Path $hedefDizin ('format-araci.' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try {
+        Invoke-WebRequest -Uri $kaynak -OutFile $geciciDosya -UseBasicParsing -TimeoutSec 30 -ErrorAction Stop
+        if (-not (Test-Path -LiteralPath $geciciDosya)) { throw 'İndirilen dosya bulunamadı.' }
+        if (Test-Path -LiteralPath $hedefDosya) { Remove-Item -LiteralPath $hedefDosya -Force -ErrorAction Stop }
+        Move-Item -LiteralPath $geciciDosya -Destination $hedefDosya -Force -ErrorAction Stop
+    } finally {
+        if (Test-Path -LiteralPath $geciciDosya) { Remove-Item -LiteralPath $geciciDosya -Force -ErrorAction SilentlyContinue }
+    }
+    try { Unblock-File -LiteralPath $hedefDosya -ErrorAction SilentlyContinue } catch {}
+    return $hedefDosya
+}
+
+function AracYenidenBaslat {
+    param([switch]$Yonetici)
+    $dosya = AracScriptiniIndir
+    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $dosya + '"'))
+    if ($Yonetici) {
+        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argList -ErrorAction Stop
+    } else {
+        Start-Process -FilePath 'powershell.exe' -ArgumentList $argList -ErrorAction Stop
+    }
+}
 
 # --- Yonetici Hakki Kontrolu ---
 $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -1681,12 +1716,13 @@ if (-not $isAdmin) {
     $btnAtla.Cursor = [System.Windows.Input.Cursors]::Hand
     $btnAtla.Add_Click({
         $script:AdminUyariTimer.Stop()
-        $url = "$($script:GitHubRaw)/format-araci.ps1"
-        Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command `"irm $url | iex`""
-        $parentId = (Get-CimInstance Win32_Process -Filter "ProcessId = $PID").ParentProcessId
-        $parentProc = Get-Process -Id $parentId -ErrorAction SilentlyContinue
-        if ($parentProc -and $parentProc.Name -match 'WindowsTerminal|cmd|conhost|OpenConsole') {
-            Stop-Process -Id $parentId -Force -ErrorAction SilentlyContinue
+        try {
+            AracYenidenBaslat -Yonetici
+        } catch {
+            $script:AdminUyariTimer.Start()
+            $mm = $script:Diller[$script:aktifDil]
+            [System.Windows.MessageBox]::Show($mm.adminYenidenBaslatilamadi, $mm.adminBaslik, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning) | Out-Null
+            return
         }
         $script:AdminUyariPencere.Close()
     })
@@ -1724,12 +1760,15 @@ if (-not $isAdmin) {
         $script:AdminGeriSayimText.Text = [string]$script:AdminGeriSayim
         if ($script:AdminGeriSayim -le 0) {
             $script:AdminUyariTimer.Stop()
-            $url = "$($script:GitHubRaw)/format-araci.ps1"
-            Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command `"irm $url | iex`""
-            $parentId = (Get-CimInstance Win32_Process -Filter "ProcessId = $PID").ParentProcessId
-            $parentProc = Get-Process -Id $parentId -ErrorAction SilentlyContinue
-            if ($parentProc -and $parentProc.Name -match 'WindowsTerminal|cmd|conhost|OpenConsole') {
-                Stop-Process -Id $parentId -Force -ErrorAction SilentlyContinue
+            try {
+                AracYenidenBaslat -Yonetici
+            } catch {
+                $script:AdminGeriSayim = 300
+                $script:AdminGeriSayimText.Text = '300'
+                $script:AdminUyariTimer.Start()
+                $mm = $script:Diller[$script:aktifDil]
+                [System.Windows.MessageBox]::Show($mm.adminYenidenBaslatilamadi, $mm.adminBaslik, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning) | Out-Null
+                return
             }
             $script:AdminUyariPencere.Close()
         }
@@ -3235,10 +3274,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.16">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.3.17">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.16" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.3.17" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3911,7 +3950,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.16"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.3.17"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8198,12 +8237,18 @@ $BtnHazirla.Add_Click({
 
 $script:CikisIzin = $false
 $BtnYenile.Add_Click({
+    $mm = $script:Diller[$script:aktifDil]
+    try {
+        AracYenidenBaslat
+    } catch {
+        [System.Windows.MessageBox]::Show($mm.adminYenidenBaslatilamadi, $mm.adminBaslik, [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning) | Out-Null
+        return
+    }
     if ($script:IsoJob) {
         Stop-Job $script:IsoJob -ErrorAction SilentlyContinue
         Remove-Job $script:IsoJob -Force -ErrorAction SilentlyContinue
     }
     $script:CikisIzin = $true
-    Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command `"irm $($script:GitHubRaw)/format-araci.ps1 | iex`""
     $window.Close()
 })
 
