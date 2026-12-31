@@ -1532,6 +1532,19 @@ $aktifDil = if ($Diller.ContainsKey($sisDil)) { $sisDil } else { 'en' }
 # --- Script'i yerel kopyadan baslatma (yeniden baslatma / yukseltme) ---
 function AracScriptiniIndir {
     $kaynak = "$($script:GitHubRaw)/format-araci.ps1"
+    # raw.githubusercontent.com 'main' URL'ini CDN ~5 dakika onbellekte tutabilir.
+    # Guncel commit SHA'sini GitHub API'den alip sabit SHA URL'sinden indirerek bu onbellegi atla.
+    if ($script:GitHubRaw -match '^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/main/?$') {
+        $sahip = $Matches[1]
+        $depo = $Matches[2]
+        try {
+            $apiAdresi = "https://api.github.com/repos/$sahip/$depo/commits/main?nocache=$([DateTime]::UtcNow.Ticks)"
+            $commit = Invoke-RestMethod -Uri $apiAdresi -Headers @{ 'User-Agent' = 'Format-Araci'; 'Accept' = 'application/vnd.github+json'; 'Cache-Control' = 'no-cache'; 'Pragma' = 'no-cache' } -TimeoutSec 15 -ErrorAction Stop
+            if ($commit -and ([string]$commit.sha -match '^[0-9a-fA-F]{40}$')) {
+                $kaynak = "https://raw.githubusercontent.com/$sahip/$depo/$($commit.sha)/format-araci.ps1"
+            }
+        } catch {}
+    }
     $hedefDizin = Join-Path $env:TEMP 'format_tool'
     if (-not (Test-Path -LiteralPath $hedefDizin)) { New-Item -ItemType Directory -Path $hedefDizin -Force | Out-Null }
     $hedefDosya = Join-Path $hedefDizin 'format-araci.ps1'
@@ -3569,10 +3582,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.6">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.7">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.6" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.7" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4379,7 +4392,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.6"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.7"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
