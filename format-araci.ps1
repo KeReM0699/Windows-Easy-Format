@@ -3454,10 +3454,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.1">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.4.2">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.1" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.4.2" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4214,7 +4214,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.1"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.4.2"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -7729,8 +7729,48 @@ try {
     DurumYaz 'usbHazirlaniyor'
     try { Set-Disk -Number ([int]$diskNo) -IsReadOnly $false -ErrorAction SilentlyContinue } catch {}
     try { Set-Disk -Number ([int]$diskNo) -IsOffline $false -ErrorAction SilentlyContinue } catch {}
-    Clear-Disk -Number ([int]$diskNo) -RemoveData -RemoveOEM -Confirm:$false -ErrorAction Stop
-    Initialize-Disk -Number ([int]$diskNo) -PartitionStyle $partStyle -Confirm:$false -ErrorAction Stop | Out-Null
+    $hazir = $false
+    try {
+        Clear-Disk -Number ([int]$diskNo) -RemoveData -RemoveOEM -Confirm:$false -ErrorAction Stop
+        Start-Sleep -Milliseconds 800
+        $dk = Get-Disk -Number ([int]$diskNo) -ErrorAction Stop
+        $stil = [string]$dk.PartitionStyle
+        $kalanBolum = @(Get-Partition -DiskNumber ([int]$diskNo) -ErrorAction SilentlyContinue)
+        if ($stil -eq 'RAW') {
+            Initialize-Disk -Number ([int]$diskNo) -PartitionStyle $partStyle -Confirm:$false -ErrorAction Stop | Out-Null
+            $hazir = $true
+        } elseif ($stil -eq $partStyle -and $kalanBolum.Count -eq 0) {
+            $hazir = $true
+        }
+    } catch {
+        $hazir = $false
+    }
+    if (-not $hazir) {
+        # Bazi USB disklerde Clear-Disk sonrasi disk initialized kalir; diskpart clean + convert ile sifirla.
+        $dpBetik = "select disk $([int]$diskNo)`r`nclean`r`nconvert $($partStyle.ToLower())`r`n"
+        $dpDosya = Join-Path $env:TEMP ("format-araci-dp-" + [guid]::NewGuid().ToString('N') + ".txt")
+        $dpKod = -1
+        try {
+            [System.IO.File]::WriteAllText($dpDosya, $dpBetik, [System.Text.Encoding]::ASCII)
+            & diskpart.exe /s $dpDosya | Out-Null
+            $dpKod = $LASTEXITCODE
+        } finally {
+            try { Remove-Item -LiteralPath $dpDosya -Force -ErrorAction SilentlyContinue } catch {}
+        }
+        if ($dpKod -ne 0) {
+            $result.HataAnahtari = 'usbDiskHazirlanamadi'
+            $result.HataArg = "diskpart kodu $dpKod"
+            throw "USB disk hazirlanamadi (diskpart kodu $dpKod)."
+        }
+        $dk = Get-Disk -Number ([int]$diskNo) -ErrorAction Stop
+        if ([string]$dk.PartitionStyle -eq 'RAW') {
+            Initialize-Disk -Number ([int]$diskNo) -PartitionStyle $partStyle -Confirm:$false -ErrorAction Stop | Out-Null
+        } elseif ([string]$dk.PartitionStyle -ne $partStyle) {
+            $result.HataAnahtari = 'usbDiskHazirlanamadi'
+            $result.HataArg = 'Disk bicimi istenen stile cevrilemedi.'
+            throw 'Disk bicimi istenen stile cevrilemedi.'
+        }
+    }
     if ($diskBoyut -gt 30GB) {
         $part = New-Partition -DiskNumber ([int]$diskNo) -Size 30GB -AssignDriveLetter -ErrorAction Stop
     } else {
