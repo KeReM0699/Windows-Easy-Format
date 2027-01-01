@@ -3640,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.3">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.4">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.3" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.4" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4603,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.3"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.4"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -6727,6 +6727,7 @@ function CikistaTemizle {
         }
     } catch {}
     $script:UsbHizJob = $null
+    try { UsbAutoPlayGeriYukle } catch {}
     if ($aktifIsVardi) {
         try {
             $isoAcik = $null
@@ -8376,6 +8377,7 @@ $script:UsbBaslangic = $null
 $script:UsbKalanTahmin = $null
 $script:UsbSonSureMetni = ''
 $script:UsbSonKalanMetni = ''
+$script:UsbAutoPlayAyar = $null
 
 function SureMetni([double]$saniye) {
     if ([double]::IsNaN($saniye) -or [double]::IsInfinity($saniye) -or $saniye -lt 0) { $saniye = 0 }
@@ -8389,6 +8391,44 @@ function SureMetni([double]$saniye) {
 function HizMetni([double]$mb) {
     if ([double]::IsNaN($mb) -or [double]::IsInfinity($mb) -or $mb -lt 0) { $mb = 0 }
     return ($mb.ToString('0.0', [System.Globalization.CultureInfo]::CurrentCulture) + ' MB/s')
+}
+
+function UsbAutoPlayKapat {
+    param([string]$KayitYolu = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers')
+    if ($script:UsbAutoPlayAyar) { return }
+    try {
+        $anahtarVar = Test-Path -LiteralPath $KayitYolu
+        $vardi = $false
+        $deger = 0
+        $mevcut = Get-ItemProperty -LiteralPath $KayitYolu -Name 'DisableAutoplay' -ErrorAction SilentlyContinue
+        if ($null -ne $mevcut) {
+            $vardi = $true
+            $deger = [int]$mevcut.DisableAutoplay
+        }
+        $script:UsbAutoPlayAyar = @{ Yol = $KayitYolu; AnahtarVar = $anahtarVar; Vardi = $vardi; Deger = $deger }
+        if (-not $anahtarVar) { New-Item -Path $KayitYolu -Force | Out-Null }
+        New-ItemProperty -LiteralPath $KayitYolu -Name 'DisableAutoplay' -Value 1 -PropertyType DWord -Force | Out-Null
+    } catch {
+        $script:UsbAutoPlayAyar = $null
+    }
+}
+
+function UsbAutoPlayGeriYukle {
+    if (-not $script:UsbAutoPlayAyar) { return }
+    $ayar = $script:UsbAutoPlayAyar
+    $script:UsbAutoPlayAyar = $null
+    try {
+        if (-not (Test-Path -LiteralPath $ayar.Yol)) { return }
+        if ($ayar.AnahtarVar) {
+            if ($ayar.Vardi) {
+                Set-ItemProperty -LiteralPath $ayar.Yol -Name 'DisableAutoplay' -Value ([int]$ayar.Deger)
+            } else {
+                Remove-ItemProperty -LiteralPath $ayar.Yol -Name 'DisableAutoplay' -ErrorAction SilentlyContinue
+            }
+        } else {
+            Remove-Item -LiteralPath $ayar.Yol -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch {}
 }
 
 function UsbDiskleriniGetir {
@@ -9113,6 +9153,7 @@ $BtnUsbBaslat.Add_Click({
     try { Remove-Item -LiteralPath $script:UsbDurumDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     try { Remove-Item -LiteralPath $script:UsbYuzdeDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     try { Remove-Item -LiteralPath $script:UsbHizDosyasi -Force -ErrorAction SilentlyContinue } catch {}
+    UsbAutoPlayKapat
     $sc = $script:UsbSecim
     $hizBlok = {
         param($diskNo, $hizYol)
@@ -9257,6 +9298,7 @@ $BtnUsbBaslat.Add_Click({
                     Remove-Job -Job $script:UsbHizJob -Force -ErrorAction SilentlyContinue
                     $script:UsbHizJob = $null
                 }
+                UsbAutoPlayGeriYukle
                 $script:UsbJob = $null
                 $script:UsbSecim = $null
                 if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Collapsed' }
