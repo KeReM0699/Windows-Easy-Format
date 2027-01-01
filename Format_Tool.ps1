@@ -1,8 +1,10 @@
-# ============================================================
-#  FORMAT ARACI - Windows ISO Secim Arayuzu (Adim 1)
-# ============================================================
+# ==============================================================================================
+#                                     Windows Easy Format Tool 
+#                             Developer : https://github.com/KeReM0699
+#                                Comm: bW9jLmxpYW1nQDU1NHltZXJlaw==
+# ==============================================================================================
 
-# --- GitHub raw tabani (repodaki kaynaklarin adresi) ---
+# --- GitHub raw tabani 
 $script:GitHubRaw = 'https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main'
 
 # --- Arayuz Dil Sozlugu (5 dil) ---
