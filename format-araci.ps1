@@ -63,8 +63,8 @@ $Diller = @{
         usbImajDuzenlenemedi = "Önyükleme dosyaları düzenlenemedi: {0}"
         usbDosyaBuyuk    = "ISO içindeki '{0}' dosyası FAT32 4 GB sınırını aşıyor; bu ISO bu yöntemle yazılamıyor."
         usbFsEtiket      = "Dosya sistemi"
-        usbFsFat32       = "FAT32 (varsayılan)"
-        usbFsNtfs        = "NTFS (Rufus tarzı)"
+        usbFsFat32       = "FAT32"
+        usbFsNtfs        = "NTFS (varsayılan)"
         usbFsAciklama    = "FAT32 ek indirme gerektirmez ve tüm sistemlerle uyumludur. NTFS, 4 GB sınırını kaldırır ve diskin tamamını kullanır; UEFI için Rufus'un imzalı UEFI:NTFS bileşeni (~1 MB) indirilir."
         usbAdimUefiNtfs  = "UEFI:NTFS önyükleme bölümü hazırlanıyor..."
         usbUefiNtfsIndirilemedi = "UEFI:NTFS önyükleme bileşeni indirilemedi veya doğrulanamadı."
@@ -345,8 +345,8 @@ $Diller = @{
         usbImajDuzenlenemedi = "The boot files could not be modified: {0}"
         usbDosyaBuyuk    = "The file '{0}' in the ISO exceeds the FAT32 4 GB limit; this ISO cannot be written with this method."
         usbFsEtiket      = "File system"
-        usbFsFat32       = "FAT32 (default)"
-        usbFsNtfs        = "NTFS (Rufus-style)"
+        usbFsFat32       = "FAT32"
+        usbFsNtfs        = "NTFS (default)"
         usbFsAciklama    = "FAT32 needs no extra download and works with all systems. NTFS removes the 4 GB limit and uses the whole disk; for UEFI, Rufus's signed UEFI:NTFS component (~1 MB) is downloaded."
         usbAdimUefiNtfs  = "Preparing the UEFI:NTFS boot partition..."
         usbUefiNtfsIndirilemedi = "The UEFI:NTFS boot component could not be downloaded or verified."
@@ -627,8 +627,8 @@ $Diller = @{
         usbImajDuzenlenemedi = "Die Startdateien konnten nicht geändert werden: {0}"
         usbDosyaBuyuk    = "Die Datei '{0}' im ISO überschreitet das FAT32-Limit von 4 GB; dieses ISO kann mit dieser Methode nicht geschrieben werden."
         usbFsEtiket      = "Dateisystem"
-        usbFsFat32       = "FAT32 (Standard)"
-        usbFsNtfs        = "NTFS (Rufus-Stil)"
+        usbFsFat32       = "FAT32"
+        usbFsNtfs        = "NTFS (Standard)"
         usbFsAciklama    = "FAT32 erfordert keinen zusätzlichen Download und funktioniert mit allen Systemen. NTFS hebt das 4-GB-Limit auf und nutzt die gesamte Disk; für UEFI wird die signierte UEFI:NTFS-Komponente von Rufus (~1 MB) heruntergeladen."
         usbAdimUefiNtfs  = "UEFI:NTFS-Startpartition wird vorbereitet..."
         usbUefiNtfsIndirilemedi = "Die UEFI:NTFS-Startkomponente konnte nicht heruntergeladen oder überprüft werden."
@@ -909,8 +909,8 @@ $Diller = @{
         usbImajDuzenlenemedi = "Les fichiers d'amorçage n'ont pas pu être modifiés : {0}"
         usbDosyaBuyuk    = "Le fichier « {0} » de l'ISO dépasse la limite FAT32 de 4 Go ; cet ISO ne peut pas être écrit avec cette méthode."
         usbFsEtiket      = "Système de fichiers"
-        usbFsFat32       = "FAT32 (par défaut)"
-        usbFsNtfs        = "NTFS (style Rufus)"
+        usbFsFat32       = "FAT32"
+        usbFsNtfs        = "NTFS (par défaut)"
         usbFsAciklama    = "FAT32 ne nécessite aucun téléchargement supplémentaire et fonctionne avec tous les systèmes. NTFS supprime la limite de 4 Go et utilise tout le disque ; pour l'UEFI, le composant UEFI:NTFS signé de Rufus (~1 Mo) est téléchargé."
         usbAdimUefiNtfs  = "Préparation de la partition de démarrage UEFI:NTFS..."
         usbUefiNtfsIndirilemedi = "Le composant de démarrage UEFI:NTFS n'a pas pu être téléchargé ou vérifié."
@@ -1191,8 +1191,8 @@ $Diller = @{
         usbImajDuzenlenemedi = "No se pudieron modificar los archivos de arranque: {0}"
         usbDosyaBuyuk    = "El archivo '{0}' del ISO supera el límite de 4 GB de FAT32; este ISO no se puede escribir con este método."
         usbFsEtiket      = "Sistema de archivos"
-        usbFsFat32       = "FAT32 (predeterminado)"
-        usbFsNtfs        = "NTFS (estilo Rufus)"
+        usbFsFat32       = "FAT32"
+        usbFsNtfs        = "NTFS (predeterminado)"
         usbFsAciklama    = "FAT32 no requiere descargas adicionales y funciona con todos los sistemas. NTFS elimina el límite de 4 GB y usa todo el disco; para UEFI se descarga el componente UEFI:NTFS firmado de Rufus (~1 MB)."
         usbAdimUefiNtfs  = "Preparando la partición de arranque UEFI:NTFS..."
         usbUefiNtfsIndirilemedi = "No se pudo descargar o verificar el componente de arranque UEFI:NTFS."
@@ -3640,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.6">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.7">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.6" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.7" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3902,8 +3902,8 @@ Add-Type -AssemblyName PresentationFramework
                                     <ColumnDefinition Width="10"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <RadioButton x:Name="RbUsbFsFat32" Grid.Column="0" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
-                                <RadioButton x:Name="RbUsbFsNtfs" Grid.Column="2" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                                <RadioButton x:Name="RbUsbFsNtfs" Grid.Column="0" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
+                                <RadioButton x:Name="RbUsbFsFat32" Grid.Column="2" GroupName="UsbFs" Style="{StaticResource UsbSecenekRadio}" Content="" MinHeight="46"/>
                             </Grid>
                             <TextBlock x:Name="TxtUsbFsAciklama" Text="" FontSize="11.5" Foreground="#93A7C4" TextWrapping="Wrap" LineHeight="17"/>
                         </StackPanel>
@@ -4603,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.6"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.7"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8541,7 +8541,7 @@ function UsbPaneliAc {
     if (-not $PnlUsbSecim) { return }
     if ($ChkUsbOnay) { $ChkUsbOnay.IsChecked = $false }
     if ($RbUsbUefi) { $RbUsbUefi.IsChecked = $true }
-    if ($RbUsbFsFat32) { $RbUsbFsFat32.IsChecked = $true }
+    if ($RbUsbFsNtfs) { $RbUsbFsNtfs.IsChecked = $true }
     if ($ComboUsbDisk) { $ComboUsbDisk.Items.Clear(); $ComboUsbDisk.IsEnabled = $true }
     $script:UsbDiskler = @()
     UsbDiskListesiniDoldur
@@ -8566,7 +8566,7 @@ $uefiNtfsUrl = 'https://raw.githubusercontent.com/pbatard/rufus/v4.16/res/uefi/u
 $uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E'
 $uefiNtfsBoyut = 1048576
 $uefiNtfsEtiket = 'FTool_EFI'
-if (-not $fsType) { $fsType = 'FAT32' }
+if (-not $fsType) { $fsType = 'NTFS' }
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
 function YuzdeYaz([int]$p) {
     if ($p -lt 0) { $p = 0 } elseif ($p -gt 100) { $p = 100 }
