@@ -3931,10 +3931,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.12">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.13">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.12" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.13" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5068,7 +5068,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.12"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.13"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9383,7 +9383,22 @@ function RemoteAyarPaneliniAc {
     }
     $edBekliyor = -not $edBasarili
     $edIstek = ''
+    $edKatalog = @()
     if ($edBekliyor) {
+        if ($ComboEdisyon) {
+            foreach ($it in @($ComboEdisyon.Items)) {
+                $adK = [string]$it
+                if ($adK -and $adK -ne '…' -and $adK -ne '__BEKLIYOR__' -and $adK -ne '__BOS__') { $edKatalog += $adK }
+            }
+        }
+        if ($edKatalog.Count -eq 0) {
+            $aileK = RemoteAileBul
+            if ($aileK -and ($WindowsAileleri.Keys -contains $aileK)) {
+                foreach ($adK in @($WindowsAileleri[$aileK].Edisyonler)) {
+                    if ($adK) { $edKatalog += [string]$adK }
+                }
+            }
+        }
         if ($yapilandirildi -and [bool]$rf.EdisyonBekliyor -and $rf.EdisyonIstek) { $edIstek = [string]$rf.EdisyonIstek }
         elseif ($yapilandirildi -and [int]$rf.EdisyonIndex -gt 0 -and -not [bool]$rf.EdisyonBekliyor -and $rf.EdisyonAd) { $edIstek = [string]$rf.EdisyonAd }
         elseif ($ComboEdisyon -and $ComboEdisyon.SelectedItem) { $edIstek = [string]$ComboEdisyon.SelectedItem }
@@ -9393,6 +9408,7 @@ function RemoteAyarPaneliniAc {
         Disklar = @()
         Secilenler = @{}
         Edisyonlar = @($edListe)
+        EdisyonKatalog = @($edKatalog)
         EdisyonBekliyor = $edBekliyor
         EdisyonIstek = $edIstek
         IsoYolu = $isoYolu
@@ -9499,11 +9515,34 @@ function RemoteAyarPaneliniAc {
         if ($ComboRemoteEdisyon) {
             $ComboRemoteEdisyon.Items.Clear()
             if ([bool]$panel.EdisyonBekliyor) {
-                $ci = New-Object System.Windows.Controls.ComboBoxItem
-                if ($panel.EdisyonIstek) { $ci.Content = [string]$panel.EdisyonIstek } else { $ci.Content = [string]$m.remoteEdisyonBekliyor }
-                $ci.Tag = 0
-                [void]$ComboRemoteEdisyon.Items.Add($ci)
-                $ComboRemoteEdisyon.SelectedIndex = 0
+                $katalog = @($panel.EdisyonKatalog)
+                if ($katalog.Count -gt 0) {
+                    foreach ($adK in $katalog) {
+                        $ci = New-Object System.Windows.Controls.ComboBoxItem
+                        $ci.Content = [string]$adK
+                        $ci.Tag = [string]$adK
+                        [void]$ComboRemoteEdisyon.Items.Add($ci)
+                    }
+                    if ($panel.EdisyonIstek) { RemoteComboTagSec $ComboRemoteEdisyon ([string]$panel.EdisyonIstek) }
+                    if ($ComboRemoteEdisyon.SelectedIndex -lt 0 -and $panel.EdisyonIstek) {
+                        $tamIstek = [string]$panel.EdisyonIstek
+                        for ($ii = 0; $ii -lt $ComboRemoteEdisyon.Items.Count; $ii++) {
+                            $itK = $ComboRemoteEdisyon.Items[$ii]
+                            $adIt = [string]$itK.Tag
+                            if ($adIt -and $tamIstek.EndsWith(' ' + $adIt, [System.StringComparison]::OrdinalIgnoreCase)) {
+                                $ComboRemoteEdisyon.SelectedIndex = $ii
+                                break
+                            }
+                        }
+                    }
+                    if ($ComboRemoteEdisyon.SelectedIndex -lt 0 -and $ComboRemoteEdisyon.Items.Count -gt 0) { $ComboRemoteEdisyon.SelectedIndex = 0 }
+                } else {
+                    $ci = New-Object System.Windows.Controls.ComboBoxItem
+                    if ($panel.EdisyonIstek) { $ci.Content = [string]$panel.EdisyonIstek } else { $ci.Content = [string]$m.remoteEdisyonBekliyor }
+                    $ci.Tag = [string]$panel.EdisyonIstek
+                    [void]$ComboRemoteEdisyon.Items.Add($ci)
+                    $ComboRemoteEdisyon.SelectedIndex = 0
+                }
             } else {
                 foreach ($e in @($panel.Edisyonlar)) {
                     $ci = New-Object System.Windows.Controls.ComboBoxItem
@@ -9737,7 +9776,12 @@ function RemotePanelDogrulaVeKaydet {
     $edIstek = ''
     $edBekliyor = [bool]$script:RemotePanel.EdisyonBekliyor
     if ($edBekliyor) {
-        $edIstek = [string]$script:RemotePanel.EdisyonIstek
+        $edIstek = ''
+        if ($ComboRemoteEdisyon -and $ComboRemoteEdisyon.SelectedItem) {
+            $edSecTag = [string]$ComboRemoteEdisyon.SelectedItem.Tag
+            if ($edSecTag -and $edSecTag -ne '0') { $edIstek = $edSecTag }
+        }
+        if (-not $edIstek) { $edIstek = [string]$script:RemotePanel.EdisyonIstek }
         if (-not $edIstek -and $ComboEdisyon -and $ComboEdisyon.SelectedItem) { $edIstek = [string]$ComboEdisyon.SelectedItem }
         if ([string]::IsNullOrWhiteSpace($edIstek)) { RemoteHataGoster 'remoteHataEdisyon'; return $false }
         $edAd = $edIstek
