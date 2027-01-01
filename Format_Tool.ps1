@@ -3256,7 +3256,8 @@ Add-Type -AssemblyName PresentationFramework
                                 </Border>
                             </Border>
                             <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" TextWrapping="Wrap"
-                                       VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" LineHeight="17"/>
+                                       VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"
+                                       FontWeight="{TemplateBinding FontWeight}" LineHeight="17"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
@@ -3930,10 +3931,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.9">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.10">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.9" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.10" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5067,7 +5068,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.9"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.10"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9304,21 +9305,17 @@ function RemotePanelDiskiGuncelle {
         if ($p.Korunali) { $ek = [string]$m.remoteKorunan }
         elseif ($secili) { $ek = [string]$m.remoteSilinecek }
         $satirTemel = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, [int]$disk.Number, '')
-        $tb = New-Object System.Windows.Controls.TextBlock
-        $tb.Text = $satirTemel + $ek
-        $tb.TextWrapping = [System.Windows.TextWrapping]::Wrap
-        $tb.Tag = $satirTemel
         $cb = New-Object System.Windows.Controls.CheckBox
-        $cb.Content = $tb
+        $cb.Content = $satirTemel + $ek
+        $cb.Uid = $satirTemel
         $cb.Tag = $anahtar
         $cb.Margin = New-Object System.Windows.Thickness(0, 3, 0, 3)
         $cb.FontSize = 11.5
         $cb.Foreground = $script:RenkBolumNormal
-        $tb.Foreground = $script:RenkBolumNormal
+        $cb.FontWeight = [System.Windows.FontWeights]::Normal
         if ($secili) {
             $cb.Foreground = $script:RenkBolumSilinecek
-            $tb.Foreground = $script:RenkBolumSilinecek
-            $tb.FontWeight = [System.Windows.FontWeights]::SemiBold
+            $cb.FontWeight = [System.Windows.FontWeights]::SemiBold
         }
         if ($p.Korunali) {
             $cb.IsEnabled = $false
@@ -9329,14 +9326,10 @@ function RemotePanelDiskiGuncelle {
                 param($s, $e)
                 if ($script:RemotePanel -and $s -and $s.Tag) {
                     $script:RemotePanel.Secilenler[[string]$s.Tag] = $true
-                    $icerik = $s.Content
-                    if ($icerik -is [System.Windows.Controls.TextBlock]) {
-                        $mm = $script:Diller[$script:aktifDil]
-                        $icerik.Text = [string]$icerik.Tag + [string]$mm.remoteSilinecek
-                        $icerik.Foreground = $script:RenkBolumSilinecek
-                        $icerik.FontWeight = [System.Windows.FontWeights]::SemiBold
-                        $s.Foreground = $script:RenkBolumSilinecek
-                    }
+                    $mm = $script:Diller[$script:aktifDil]
+                    $s.Content = [string]$s.Uid + [string]$mm.remoteSilinecek
+                    $s.Foreground = $script:RenkBolumSilinecek
+                    $s.FontWeight = [System.Windows.FontWeights]::SemiBold
                 }
             })
             $cb.Add_Unchecked({
@@ -9344,13 +9337,9 @@ function RemotePanelDiskiGuncelle {
                 if ($script:RemotePanel -and $s -and $s.Tag) {
                     $k = [string]$s.Tag
                     if ($script:RemotePanel.Secilenler.ContainsKey($k)) { [void]$script:RemotePanel.Secilenler.Remove($k) }
-                    $icerik = $s.Content
-                    if ($icerik -is [System.Windows.Controls.TextBlock]) {
-                        $icerik.Text = [string]$icerik.Tag
-                        $icerik.Foreground = $script:RenkBolumNormal
-                        $icerik.FontWeight = [System.Windows.FontWeights]::Normal
-                        $s.Foreground = $script:RenkBolumNormal
-                    }
+                    $s.Content = [string]$s.Uid
+                    $s.Foreground = $script:RenkBolumNormal
+                    $s.FontWeight = [System.Windows.FontWeights]::Normal
                 }
             })
         }
