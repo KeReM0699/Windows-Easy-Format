@@ -30,7 +30,7 @@ Windows Easy Format, Windows ISO'sunu indirip doğrular, sistem diskinde **14 GB
 ## Hızlı başlangıç
 
 ```powershell
-irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/format-araci.ps1 | iex
+irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/Format_Tool.ps1 | iex
 ```
 
 > [!WARNING]
@@ -248,7 +248,7 @@ Eşikler `gereksinimler.json` dosyasından okunur. İndirmeden önce ayrıca `C:
 
 ```text
 Windows-Easy-Format/
-├── format-araci.ps1         WPF arayüzü ve tüm iş mantığı (~7.500 satır)
+├── Format_Tool.ps1           WPF arayüzü ve tüm iş mantığı (~7.500 satır)
 ├── gereksinimler.json       Sürüm bazlı gereksinimler ve kaynak tanımları
 ├── vmd-suruculeri.json      Donanım kimliği → sürücü paketi manifesti
 ├── vmd-driver/              4 Intel RST/VMD ve 2 AMD RAID paketi

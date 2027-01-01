@@ -31,7 +31,7 @@ Windows Easy Format downloads and verifies a Windows ISO, creates a **14 GB NTFS
 ## Quick start
 
 ```powershell
-irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/format-araci.ps1 | iex
+irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/Format_Tool.ps1 | iex
 ```
 
 > [!WARNING]
@@ -249,7 +249,7 @@ Thresholds are read from `gereksinimler.json`. About 25 GB of free space on `C:`
 
 ```text
 Windows-Easy-Format/
-├── format-araci.ps1         WPF interface and all logic (~7,500 lines)
+├── Format_Tool.ps1           WPF interface and all logic (~7,500 lines)
 ├── gereksinimler.json       Per-version requirements and source definitions
 ├── vmd-suruculeri.json      Hardware ID → driver package manifest
 ├── vmd-driver/              4 Intel RST/VMD and 2 AMD RAID packages

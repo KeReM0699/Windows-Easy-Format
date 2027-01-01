@@ -30,7 +30,7 @@ Windows Easy Format descarga y verifica una ISO de Windows, crea en el disco del
 ## Inicio rápido
 
 ```powershell
-irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/format-araci.ps1 | iex
+irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/Format_Tool.ps1 | iex
 ```
 
 > [!WARNING]
@@ -248,7 +248,7 @@ Los umbrales se leen de `gereksinimler.json`. Antes de descargar también se exi
 
 ```text
 Windows-Easy-Format/
-├── format-araci.ps1         Interfaz WPF y toda la lógica (~7500 líneas)
+├── Format_Tool.ps1           Interfaz WPF y toda la lógica (~7500 líneas)
 ├── gereksinimler.json       Requisitos por versión y definición de fuentes
 ├── vmd-suruculeri.json      Manifiesto: ID de hardware → paquete de controladores
 ├── vmd-driver/              4 paquetes Intel RST/VMD y 2 AMD RAID

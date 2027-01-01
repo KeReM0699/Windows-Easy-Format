@@ -30,7 +30,7 @@ Windows Easy Format lädt ein Windows-ISO herunter und prüft es, legt auf der S
 ## Schnellstart
 
 ```powershell
-irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/format-araci.ps1 | iex
+irm https://raw.githubusercontent.com/KeReM0699/Windows-Easy-Format/main/Format_Tool.ps1 | iex
 ```
 
 > [!WARNING]
@@ -248,7 +248,7 @@ Die Werte werden aus `gereksinimler.json` gelesen. Vor dem Download werden auße
 
 ```text
 Windows-Easy-Format/
-├── format-araci.ps1         WPF-Oberfläche und gesamte Logik (~7.500 Zeilen)
+├── Format_Tool.ps1           WPF-Oberfläche und gesamte Logik (~7.500 Zeilen)
 ├── gereksinimler.json       Anforderungen je Version und Quellendefinitionen
 ├── vmd-suruculeri.json      Manifest: Hardware-ID → Treiberpaket
 ├── vmd-driver/              4 Intel-RST/VMD- und 2 AMD-RAID-Pakete
