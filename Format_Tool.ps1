@@ -3640,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.8">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.9">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.8" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.9" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3972,7 +3972,7 @@ Add-Type -AssemblyName PresentationFramework
                             Padding="16,12,16,15" Margin="0,18,0,0">
                         <StackPanel>
                             <TextBlock x:Name="TxtUsbIslemYuzde" Text="%0" FontSize="28" FontWeight="Bold" Foreground="#4ADE80"
-                                       HorizontalAlignment="Right" Margin="0,0,2,5"/>
+                                       HorizontalAlignment="Center" Margin="0,0,0,5"/>
                             <ProgressBar x:Name="PrgUsbIslem" Height="16" Minimum="0" Maximum="100" Value="0" Foreground="#22C55E"/>
                         </StackPanel>
                     </Border>
@@ -4603,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.8"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.9"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
