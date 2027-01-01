@@ -298,10 +298,12 @@ $Diller = @{
         remotePanelAciklama = "Kurulum öncesinde silinecek bölümleri, Windows hedef diskini, edisyonu, dili, klavyeleri ve hesap bilgilerini seçin."
         remoteDiskEtiket = "Diskler ve bölümler"
         remoteWindowsDiskEtiket = "Windows'un kurulacağı hedef disk"
-        remoteDiskBilgi  = "Model: {0} | Seri No: {1} | Boyut: {2} GB | GPT GUID: {3}"
+        remoteDiskBilgi  = "Model: {0} | Seri No: {1} | Boyut: {2} | GPT GUID: {3}"
+        remoteBirimMB    = "MB"
+        remoteBirimGB    = "GB"
         remoteBolumEtiket = "Silinecek bölümleri seçin (işaretli bölümler kurulumdan önce silinir)"
-        remoteBolumSatir = "Disk {4} Bölüm {0} — {1} — {2} — {3} GB{5}"
-        remoteKorunan   = " (korunur)"
+        remoteBolumSatir = "Disk {4} Bölüm {0} — {1} — {2} — {3}{5}"
+        remoteKorunan   = " (Bu birim silinemez)"
         remoteBolumYok   = "Bu diskte bölüm bulunamadı."
         remoteDiskYok    = "Disk bulunamadı."
         remoteEdisyonEtiket = "Windows sürümü (edisyon)"
@@ -341,7 +343,7 @@ $Diller = @{
         remoteHataC      = "Windows'un şu an kurulu olduğu C: bölümü silinecek bölümler arasında seçilmelidir."
         remoteHataBolumKimlik = "Seçilen bölüm kimlikleri değişti. Ayarları yenileyip yeniden seçin."
         remoteHataHedefDisk = "Windows'un kurulacağı hedef disk, Windows'un şu an kurulu olduğu C: sürücüsünün bulunduğu disk olmalıdır."
-        remoteDiskSatir  = "Disk {0} — {1} — {2} GB"
+        remoteDiskSatir  = "Disk {0} — {1} — {2}"
     }
     en = @{
         adminBaslik      = "ADMINISTRATOR PRIVILEGES REQUIRED!"
@@ -632,10 +634,12 @@ $Diller = @{
         remotePanelAciklama = "Choose the partitions to delete before setup, the Windows target disk, edition, language, keyboards and account details."
         remoteDiskEtiket = "Disks and partitions"
         remoteWindowsDiskEtiket = "Target disk where Windows will be installed"
-        remoteDiskBilgi  = "Model: {0} | Serial No: {1} | Size: {2} GB | GPT GUID: {3}"
+        remoteDiskBilgi  = "Model: {0} | Serial No: {1} | Size: {2} | GPT GUID: {3}"
+        remoteBirimMB    = "MB"
+        remoteBirimGB    = "GB"
         remoteBolumEtiket = "Select partitions to delete (checked partitions are deleted before setup)"
-        remoteBolumSatir = "Disk {4} Partition {0} — {1} — {2} — {3} GB{5}"
-        remoteKorunan   = " (protected)"
+        remoteBolumSatir = "Disk {4} Partition {0} — {1} — {2} — {3}{5}"
+        remoteKorunan   = " (This volume cannot be deleted)"
         remoteBolumYok   = "No partitions found on this disk."
         remoteDiskYok    = "No disks found."
         remoteEdisyonEtiket = "Windows edition"
@@ -675,7 +679,7 @@ $Diller = @{
         remoteHataC      = "The C: partition where Windows is currently installed must be selected among the partitions to delete."
         remoteHataBolumKimlik = "The selected partition identities have changed. Refresh the settings and select again."
         remoteHataHedefDisk = "The target disk for Windows must be the disk containing the C: drive where Windows is currently installed."
-        remoteDiskSatir  = "Disk {0} — {1} — {2} GB"
+        remoteDiskSatir  = "Disk {0} — {1} — {2}"
     }
     de = @{
         adminBaslik      = "ADMINISTRATORRECHTE ERFORDERLICH!"
@@ -966,10 +970,12 @@ $Diller = @{
         remotePanelAciklama = "Wählen Sie die vor dem Setup zu löschenden Partitionen, die Windows-Zieldiskette, Edition, Sprache, Tastaturen und Kontodaten."
         remoteDiskEtiket = "Datenträger und Partitionen"
         remoteWindowsDiskEtiket = "Zieldatenträger für Windows"
-        remoteDiskBilgi  = "Modell: {0} | Seriennummer: {1} | Größe: {2} GB | GPT-GUID: {3}"
+        remoteDiskBilgi  = "Modell: {0} | Seriennummer: {1} | Größe: {2} | GPT-GUID: {3}"
+        remoteBirimMB    = "MB"
+        remoteBirimGB    = "GB"
         remoteBolumEtiket = "Zu löschende Partitionen auswählen (markierte Partitionen werden vor dem Setup gelöscht)"
-        remoteBolumSatir = "Datenträger {4} Partition {0} — {1} — {2} — {3} GB{5}"
-        remoteKorunan   = " (geschützt)"
+        remoteBolumSatir = "Datenträger {4} Partition {0} — {1} — {2} — {3}{5}"
+        remoteKorunan   = " (Dieses Volume kann nicht gelöscht werden)"
         remoteBolumYok   = "Auf diesem Datenträger wurden keine Partitionen gefunden."
         remoteDiskYok    = "Keine Datenträger gefunden."
         remoteEdisyonEtiket = "Windows-Edition"
@@ -1009,7 +1015,7 @@ $Diller = @{
         remoteHataC      = "Die Partition C:, auf der Windows derzeit installiert ist, muss unter den zu löschenden Partitionen ausgewählt werden."
         remoteHataBolumKimlik = "Die Kennungen der ausgewählten Partitionen haben sich geändert. Aktualisieren Sie die Einstellungen und wählen Sie erneut aus."
         remoteHataHedefDisk = "Der Ziel-Datenträger für Windows muss der Datenträger sein, auf dem sich das aktuell installierte Laufwerk C: befindet."
-        remoteDiskSatir  = "Datenträger {0} — {1} — {2} GB"
+        remoteDiskSatir  = "Datenträger {0} — {1} — {2}"
     }
     fr = @{
         adminBaslik      = "PRIVILÈGES ADMINISTRATEUR REQUIS !"
@@ -1300,10 +1306,12 @@ $Diller = @{
         remotePanelAciklama = "Choisissez les partitions à supprimer avant l'installation, le disque cible de Windows, l'édition, la langue, les claviers et les informations du compte."
         remoteDiskEtiket = "Disques et partitions"
         remoteWindowsDiskEtiket = "Disque cible où Windows sera installé"
-        remoteDiskBilgi  = "Modèle : {0} | N° de série : {1} | Taille : {2} Go | GUID GPT : {3}"
+        remoteDiskBilgi  = "Modèle : {0} | N° de série : {1} | Taille : {2} | GUID GPT : {3}"
+        remoteBirimMB    = "Mo"
+        remoteBirimGB    = "Go"
         remoteBolumEtiket = "Sélectionnez les partitions à supprimer (les partitions cochées sont supprimées avant l'installation)"
-        remoteBolumSatir = "Disque {4} Partition {0} — {1} — {2} — {3} Go{5}"
-        remoteKorunan   = " (protégée)"
+        remoteBolumSatir = "Disque {4} Partition {0} — {1} — {2} — {3}{5}"
+        remoteKorunan   = " (Ce volume ne peut pas être supprimé)"
         remoteBolumYok   = "Aucune partition trouvée sur ce disque."
         remoteDiskYok    = "Aucun disque trouvé."
         remoteEdisyonEtiket = "Édition de Windows"
@@ -1343,7 +1351,7 @@ $Diller = @{
         remoteHataC      = "La partition C: sur laquelle Windows est actuellement installé doit être sélectionnée parmi les partitions à supprimer."
         remoteHataBolumKimlik = "Les identifiants des partitions sélectionnées ont changé. Actualisez les paramètres et sélectionnez à nouveau."
         remoteHataHedefDisk = "Le disque cible pour Windows doit être le disque contenant le lecteur C: où Windows est actuellement installé."
-        remoteDiskSatir  = "Disque {0} — {1} — {2} Go"
+        remoteDiskSatir  = "Disque {0} — {1} — {2}"
     }
     es = @{
         adminBaslik      = "SE REQUIEREN PRIVILEGIOS DE ADMINISTRADOR!"
@@ -1634,10 +1642,12 @@ $Diller = @{
         remotePanelAciklama = "Elija las particiones que se eliminarán antes de la instalación, el disco de destino de Windows, la edición, el idioma, los teclados y los datos de la cuenta."
         remoteDiskEtiket = "Discos y particiones"
         remoteWindowsDiskEtiket = "Disco de destino donde se instalará Windows"
-        remoteDiskBilgi  = "Modelo: {0} | N.º de serie: {1} | Tamaño: {2} GB | GUID GPT: {3}"
+        remoteDiskBilgi  = "Modelo: {0} | N.º de serie: {1} | Tamaño: {2} | GUID GPT: {3}"
+        remoteBirimMB    = "MB"
+        remoteBirimGB    = "GB"
         remoteBolumEtiket = "Seleccione las particiones que se eliminarán (las marcadas se eliminan antes de la instalación)"
-        remoteBolumSatir = "Disco {4} Partición {0} — {1} — {2} — {3} GB{5}"
-        remoteKorunan   = " (protegida)"
+        remoteBolumSatir = "Disco {4} Partición {0} — {1} — {2} — {3}{5}"
+        remoteKorunan   = " (Este volumen no se puede eliminar)"
         remoteBolumYok   = "No se encontraron particiones en este disco."
         remoteDiskYok    = "No se encontraron discos."
         remoteEdisyonEtiket = "Edición de Windows"
@@ -1677,7 +1687,7 @@ $Diller = @{
         remoteHataC      = "La partición C: donde Windows está instalado actualmente debe seleccionarse entre las particiones que se eliminarán."
         remoteHataBolumKimlik = "Los identificadores de las particiones seleccionadas han cambiado. Actualice la configuración y seleccione de nuevo."
         remoteHataHedefDisk = "El disco de destino para Windows debe ser el disco que contiene la unidad C: donde Windows está instalado actualmente."
-        remoteDiskSatir  = "Disco {0} — {1} — {2} GB"
+        remoteDiskSatir  = "Disco {0} — {1} — {2}"
     }
 }
 
@@ -3915,10 +3925,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.7">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.8">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.7" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.8" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5052,7 +5062,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.7"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.8"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9168,10 +9178,25 @@ function RemoteComboTagSec {
     }
 }
 
+function RemoteBoyutMetni {
+    param([double]$bayt, $m = $null)
+    $kultur = [System.Globalization.CultureInfo]::InvariantCulture
+    if ($bayt -lt 1GB) {
+        $deger = ($bayt / 1MB).ToString('0.00', $kultur)
+        $birim = 'MB'
+        if ($m -is [hashtable] -and $m.ContainsKey('remoteBirimMB') -and $m['remoteBirimMB']) { $birim = [string]$m['remoteBirimMB'] }
+        return "$deger $birim"
+    }
+    $deger = ($bayt / 1GB).ToString('0.00', $kultur)
+    $birim = 'GB'
+    if ($m -is [hashtable] -and $m.ContainsKey('remoteBirimGB') -and $m['remoteBirimGB']) { $birim = [string]$m['remoteBirimGB'] }
+    return "$deger $birim"
+}
+
 function RemotePanelDiskEtiketi {
     param($d, $m)
-    $gb = ([double]$d.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
-    return [string]::Format($m.remoteDiskSatir, [int]$d.Number, [string]$d.FriendlyName, $gb)
+    $boyut = RemoteBoyutMetni ([double]$d.SizeBytes) $m
+    return [string]::Format($m.remoteDiskSatir, [int]$d.Number, [string]$d.FriendlyName, $boyut)
 }
 
 function RemotePanelDiskleriniDoldur {
@@ -9242,12 +9267,12 @@ function RemotePanelDiskiGuncelle {
         return
     }
     if ($TxtRemoteDiskBilgi) {
-        $gb = ([double]$disk.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+        $diskBoyut = RemoteBoyutMetni ([double]$disk.SizeBytes) $m
         $seri = [string]$disk.SerialNumber
         if (-not $seri) { $seri = '-' }
         $guidG = [string]$disk.Guid
         if (-not $guidG) { $guidG = '-' }
-        $TxtRemoteDiskBilgi.Text = [string]::Format($m.remoteDiskBilgi, [string]$disk.FriendlyName, $seri, $gb, $guidG)
+        $TxtRemoteDiskBilgi.Text = [string]::Format($m.remoteDiskBilgi, [string]$disk.FriendlyName, $seri, $diskBoyut, $guidG)
     }
     $bolumler = @($disk.Bolumler)
     if ($bolumler.Count -eq 0) {
@@ -9264,7 +9289,7 @@ function RemotePanelDiskiGuncelle {
         if ($p.Label) { $ad = "$ad ($($p.Label))" }
         $fs = [string]$p.FileSystem
         if (-not $fs) { $fs = '-' }
-        $boyut = ([double]$p.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+        $boyut = RemoteBoyutMetni ([double]$p.Size) $m
         $ek = ''
         if ($p.Korunali) { $ek = [string]$m.remoteKorunan }
         $cb = New-Object System.Windows.Controls.CheckBox
