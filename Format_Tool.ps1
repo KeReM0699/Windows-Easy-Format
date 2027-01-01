@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.5">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.6">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.5" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.6" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.5"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.6"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9822,7 +9822,6 @@ function RemoteFormatXmlOlustur {
             [void]$sb.AppendLine('              <Label>System</Label>')
         } else {
             [void]$sb.AppendLine('              <Format>NTFS</Format>')
-            [void]$sb.AppendLine('              <Label>Windows</Label>')
             [void]$sb.AppendLine('              <Letter>C</Letter>')
         }
         [void]$sb.AppendLine('            </ModifyPartition>')
@@ -10005,7 +10004,7 @@ function RemoteFormatXmlDogrula {
         $harfN = $mn.SelectSingleNode('./*[local-name()="Letter"]')
         if ($pidV -eq $beklenenWinId) {
             if (-not $fmtN -or $fmtN.InnerText.Trim() -ne 'NTFS') { return $false }
-            if (-not $lblN -or $lblN.InnerText.Trim() -ne 'Windows') { return $false }
+            if ($null -ne $lblN) { return $false }
             if (-not $harfN -or $harfN.InnerText.Trim() -ne 'C') { return $false }
             $winModVar = $true
         } elseif ($beklenenEfiId -gt 0 -and $pidV -eq $beklenenEfiId) {
