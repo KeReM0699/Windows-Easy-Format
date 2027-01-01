@@ -288,6 +288,56 @@ $Diller = @{
         tpmSorunBaslik   = "TPM Sorunu"
         sbTpmSorunBaslik = "TPM ve Secure Boot Sorunu"
         sbKapaliMetin    = "Bilgisayarınızın BIOS/UEFI ayarlarında Güvenli Başlangıç (Secure Boot) kapalı görünüyor.`n`nSecure Boot Nedir ?  İşletim sistemi yüklenmeden önce yalnızca dijital imzalı ve güvenilir bileşenlerin başlatılmasını sağlayan bir donanım/UEFI güvenlik özelliğidir. Sistem bütünlüğünü korumak amacıyla etkinleştirilmesi önerilir.`n`nSisteminizde TPM 2.0 bulunmadığı için veya Secure Boot (Güvenli Önyükleme) özelliğinin kapalı olduğu tespit edildiği için bu uyarı görüntülenmektedir. Microsoft tarafından Windows 11 kurulumlarında TPM 2.0 ve UEFI tabanlı Secure Boot desteğinin aktif olması zorunlu kılınmaktadır.`n`nBilgisayarınızda TPM 2.0 bulunmuyorsa veya Secure Boot kapalıyken de Windows 11 kurulumu yapabilmek istiyorsanız; Bunun için programdaki 'TPM / Secure Boot / RAM / CPU gereksinimlerini atla' seçeneğinin işaretlenerek ilerlenmesi gerekmektedir.`n`nBIOS'unuzda Secure Boot kapalıyken Windows 11 kurulumu yapmak istiyorsanız, bu seçenek otomatik olarak işaretlenerek devam edilsin mi?"
+        chkRemoteFormat  = "Uzaktan Format (Remote Format)"
+        tipRemoteFormat  = "Uzaktan Format, tüm kurulum seçeneklerini önceden ayarlayıp bilgisayarı otomatik olarak formatlar. Seçildiğinde diğer kurulum seçenekleri devre dışı kalır; ayrıntılar çark (⚙) düğmesinden ayarlanır."
+        tipRemoteAyar    = "Uzaktan Format ayarlarını aç"
+        remoteNot        = "Uzaktan format için tüm kurulum seçeneklerini çark (⚙) düğmesinden belirleyin."
+        remotePanelBaslik = "Uzaktan Format Ayarları"
+        remotePanelAciklama = "Kurulum öncesinde silinecek bölümleri, Windows hedef diskini, edisyonu, dili, klavyeleri ve hesap bilgilerini seçin."
+        remoteDiskEtiket = "Diskler ve bölümler"
+        remoteWindowsDiskEtiket = "Windows'un kurulacağı hedef disk"
+        remoteDiskBilgi  = "Model: {0} | Seri No: {1} | Boyut: {2} GB | GPT GUID: {3}"
+        remoteBolumEtiket = "Silinecek bölümleri seçin (işaretli bölümler kurulumdan önce silinir)"
+        remoteBolumSatir = "Bölüm {0} — {1} — {2} — {3} GB{4}"
+        remoteKorunan   = " (korunur)"
+        remoteBolumYok   = "Bu diskte bölüm bulunamadı."
+        remoteDiskYok    = "Disk bulunamadı."
+        remoteEdisyonEtiket = "Windows sürümü (edisyon)"
+        remoteDilEtiket  = "Dil"
+        remoteBolgeEtiket = "Bölge"
+        remoteKlavye1Etiket = "Klavye (birincil)"
+        remoteKlavye2Etiket = "Klavye (ikincil)"
+        remoteSaatDilimiEtiket = "Saat dilimi"
+        remoteKullaniciAdiEtiket = "Kullanıcı adı (şifresiz)"
+        remoteBilgisayarAdiEtiket = "Bilgisayar adı"
+        remoteKlavyeYok  = "Yok"
+        remoteBypass     = "TPM / Secure Boot / RAM / CPU gereksinimlerini atla"
+        remoteVmd        = "VMD sürücüsünü ekle"
+        remoteYenile     = "Yenile"
+        remoteTamam      = "Kaydet"
+        remoteIptal      = "İptal"
+        remoteUyari      = "DİKKAT: İşaretlediğiniz bölümler kurulum başlamadan önce silinecek ve Windows seçilen diske sıfırdan kurulacak. Bu işlem geri alınamaz. EFI, MSR, kurtarma ve FormatTool bölümleri korunur. Yalnızca UEFI + GPT diskler ve Windows 10/11/Server desteklenir."
+        remoteOzet       = "Uzaktan Format hazır: Disk {0} · {1} · Kullanıcı: {2} · Bilgisayar: {3}"
+        remoteEksik      = "Uzaktan Format ayarları tamamlanmadı. Çark (⚙) düğmesinden tüm seçenekleri doldurun."
+        btnRemoteBaslat  = "Uzaktan Formatı Başlat"
+        remoteHataBaslik = "Uzaktan Format"
+        remoteHataAyar   = "Uzaktan Format ayarları eksik veya geçersiz."
+        remoteHataUefi   = "Uzaktan Format yalnızca UEFI başlangıçlı sistemlerde desteklenir."
+        remoteHataAile   = "Uzaktan Format yalnızca Windows 10, Windows 11 ve Windows Server için desteklenir."
+        remoteHataGpt    = "Hedef disk GPT biçiminde olmalıdır."
+        remoteHataDisk   = "Seçilen disk kimliği değişti. Ayarları yenileyip yeniden seçin."
+        remoteHataBolum  = "Silinecek en az bir bölüm seçin ve hedef diskte bir bölüm işaretleyin."
+        remoteHataKorumali = "Korumalı bir bölüm seçildi; EFI, MSR, kurtarma ve FormatTool bölümleri silinemez."
+        remoteHataEdisyon = "Seçilen edisyon ISO içinde bulunamadı. Edisyonu yeniden seçin."
+        remoteHataKullanici = "Geçerli bir kullanıcı adı girin (en fazla 20 karakter, ayrılmış adlar kullanılamaz)."
+        remoteHataBilgisayar = "Geçerli bir bilgisayar adı girin (1-15 karakter; harf, rakam ve tire)."
+        remoteHataIso    = "ISO dosyası bulunamadı veya edisyon listesi okunamadı."
+        remoteHataEfi    = "Hedef diskte korunacak EFI ve MSR bölümleri bulunmalıdır."
+        remoteHataAlan   = "Windows kurulumu için hedef diskte en az 20 GB boş alan oluşturacak bölüm seçmelisiniz."
+        remoteHataC      = "Windows'un şu an kurulu olduğu C: bölümü silinecek bölümler arasında seçilmelidir."
+        remoteHataBolumKimlik = "Seçilen bölüm kimlikleri değişti. Ayarları yenileyip yeniden seçin."
+        remoteHataHedefDisk = "Windows'un kurulacağı hedef disk, Windows'un şu an kurulu olduğu C: sürücüsünün bulunduğu disk olmalıdır."
+        remoteDiskSatir  = "Disk {0} — {1} — {2} GB"
     }
     en = @{
         adminBaslik      = "ADMINISTRATOR PRIVILEGES REQUIRED!"
@@ -570,6 +620,56 @@ $Diller = @{
         tpmSorunBaslik   = "TPM Issue"
         sbTpmSorunBaslik = "TPM and Secure Boot Issue"
         sbKapaliMetin    = "Secure Boot appears to be off in your BIOS/UEFI settings.`n`nWhat is Secure Boot? It is a hardware/UEFI security feature that allows only digitally signed and trusted components to start before the operating system loads. It is recommended to enable it to protect system integrity.`n`nThis warning is shown because TPM 2.0 was not found on your system or Secure Boot is off. Microsoft requires TPM 2.0 and UEFI-based Secure Boot support to be active for Windows 11 installations.`n`nIf your computer does not have TPM 2.0 or you want to install Windows 11 with Secure Boot off; for this, the 'Bypass TPM / Secure Boot / RAM / CPU requirements' option in the program must be checked to proceed.`n`nIf you want to install Windows 11 with Secure Boot off in your BIOS, should this option be checked automatically and continue?"
+        chkRemoteFormat  = "Remote Format"
+        tipRemoteFormat  = "Remote Format configures all setup options in advance and formats the computer automatically. When selected, the other setup options are disabled; details are configured from the gear (⚙) button."
+        tipRemoteAyar    = "Open Remote Format settings"
+        remoteNot        = "Configure all Remote Format setup options from the gear (⚙) button."
+        remotePanelBaslik = "Remote Format Settings"
+        remotePanelAciklama = "Choose the partitions to delete before setup, the Windows target disk, edition, language, keyboards and account details."
+        remoteDiskEtiket = "Disks and partitions"
+        remoteWindowsDiskEtiket = "Target disk where Windows will be installed"
+        remoteDiskBilgi  = "Model: {0} | Serial No: {1} | Size: {2} GB | GPT GUID: {3}"
+        remoteBolumEtiket = "Select partitions to delete (checked partitions are deleted before setup)"
+        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} GB{4}"
+        remoteKorunan   = " (protected)"
+        remoteBolumYok   = "No partitions found on this disk."
+        remoteDiskYok    = "No disks found."
+        remoteEdisyonEtiket = "Windows edition"
+        remoteDilEtiket  = "Language"
+        remoteBolgeEtiket = "Region"
+        remoteKlavye1Etiket = "Keyboard (primary)"
+        remoteKlavye2Etiket = "Keyboard (secondary)"
+        remoteSaatDilimiEtiket = "Time zone"
+        remoteKullaniciAdiEtiket = "Username (no password)"
+        remoteBilgisayarAdiEtiket = "Computer name"
+        remoteKlavyeYok  = "None"
+        remoteBypass     = "Bypass TPM / Secure Boot / RAM / CPU requirements"
+        remoteVmd        = "Include VMD driver"
+        remoteYenile     = "Refresh"
+        remoteTamam      = "Save"
+        remoteIptal      = "Cancel"
+        remoteUyari      = "WARNING: The partitions you check will be deleted before setup and Windows will be installed from scratch on the selected disk. This cannot be undone. EFI, MSR, recovery and FormatTool partitions are protected. Only UEFI + GPT disks and Windows 10/11/Server are supported."
+        remoteOzet       = "Remote Format ready: Disk {0} · {1} · User: {2} · Computer: {3}"
+        remoteEksik      = "Remote Format settings are incomplete. Fill in all options from the gear (⚙) button."
+        btnRemoteBaslat  = "Start Remote Format"
+        remoteHataBaslik = "Remote Format"
+        remoteHataAyar   = "Remote Format settings are missing or invalid."
+        remoteHataUefi   = "Remote Format is supported only on UEFI boot systems."
+        remoteHataAile   = "Remote Format is supported only for Windows 10, Windows 11 and Windows Server."
+        remoteHataGpt    = "The target disk must be GPT."
+        remoteHataDisk   = "The selected disk identity changed. Refresh the settings and select again."
+        remoteHataBolum  = "Select at least one partition to delete, including a partition on the target disk."
+        remoteHataKorumali = "A protected partition was selected; EFI, MSR, recovery and FormatTool partitions cannot be deleted."
+        remoteHataEdisyon = "The selected edition was not found in the ISO. Select the edition again."
+        remoteHataKullanici = "Enter a valid username (up to 20 characters, reserved names are not allowed)."
+        remoteHataBilgisayar = "Enter a valid computer name (1-15 characters; letters, digits and hyphens)."
+        remoteHataIso    = "ISO file not found or the edition list could not be read."
+        remoteHataEfi    = "The target disk must contain EFI and MSR partitions that can be preserved."
+        remoteHataAlan   = "Select partitions that free at least 20 GB on the target disk for Windows setup."
+        remoteHataC      = "The C: partition where Windows is currently installed must be selected among the partitions to delete."
+        remoteHataBolumKimlik = "The selected partition identities have changed. Refresh the settings and select again."
+        remoteHataHedefDisk = "The target disk for Windows must be the disk containing the C: drive where Windows is currently installed."
+        remoteDiskSatir  = "Disk {0} — {1} — {2} GB"
     }
     de = @{
         adminBaslik      = "ADMINISTRATORRECHTE ERFORDERLICH!"
@@ -852,6 +952,56 @@ $Diller = @{
         tpmSorunBaslik   = "TPM-Problem"
         sbTpmSorunBaslik = "TPM- und Secure-Boot-Problem"
         sbKapaliMetin    = "Secure Boot scheint in den BIOS/UEFI-Einstellungen deaktiviert zu sein.`n`nWas ist Secure Boot? Es ist eine Hardware-/UEFI-Sicherheitsfunktion, die vor dem Laden des Betriebssystems nur digital signierte und vertrauenswürdige Komponenten starten lässt. Zur Wahrung der Systemintegrität wird empfohlen, sie zu aktivieren.`n`nDiese Warnung wird angezeigt, weil TPM 2.0 auf Ihrem System nicht gefunden wurde oder Secure Boot deaktiviert ist. Microsoft verlangt für Windows 11-Installationen, dass TPM 2.0 und UEFI-basiertes Secure Boot aktiv sind.`n`nWenn Ihr Computer kein TPM 2.0 hat oder Sie Windows 11 mit deaktiviertem Secure Boot installieren möchten; dafür muss im Programm die Option 'TPM-/Secure-Boot-/RAM-/CPU-Anforderungen überspringen' aktiviert werden.`n`nWenn Sie im BIOS Windows 11 mit deaktiviertem Secure Boot installieren möchten, soll diese Option automatisch aktiviert und fortgefahren werden?"
+        chkRemoteFormat  = "Remote Format"
+        tipRemoteFormat  = "Remote Format konfiguriert alle Setup-Optionen im Voraus und formatiert den Computer automatisch. Bei Auswahl werden die anderen Setup-Optionen deaktiviert; Details werden über die Zahnrad-Schaltfläche (⚙) eingestellt."
+        tipRemoteAyar    = "Remote-Format-Einstellungen öffnen"
+        remoteNot        = "Konfigurieren Sie alle Remote-Format-Optionen über die Zahnrad-Schaltfläche (⚙)."
+        remotePanelBaslik = "Remote Format Einstellungen"
+        remotePanelAciklama = "Wählen Sie die vor dem Setup zu löschenden Partitionen, die Windows-Zieldiskette, Edition, Sprache, Tastaturen und Kontodaten."
+        remoteDiskEtiket = "Datenträger und Partitionen"
+        remoteWindowsDiskEtiket = "Zieldatenträger für Windows"
+        remoteDiskBilgi  = "Modell: {0} | Seriennummer: {1} | Größe: {2} GB | GPT-GUID: {3}"
+        remoteBolumEtiket = "Zu löschende Partitionen auswählen (markierte Partitionen werden vor dem Setup gelöscht)"
+        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} GB{4}"
+        remoteKorunan   = " (geschützt)"
+        remoteBolumYok   = "Auf diesem Datenträger wurden keine Partitionen gefunden."
+        remoteDiskYok    = "Keine Datenträger gefunden."
+        remoteEdisyonEtiket = "Windows-Edition"
+        remoteDilEtiket  = "Sprache"
+        remoteBolgeEtiket = "Region"
+        remoteKlavye1Etiket = "Tastatur (primär)"
+        remoteKlavye2Etiket = "Tastatur (sekundär)"
+        remoteSaatDilimiEtiket = "Zeitzone"
+        remoteKullaniciAdiEtiket = "Benutzername (ohne Passwort)"
+        remoteBilgisayarAdiEtiket = "Computername"
+        remoteKlavyeYok  = "Keine"
+        remoteBypass     = "TPM- / Secure-Boot- / RAM- / CPU-Anforderungen überspringen"
+        remoteVmd        = "VMD-Treiber hinzufügen"
+        remoteYenile     = "Aktualisieren"
+        remoteTamam      = "Speichern"
+        remoteIptal      = "Abbrechen"
+        remoteUyari      = "ACHTUNG: Die markierten Partitionen werden vor dem Setup gelöscht und Windows wird neu auf dem gewählten Datenträger installiert. Dies kann nicht rückgängig gemacht werden. EFI-, MSR-, Wiederherstellungs- und FormatTool-Partitionen sind geschützt. Nur UEFI + GPT-Datenträger und Windows 10/11/Server werden unterstützt."
+        remoteOzet       = "Remote Format bereit: Datenträger {0} · {1} · Benutzer: {2} · Computer: {3}"
+        remoteEksik      = "Remote-Format-Einstellungen sind unvollständig. Füllen Sie alle Optionen über die Zahnrad-Schaltfläche (⚙) aus."
+        btnRemoteBaslat  = "Remote Format starten"
+        remoteHataBaslik = "Remote Format"
+        remoteHataAyar   = "Remote-Format-Einstellungen fehlen oder sind ungültig."
+        remoteHataUefi   = "Remote Format wird nur auf UEFI-Bootsystemen unterstützt."
+        remoteHataAile   = "Remote Format wird nur für Windows 10, Windows 11 und Windows Server unterstützt."
+        remoteHataGpt    = "Der Zieldatenträger muss GPT sein."
+        remoteHataDisk   = "Die Identität des gewählten Datenträgers hat sich geändert. Aktualisieren Sie die Einstellungen und wählen Sie erneut."
+        remoteHataBolum  = "Wählen Sie mindestens eine zu löschende Partition, darunter eine auf dem Zieldatenträger."
+        remoteHataKorumali = "Eine geschützte Partition wurde gewählt; EFI-, MSR-, Wiederherstellungs- und FormatTool-Partitionen können nicht gelöscht werden."
+        remoteHataEdisyon = "Die gewählte Edition wurde im ISO nicht gefunden. Wählen Sie die Edition erneut."
+        remoteHataKullanici = "Geben Sie einen gültigen Benutzernamen ein (max. 20 Zeichen, reservierte Namen sind nicht erlaubt)."
+        remoteHataBilgisayar = "Geben Sie einen gültigen Computernamen ein (1-15 Zeichen; Buchstaben, Ziffern und Bindestriche)."
+        remoteHataIso    = "ISO-Datei nicht gefunden oder Editionsliste konnte nicht gelesen werden."
+        remoteHataEfi    = "Der Zieldatenträger muss geschützte EFI- und MSR-Partitionen enthalten."
+        remoteHataAlan   = "Wählen Sie Partitionen, die mindestens 20 GB auf dem Zieldatenträger für die Windows-Installation freigeben."
+        remoteHataC      = "Die Partition C:, auf der Windows derzeit installiert ist, muss unter den zu löschenden Partitionen ausgewählt werden."
+        remoteHataBolumKimlik = "Die Kennungen der ausgewählten Partitionen haben sich geändert. Aktualisieren Sie die Einstellungen und wählen Sie erneut aus."
+        remoteHataHedefDisk = "Der Ziel-Datenträger für Windows muss der Datenträger sein, auf dem sich das aktuell installierte Laufwerk C: befindet."
+        remoteDiskSatir  = "Datenträger {0} — {1} — {2} GB"
     }
     fr = @{
         adminBaslik      = "PRIVILÈGES ADMINISTRATEUR REQUIS !"
@@ -1134,6 +1284,56 @@ $Diller = @{
         tpmSorunBaslik   = "Problème TPM"
         sbTpmSorunBaslik = "Problème TPM et Secure Boot"
         sbKapaliMetin    = "Le démarrage sécurisé (Secure Boot) semble désactivé dans les paramètres BIOS/UEFI.`n`nQu'est-ce que Secure Boot ? C'est une fonctionnalité de sécurité matérielle/UEFI qui permet le démarrage uniquement des composants signés numériquement et fiables avant le chargement du système d'exploitation. Il est recommandé de l'activer pour protéger l'intégrité du système.`n`nCet avertissement s'affiche parce que le TPM 2.0 n'a pas été trouvé sur votre système ou que Secure Boot est désactivé. Microsoft exige que le TPM 2.0 et le Secure Boot basé sur UEFI soient actifs pour les installations de Windows 11.`n`nSi votre ordinateur ne dispose pas de TPM 2.0 ou si vous souhaitez installer Windows 11 avec Secure Boot désactivé ; pour cela, l'option « Ignorer les exigences TPM / Secure Boot / RAM / CPU » du programme doit être cochée pour continuer.`n`nSi vous souhaitez installer Windows 11 avec Secure Boot désactivé dans votre BIOS, cette option doit-elle être cochée automatiquement et continuer ?"
+        chkRemoteFormat  = "Remote Format"
+        tipRemoteFormat  = "Remote Format configure toutes les options d'installation à l'avance et formate l'ordinateur automatiquement. Une fois sélectionné, les autres options d'installation sont désactivées ; les détails se règlent via le bouton engrenage (⚙)."
+        tipRemoteAyar    = "Ouvrir les paramètres Remote Format"
+        remoteNot        = "Configurez toutes les options Remote Format via le bouton engrenage (⚙)."
+        remotePanelBaslik = "Paramètres Remote Format"
+        remotePanelAciklama = "Choisissez les partitions à supprimer avant l'installation, le disque cible de Windows, l'édition, la langue, les claviers et les informations du compte."
+        remoteDiskEtiket = "Disques et partitions"
+        remoteWindowsDiskEtiket = "Disque cible où Windows sera installé"
+        remoteDiskBilgi  = "Modèle : {0} | N° de série : {1} | Taille : {2} Go | GUID GPT : {3}"
+        remoteBolumEtiket = "Sélectionnez les partitions à supprimer (les partitions cochées sont supprimées avant l'installation)"
+        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} Go{4}"
+        remoteKorunan   = " (protégée)"
+        remoteBolumYok   = "Aucune partition trouvée sur ce disque."
+        remoteDiskYok    = "Aucun disque trouvé."
+        remoteEdisyonEtiket = "Édition de Windows"
+        remoteDilEtiket  = "Langue"
+        remoteBolgeEtiket = "Région"
+        remoteKlavye1Etiket = "Clavier (principal)"
+        remoteKlavye2Etiket = "Clavier (secondaire)"
+        remoteSaatDilimiEtiket = "Fuseau horaire"
+        remoteKullaniciAdiEtiket = "Nom d'utilisateur (sans mot de passe)"
+        remoteBilgisayarAdiEtiket = "Nom de l'ordinateur"
+        remoteKlavyeYok  = "Aucun"
+        remoteBypass     = "Ignorer les exigences TPM / Secure Boot / RAM / CPU"
+        remoteVmd        = "Inclure le pilote VMD"
+        remoteYenile     = "Actualiser"
+        remoteTamam      = "Enregistrer"
+        remoteIptal      = "Annuler"
+        remoteUyari      = "ATTENTION : les partitions cochées seront supprimées avant l'installation et Windows sera réinstallé sur le disque sélectionné. Cette action est irréversible. Les partitions EFI, MSR, de récupération et FormatTool sont protégées. Seuls les disques UEFI + GPT et Windows 10/11/Server sont pris en charge."
+        remoteOzet       = "Remote Format prêt : Disque {0} · {1} · Utilisateur : {2} · Ordinateur : {3}"
+        remoteEksik      = "Les paramètres Remote Format sont incomplets. Remplissez toutes les options via le bouton engrenage (⚙)."
+        btnRemoteBaslat  = "Démarrer Remote Format"
+        remoteHataBaslik = "Remote Format"
+        remoteHataAyar   = "Les paramètres Remote Format sont manquants ou invalides."
+        remoteHataUefi   = "Remote Format est pris en charge uniquement sur les systèmes à démarrage UEFI."
+        remoteHataAile   = "Remote Format est pris en charge uniquement pour Windows 10, Windows 11 et Windows Server."
+        remoteHataGpt    = "Le disque cible doit être en GPT."
+        remoteHataDisk   = "L'identité du disque sélectionné a changé. Actualisez les paramètres et sélectionnez à nouveau."
+        remoteHataBolum  = "Sélectionnez au moins une partition à supprimer, dont une sur le disque cible."
+        remoteHataKorumali = "Une partition protégée a été sélectionnée ; les partitions EFI, MSR, de récupération et FormatTool ne peuvent pas être supprimées."
+        remoteHataEdisyon = "L'édition sélectionnée est introuvable dans l'ISO. Sélectionnez à nouveau l'édition."
+        remoteHataKullanici = "Saisissez un nom d'utilisateur valide (20 caractères max., noms réservés interdits)."
+        remoteHataBilgisayar = "Saisissez un nom d'ordinateur valide (1-15 caractères ; lettres, chiffres et tirets)."
+        remoteHataIso    = "Fichier ISO introuvable ou liste des éditions illisible."
+        remoteHataEfi    = "Le disque cible doit contenir des partitions EFI et MSR à préserver."
+        remoteHataAlan   = "Sélectionnez des partitions libérant au moins 20 Go sur le disque cible pour l'installation de Windows."
+        remoteHataC      = "La partition C: sur laquelle Windows est actuellement installé doit être sélectionnée parmi les partitions à supprimer."
+        remoteHataBolumKimlik = "Les identifiants des partitions sélectionnées ont changé. Actualisez les paramètres et sélectionnez à nouveau."
+        remoteHataHedefDisk = "Le disque cible pour Windows doit être le disque contenant le lecteur C: où Windows est actuellement installé."
+        remoteDiskSatir  = "Disque {0} — {1} — {2} Go"
     }
     es = @{
         adminBaslik      = "SE REQUIEREN PRIVILEGIOS DE ADMINISTRADOR!"
@@ -1416,6 +1616,56 @@ $Diller = @{
         tpmSorunBaslik   = "Problema TPM"
         sbTpmSorunBaslik = "Problema TPM y Secure Boot"
         sbKapaliMetin    = "El arranque seguro (Secure Boot) parece estar desactivado en los ajustes BIOS/UEFI.`n`n¿Qué es Secure Boot? Es una función de seguridad de hardware/UEFI que permite iniciar solo componentes firmados digitalmente y de confianza antes de cargar el sistema operativo. Se recomienda activarla para proteger la integridad del sistema.`n`nEsta advertencia se muestra porque no se encontró TPM 2.0 en su sistema o Secure Boot está desactivado. Microsoft exige que TPM 2.0 y el Secure Boot basado en UEFI estén activos para las instalaciones de Windows 11.`n`nSi su equipo no tiene TPM 2.0 o desea instalar Windows 11 con Secure Boot desactivado; para ello, la opción «Omitir requisitos de TPM / Secure Boot / RAM / CPU» del programa debe marcarse para continuar.`n`nSi desea instalar Windows 11 con Secure Boot desactivado en su BIOS, ¿debe marcarse esta opción automáticamente y continuar?"
+        chkRemoteFormat  = "Remote Format"
+        tipRemoteFormat  = "Remote Format configura todas las opciones de instalación de antemano y formatea el equipo automáticamente. Al seleccionarlo, las demás opciones de instalación se desactivan; los detalles se configuran con el botón de engranaje (⚙)."
+        tipRemoteAyar    = "Abrir la configuración de Remote Format"
+        remoteNot        = "Configure todas las opciones de Remote Format con el botón de engranaje (⚙)."
+        remotePanelBaslik = "Configuración de Remote Format"
+        remotePanelAciklama = "Elija las particiones que se eliminarán antes de la instalación, el disco de destino de Windows, la edición, el idioma, los teclados y los datos de la cuenta."
+        remoteDiskEtiket = "Discos y particiones"
+        remoteWindowsDiskEtiket = "Disco de destino donde se instalará Windows"
+        remoteDiskBilgi  = "Modelo: {0} | N.º de serie: {1} | Tamaño: {2} GB | GUID GPT: {3}"
+        remoteBolumEtiket = "Seleccione las particiones que se eliminarán (las marcadas se eliminan antes de la instalación)"
+        remoteBolumSatir = "Partición {0} — {1} — {2} — {3} GB{4}"
+        remoteKorunan   = " (protegida)"
+        remoteBolumYok   = "No se encontraron particiones en este disco."
+        remoteDiskYok    = "No se encontraron discos."
+        remoteEdisyonEtiket = "Edición de Windows"
+        remoteDilEtiket  = "Idioma"
+        remoteBolgeEtiket = "Región"
+        remoteKlavye1Etiket = "Teclado (principal)"
+        remoteKlavye2Etiket = "Teclado (secundario)"
+        remoteSaatDilimiEtiket = "Zona horaria"
+        remoteKullaniciAdiEtiket = "Nombre de usuario (sin contraseña)"
+        remoteBilgisayarAdiEtiket = "Nombre del equipo"
+        remoteKlavyeYok  = "Ninguno"
+        remoteBypass     = "Omitir requisitos de TPM / Secure Boot / RAM / CPU"
+        remoteVmd        = "Incluir controlador VMD"
+        remoteYenile     = "Actualizar"
+        remoteTamam      = "Guardar"
+        remoteIptal      = "Cancelar"
+        remoteUyari      = "AVISO: Las particiones marcadas se eliminarán antes de la instalación y Windows se instalará desde cero en el disco seleccionado. Esto no se puede deshacer. Las particiones EFI, MSR, de recuperación y FormatTool están protegidas. Solo se admiten discos UEFI + GPT y Windows 10/11/Server."
+        remoteOzet       = "Remote Format listo: Disco {0} · {1} · Usuario: {2} · Equipo: {3}"
+        remoteEksik      = "La configuración de Remote Format está incompleta. Rellene todas las opciones desde el botón de engranaje (⚙)."
+        btnRemoteBaslat  = "Iniciar Remote Format"
+        remoteHataBaslik = "Remote Format"
+        remoteHataAyar   = "La configuración de Remote Format falta o no es válida."
+        remoteHataUefi   = "Remote Format solo se admite en sistemas con arranque UEFI."
+        remoteHataAile   = "Remote Format solo se admite para Windows 10, Windows 11 y Windows Server."
+        remoteHataGpt    = "El disco de destino debe ser GPT."
+        remoteHataDisk   = "La identidad del disco seleccionado cambió. Actualice la configuración y vuelva a seleccionarlo."
+        remoteHataBolum  = "Seleccione al menos una partición para eliminar, incluida una del disco de destino."
+        remoteHataKorumali = "Se seleccionó una partición protegida; las particiones EFI, MSR, de recuperación y FormatTool no se pueden eliminar."
+        remoteHataEdisyon = "La edición seleccionada no se encontró en la ISO. Vuelva a seleccionar la edición."
+        remoteHataKullanici = "Introduzca un nombre de usuario válido (máx. 20 caracteres; no se permiten nombres reservados)."
+        remoteHataBilgisayar = "Introduzca un nombre de equipo válido (1-15 caracteres; letras, dígitos y guiones)."
+        remoteHataIso    = "No se encontró el archivo ISO o no se pudo leer la lista de ediciones."
+        remoteHataEfi    = "El disco de destino debe contener particiones EFI y MSR que se puedan conservar."
+        remoteHataAlan   = "Seleccione particiones que liberen al menos 20 GB en el disco de destino para la instalación de Windows."
+        remoteHataC      = "La partición C: donde Windows está instalado actualmente debe seleccionarse entre las particiones que se eliminarán."
+        remoteHataBolumKimlik = "Los identificadores de las particiones seleccionadas han cambiado. Actualice la configuración y seleccione de nuevo."
+        remoteHataHedefDisk = "El disco de destino para Windows debe ser el disco que contiene la unidad C: donde Windows está instalado actualmente."
+        remoteDiskSatir  = "Disco {0} — {1} — {2} GB"
     }
 }
 
@@ -3394,6 +3644,19 @@ Add-Type -AssemblyName PresentationFramework
                                              ToolTipService.ShowOnDisabled="True"/>
                                 </Grid>
                                 <CheckBox x:Name="ChkVmd" Margin="0,4,0,4"/>
+
+                                <Border Height="1" Background="#1E2C47" Margin="0,9,0,6"/>
+                                <Grid Margin="0,2,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="ChkRemoteFormat" VerticalAlignment="Center"/>
+                                    <Button x:Name="BtnRemoteAyar" Grid.Column="1" Style="{StaticResource PillKoyu}" Width="34" Height="28"
+                                            Margin="8,0,0,0" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                            IsEnabled="False" ToolTipService.ShowOnDisabled="True"/>
+                                </Grid>
+                                <TextBlock x:Name="TxtRemoteNot" Text="" FontSize="11" Foreground="#7C8DA8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -3640,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.9">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.0">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.9" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.0" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4032,6 +4295,145 @@ Add-Type -AssemblyName PresentationFramework
             </Border>
         </Grid>
 
+        <!-- ===== Uzaktan Format ayar overlay ===== -->
+        <Grid x:Name="PnlRemoteAyar" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="118">
+            <Border Background="{StaticResource KartArka}" BorderBrush="#818CF8" BorderThickness="1.5" CornerRadius="18"
+                    Padding="28,22,28,20" MaxWidth="760" MaxHeight="760" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="46" Height="46" CornerRadius="23" Background="#1E2A44" VerticalAlignment="Top" Margin="0,0,14,0">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#818CF8"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtRemotePanelBaslik" Text="" FontSize="19" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="TxtRemotePanelAciklama" Text="" FontSize="12.5" Foreground="#B9C7DB"
+                                       TextWrapping="Wrap" LineHeight="18"/>
+                        </StackPanel>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Padding="0,0,10,0" Focusable="False">
+                        <StackPanel>
+                            <TextBlock x:Name="LblRemoteDisk" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="ComboRemoteDisk" Grid.Column="0" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                <Button x:Name="BtnRemoteYenile" Grid.Column="1" Style="{StaticResource PillKoyu}" Width="100" Height="38" Margin="8,0,0,0" FontSize="12"/>
+                            </Grid>
+                            <TextBlock x:Name="TxtRemoteDiskBilgi" Text="" FontSize="11" Foreground="#93A7C4" TextWrapping="Wrap"
+                                       Margin="2,0,0,10" LineHeight="16"/>
+
+                            <Border Style="{StaticResource IcKart}" Padding="14,11,14,11" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblRemoteBolumler" Text="" FontSize="12" FontWeight="SemiBold" Foreground="#9FB0C9" Margin="0,0,0,8"/>
+                                    <StackPanel x:Name="PanelRemoteDiskler"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock x:Name="LblRemoteWindowsDisk" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                            <ComboBox x:Name="ComboRemoteWindowsDisk" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5" Margin="0,0,0,12"/>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock x:Name="LblRemoteEdisyon" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteEdisyon" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock x:Name="LblRemoteDil" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteDil" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock x:Name="LblRemoteBolge" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteBolge" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock x:Name="LblRemoteKlavye1" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteKlavye1" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock x:Name="LblRemoteKlavye2" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteKlavye2" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock x:Name="LblRemoteSaatDilimi" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <ComboBox x:Name="ComboRemoteSaatDilimi" Style="{StaticResource ListeKutusu}" Height="38" FontSize="12.5"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock x:Name="LblRemoteKullaniciAdi" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <TextBox x:Name="TxtRemoteKullaniciAdi" Height="34" Padding="10,0,10,0" FontSize="12.5" MaxLength="20"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock x:Name="LblRemoteBilgisayarAdi" Text="" Style="{StaticResource Etiket}" FontWeight="SemiBold" Margin="2,0,0,6"/>
+                                    <TextBox x:Name="TxtRemoteBilgisayarAdi" Height="34" Padding="10,0,10,0" FontSize="12.5" MaxLength="15"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Margin="2,0,0,10">
+                                <CheckBox x:Name="ChkRemoteBypass" Margin="0,3,0,3"/>
+                                <CheckBox x:Name="ChkRemoteVmd" Margin="0,3,0,3"/>
+                            </StackPanel>
+
+                            <Border Background="#1C160B" BorderBrush="#6B4E14" BorderThickness="1" CornerRadius="12" Padding="14,11,14,11" Margin="0,0,0,4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FBBF24" VerticalAlignment="Top" Margin="0,1,10,0"/>
+                                    <TextBlock x:Name="TxtRemoteUyari" Grid.Column="1" Text="" FontSize="12" Foreground="#FDE68A" TextWrapping="Wrap" LineHeight="18"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                        <Button x:Name="BtnRemoteIptal" Style="{StaticResource PillKoyu}" Width="130" Height="44" FontSize="12.5" Margin="0,0,10,0"/>
+                        <Button x:Name="BtnRemoteTamam" Style="{StaticResource PillBirincil}" Width="180" Height="44" FontSize="12.5"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
         <Grid x:Name="PnlGenelMesaj" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="120">
             <Border Background="{StaticResource KartArka}" BorderBrush="#60A5FA" BorderThickness="1.5" CornerRadius="18"
                     Padding="34,28" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -4209,6 +4611,41 @@ $ChkYerelHesap= $window.FindName("ChkYerelHesap")
 $ChkHesapOlustur = $window.FindName("ChkHesapOlustur")
 $TxtKullaniciAdi = $window.FindName("TxtKullaniciAdi")
 $ChkVmd       = $window.FindName("ChkVmd")
+$ChkRemoteFormat = $window.FindName("ChkRemoteFormat")
+$BtnRemoteAyar = $window.FindName("BtnRemoteAyar")
+$TxtRemoteNot = $window.FindName("TxtRemoteNot")
+$PnlRemoteAyar = $window.FindName("PnlRemoteAyar")
+$TxtRemotePanelBaslik = $window.FindName("TxtRemotePanelBaslik")
+$TxtRemotePanelAciklama = $window.FindName("TxtRemotePanelAciklama")
+$LblRemoteDisk = $window.FindName("LblRemoteDisk")
+$ComboRemoteDisk = $window.FindName("ComboRemoteDisk")
+$BtnRemoteYenile = $window.FindName("BtnRemoteYenile")
+$TxtRemoteDiskBilgi = $window.FindName("TxtRemoteDiskBilgi")
+$LblRemoteBolumler = $window.FindName("LblRemoteBolumler")
+$PanelRemoteDiskler = $window.FindName("PanelRemoteDiskler")
+$LblRemoteWindowsDisk = $window.FindName("LblRemoteWindowsDisk")
+$ComboRemoteWindowsDisk = $window.FindName("ComboRemoteWindowsDisk")
+$LblRemoteEdisyon = $window.FindName("LblRemoteEdisyon")
+$ComboRemoteEdisyon = $window.FindName("ComboRemoteEdisyon")
+$LblRemoteDil = $window.FindName("LblRemoteDil")
+$ComboRemoteDil = $window.FindName("ComboRemoteDil")
+$LblRemoteBolge = $window.FindName("LblRemoteBolge")
+$ComboRemoteBolge = $window.FindName("ComboRemoteBolge")
+$LblRemoteKlavye1 = $window.FindName("LblRemoteKlavye1")
+$ComboRemoteKlavye1 = $window.FindName("ComboRemoteKlavye1")
+$LblRemoteKlavye2 = $window.FindName("LblRemoteKlavye2")
+$ComboRemoteKlavye2 = $window.FindName("ComboRemoteKlavye2")
+$LblRemoteSaatDilimi = $window.FindName("LblRemoteSaatDilimi")
+$ComboRemoteSaatDilimi = $window.FindName("ComboRemoteSaatDilimi")
+$LblRemoteKullaniciAdi = $window.FindName("LblRemoteKullaniciAdi")
+$TxtRemoteKullaniciAdi = $window.FindName("TxtRemoteKullaniciAdi")
+$LblRemoteBilgisayarAdi = $window.FindName("LblRemoteBilgisayarAdi")
+$TxtRemoteBilgisayarAdi = $window.FindName("TxtRemoteBilgisayarAdi")
+$ChkRemoteBypass = $window.FindName("ChkRemoteBypass")
+$ChkRemoteVmd = $window.FindName("ChkRemoteVmd")
+$TxtRemoteUyari = $window.FindName("TxtRemoteUyari")
+$BtnRemoteTamam = $window.FindName("BtnRemoteTamam")
+$BtnRemoteIptal = $window.FindName("BtnRemoteIptal")
 $varsayilanKullanici = ''
 try {
     if (-not ('FormatAraciKullaniciAdi' -as [type])) {
@@ -4603,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.9"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.0"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -4615,6 +5052,29 @@ function MetinleriGuncelle {
     AracIpucuAyarla $ChkHesapOlustur $m.tipHesapOlustur
     AracIpucuAyarla $TxtKullaniciAdi $m.tipHesapOlustur
     AracIpucuAyarla $ChkVmd $m.tipVmd
+    if ($ChkRemoteFormat) { $ChkRemoteFormat.Content = $m.chkRemoteFormat }
+    AracIpucuAyarla $ChkRemoteFormat $m.tipRemoteFormat
+    if ($BtnRemoteAyar) { $BtnRemoteAyar.ToolTip = $m.tipRemoteAyar }
+    if ($TxtRemoteNot) { $TxtRemoteNot.Text = $m.remoteNot }
+    if ($TxtRemotePanelBaslik) { $TxtRemotePanelBaslik.Text = $m.remotePanelBaslik }
+    if ($TxtRemotePanelAciklama) { $TxtRemotePanelAciklama.Text = $m.remotePanelAciklama }
+    if ($LblRemoteDisk) { $LblRemoteDisk.Text = $m.remoteDiskEtiket }
+    if ($BtnRemoteYenile) { $BtnRemoteYenile.Content = $m.remoteYenile }
+    if ($LblRemoteBolumler) { $LblRemoteBolumler.Text = $m.remoteBolumEtiket }
+    if ($LblRemoteWindowsDisk) { $LblRemoteWindowsDisk.Text = $m.remoteWindowsDiskEtiket }
+    if ($LblRemoteEdisyon) { $LblRemoteEdisyon.Text = $m.remoteEdisyonEtiket }
+    if ($LblRemoteDil) { $LblRemoteDil.Text = $m.remoteDilEtiket }
+    if ($LblRemoteBolge) { $LblRemoteBolge.Text = $m.remoteBolgeEtiket }
+    if ($LblRemoteKlavye1) { $LblRemoteKlavye1.Text = $m.remoteKlavye1Etiket }
+    if ($LblRemoteKlavye2) { $LblRemoteKlavye2.Text = $m.remoteKlavye2Etiket }
+    if ($LblRemoteSaatDilimi) { $LblRemoteSaatDilimi.Text = $m.remoteSaatDilimiEtiket }
+    if ($LblRemoteKullaniciAdi) { $LblRemoteKullaniciAdi.Text = $m.remoteKullaniciAdiEtiket }
+    if ($LblRemoteBilgisayarAdi) { $LblRemoteBilgisayarAdi.Text = $m.remoteBilgisayarAdiEtiket }
+    if ($ChkRemoteBypass) { $ChkRemoteBypass.Content = $m.remoteBypass }
+    if ($ChkRemoteVmd) { $ChkRemoteVmd.Content = $m.remoteVmd }
+    if ($TxtRemoteUyari) { $TxtRemoteUyari.Text = $m.remoteUyari }
+    if ($BtnRemoteTamam) { $BtnRemoteTamam.Content = $m.remoteTamam }
+    if ($BtnRemoteIptal) { $BtnRemoteIptal.Content = $m.remoteIptal }
     $BtnYenile.ToolTip = $m.btnYenile
     $Tab1.Header = $m.tab1Baslik
     $Tab2.Header = $m.tab2Baslik
@@ -4774,6 +5234,12 @@ function MetinleriGuncelle {
         $PanelKontrol.Children.Clear()
         SatirEkle 'bilgi' $m.secimBekleniyor
     } elseif ($script:TaramaHazir) { GereksinimleriGoster }
+    if ($TxtRemoteNot) {
+        if (Get-Command RemoteFormatAktifMi -ErrorAction SilentlyContinue) {
+            if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
+        } else { $TxtRemoteNot.Text = $m.remoteNot }
+    }
+    if ((Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) -and (Get-Command RemoteFormatAktifMi -ErrorAction SilentlyContinue)) { Adim3BolumButonunuGuncelle }
 }
 
 # --- Yardimci: JSON alanini guvenli oku ---
@@ -7288,20 +7754,30 @@ function KurulumAyarlariDogrula {
     return $true
 }
 
+function RemoteFormatAktifMi {
+    return [bool]($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true)
+}
+
 function KurulumGirdileriniKilitle {
     param([bool]$kilit)
     $script:KurulumGirdileriKilitli = $kilit
-    foreach ($k in @($ChkHesapOlustur, $ChkYerelHesap, $ChkBypass, $ChkVmd)) {
-        if ($k) { $k.IsEnabled = (-not $kilit) }
+    $remote = [bool]($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true)
+    foreach ($k in @($ChkHesapOlustur, $ChkYerelHesap, $ChkBypass, $ChkVmd, $ChkRemoteFormat)) {
+        if ($k) {
+            if ($remote -and -not [object]::ReferenceEquals($k, $ChkRemoteFormat)) { $k.IsEnabled = $false }
+            else { $k.IsEnabled = (-not $kilit) }
+        }
     }
+    if ($BtnRemoteAyar) { $BtnRemoteAyar.IsEnabled = ((-not $kilit) -and $remote) }
     if ($TxtKullaniciAdi) {
-        if ($kilit) { $TxtKullaniciAdi.IsEnabled = $false }
+        if ($kilit -or $remote) { $TxtKullaniciAdi.IsEnabled = $false }
         else { $TxtKullaniciAdi.IsEnabled = ($ChkHesapOlustur.IsChecked -eq $true) }
     }
 }
 
 function KurulumAyarlariniYaz {
     if ($script:KurulumGirdileriKilitli) { return }
+    if ($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true) { return }
     if ($script:KullaniciAdiDebounceTimer) { $script:KullaniciAdiDebounceTimer.Stop() }
     $script:SonKurulumAyarlari = $null
     if (-not (Test-Path $script:IndirmeKlasoru)) { return }
@@ -7599,6 +8075,8 @@ $script:KucultJob = $null
 $script:KucultTimer = $null
 function Adim3BolumButonunuGuncelle {
     if (-not $BtnBolumOlustur) { return }
+    $m = $script:Diller[$script:aktifDil]
+    $remote = [bool]($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true)
     $mesgul = [bool]($script:UsbJob -or $script:BolumOlusturJob -or $script:BolumIsoJob -or $script:BolumSilJob)
     $alanOk = ($script:Adim2Tamam -and $null -ne $script:Tarama -and $script:Tarama.CFreeGB -ge 15)
     $kucultOk = ($null -ne $script:KucultulebilirSonuc -and $script:KucultulebilirSonuc.Durum -eq 'ok' -and -not $script:KucultJob)
@@ -7607,10 +8085,18 @@ function Adim3BolumButonunuGuncelle {
     foreach ($h in @('X','Y','Z')) {
         if (Test-Path -LiteralPath "${h}:\" -ErrorAction SilentlyContinue) { $bolumYok = $false; break }
     }
-    $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok -and -not $mesgul)
+    if ($remote) {
+        $hazir = $false
+        if (Get-Command RemoteFormatHazirMi -ErrorAction SilentlyContinue) { $hazir = [bool](RemoteFormatHazirMi) }
+        if ($m -and $m.btnRemoteBaslat) { $BtnBolumOlustur.Content = $m.btnRemoteBaslat }
+        $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok -and -not $mesgul -and $hazir)
+    } else {
+        if ($m -and $m.btnBolumOlustur) { $BtnBolumOlustur.Content = $m.btnBolumOlustur }
+        $BtnBolumOlustur.IsEnabled = ($alanOk -and $kucultOk -and $bolumYok -and -not $mesgul)
+    }
     if ($BtnUsbYaz) {
         $isoVar = ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya)))
-        $BtnUsbYaz.IsEnabled = ([bool]$script:Adim2Tamam -and [bool]$isoVar -and -not $mesgul)
+        $BtnUsbYaz.IsEnabled = ([bool]$script:Adim2Tamam -and [bool]$isoVar -and -not $mesgul -and -not $remote)
     }
 }
 
@@ -7764,7 +8250,7 @@ $BtnGeri3.Add_Click({
 })
 $script:OnyuklemeGirisGuid = '{7f9a2c31-5e0d-4b8e-9c6a-1d2f3a4b5c6d}'
 function OnyuklemeKaydiniOlustur {
-    param([string]$harf, $mm)
+    param([string]$harf, $mm, [switch]$remote)
     if (-not $harf) { return 'Surucu harfi yok' }
     $be = 'bcdedit.exe'
     $g = $script:OnyuklemeGirisGuid
@@ -7788,10 +8274,18 @@ function OnyuklemeKaydiniOlustur {
         & $be /set $g winpe yes 2>&1 | Out-Null
         & $be /set $g detecthal yes 2>&1 | Out-Null
         & $be /set $g bootmenupolicy standard 2>&1 | Out-Null
-        & $be /displayorder $g /addlast 2>&1 | Out-Null
+        if ($remote) {
+            & $be /displayorder $g /addfirst 2>&1 | Out-Null
+        } else {
+            & $be /displayorder $g /addlast 2>&1 | Out-Null
+        }
         & $be /set '{bootmgr}' displaybootmenu yes 2>&1 | Out-Null
         & $be /timeout 30 2>&1 | Out-Null
-        & $be /default '{current}' 2>&1 | Out-Null
+        if ($remote) {
+            & $be /default $g 2>&1 | Out-Null
+        } else {
+            & $be /default '{current}' 2>&1 | Out-Null
+        }
         $kontrol = (& $be /enum $g 2>&1 | Out-String)
         if ($LASTEXITCODE -ne 0 -or $kontrol -notmatch 'ramdisk=') { throw 'Giris dogrulanamadi.' }
         return ''
@@ -8147,6 +8641,1412 @@ function FormatToolTespitEt {
     if ($adaylar.Count -eq 0) { return $null }
     $sirali = @($adaylar | Sort-Object -Property @{ Expression = { $_.Skor }; Descending = $true }, @{ Expression = { if ($_.Olusturma) { $_.Olusturma } else { [DateTime]::MinValue } }; Descending = $true }, @{ Expression = { $_.Offset }; Descending = $false })
     return $sirali[0]
+}
+
+# ===== Uzaktan Format (Remote Format) modulu =====
+$script:RemoteFormat = @{
+    Yapilandirildi = $false
+    DiskNumber = -1
+    DiskGuid = ''
+    DiskSeri = ''
+    DiskModel = ''
+    DiskBoyut = [int64]0
+    Silinecek = @()
+    WindowsDisk = -1
+    WindowsDiskGuid = ''
+    EdisyonIndex = 0
+    EdisyonAd = ''
+    Dil = ''
+    BolgeGeoId = 0
+    BolgeKod = ''
+    Klavye1 = ''
+    Klavye2 = ''
+    SaatDilimi = ''
+    KullaniciAdi = ''
+    BilgisayarAdi = ''
+    Bypass = $false
+    Vmd = $false
+}
+$script:RemotePanel = $null
+$script:RemoteFormatYukleniyor = $false
+
+function RemoteGptKorunanTur {
+    param([string]$gpt)
+    $g = ([string]$gpt).Trim().Trim('{','}').ToLowerInvariant()
+    if (-not $g) { return $false }
+    return @(
+        'c12a7328-f81f-11d2-ba4b-00a0c93ec93b',
+        'e3c9e316-0b5c-4db8-817d-f92df00215ae',
+        'de94bba4-06d1-4d40-a16a-bfd50179d6ac',
+        '5808c8aa-7e8f-42e0-85d2-e1e90434cfb3',
+        'af9b60a0-1431-4f62-bc68-3311714a69ad'
+    ) -contains $g
+}
+
+function RemoteBolumAnahtari {
+    param($p)
+    $g = ''
+    if ($p.Guid) { $g = FormatToolGuidNormalle $p.Guid }
+    if ($g) { return "g:$g" }
+    return ("o:{0}:{1}" -f [int64]$p.Offset, [int64]$p.Size)
+}
+
+function RemotePartitionleriGetir {
+    param([int]$DiskNumber = -1)
+    $liste = @()
+    if ($DiskNumber -lt 0) { return @() }
+    $sysHarf = 'C'
+    if ($env:SystemDrive) { $sysHarf = ([string]$env:SystemDrive).TrimEnd(':') }
+    $parts = @()
+    try { $parts = @(Get-Partition -DiskNumber $DiskNumber -ErrorAction Stop | Sort-Object Offset) } catch { $parts = @() }
+    foreach ($p in $parts) {
+        $guid = ''
+        try { $guid = FormatToolGuidNormalle $p.Guid } catch { $guid = '' }
+        $gpt = ''
+        try { $gpt = ([string]$p.GptType).Trim().Trim('{','}').ToLowerInvariant() } catch { $gpt = '' }
+        $tip = ''
+        try { $tip = [string]$p.Type } catch { $tip = '' }
+        $harf = ''
+        try { if ($p.DriveLetter) { $harf = ([string]$p.DriveLetter).TrimEnd(':') } } catch { $harf = '' }
+        $etiket = ''
+        $fs = ''
+        $vol = $null
+        try { $vol = Get-Volume -Partition $p -ErrorAction Stop } catch { $vol = $null }
+        if ($vol) {
+            $etiket = [string]$vol.FileSystemLabel
+            $fs = [string]$vol.FileSystem
+            if (-not $harf -and $vol.DriveLetter) { $harf = ([string]$vol.DriveLetter).TrimEnd(':') }
+        }
+        $markerVar = $false
+        if ($vol -and $vol.Path) {
+            try { $markerVar = [System.IO.File]::Exists(([string]$vol.Path).TrimEnd('\') + '\format-tool.control') } catch { $markerVar = $false }
+        }
+        $korunali = $false
+        $neden = ''
+        $sistemHarfiMi = ($harf -and $harf.ToUpperInvariant() -eq $sysHarf.ToUpperInvariant())
+        if (-not $sistemHarfiMi) {
+            if (RemoteGptKorunanTur $gpt) { $korunali = $true; $neden = 'gpt' }
+            elseif ($tip -and $tip -ne 'Basic') { $korunali = $true; $neden = 'tip' }
+            elseif ($p.IsSystem) { $korunali = $true; $neden = 'sistem' }
+            elseif ($markerVar -or $etiket -eq 'FormatTool') { $korunali = $true; $neden = 'format-tool' }
+        }
+        $size = [int64]0
+        try { $size = [int64]$p.Size } catch { $size = 0 }
+        $offset = [int64]0
+        try { $offset = [int64]$p.Offset } catch { $offset = 0 }
+        $pn = 0
+        try { $pn = [int]$p.PartitionNumber } catch { $pn = 0 }
+        $rec = [pscustomobject]@{
+            DiskNumber = $DiskNumber
+            PartitionNumber = $pn
+            Guid = $guid
+            Offset = $offset
+            Size = $size
+            SizeGB = [math]::Round(([double]$size / 1GB), 2)
+            DriveLetter = $harf
+            Label = $etiket
+            FileSystem = $fs
+            Type = $tip
+            GptType = $gpt
+            Korunali = $korunali
+            KorumaNedeni = $neden
+            SistemHarfi = [bool]$sistemHarfiMi
+        }
+        $rec | Add-Member -NotePropertyName Key -NotePropertyValue (RemoteBolumAnahtari $rec) -Force
+        $liste += $rec
+    }
+    return @($liste)
+}
+
+function RemoteDiskleriniGetir {
+    $liste = @()
+    try { Update-HostStorageCache -ErrorAction SilentlyContinue } catch {}
+    $diskler = @()
+    try { $diskler = @(Get-Disk -ErrorAction Stop | Sort-Object Number) } catch { $diskler = @() }
+    foreach ($d in $diskler) {
+        $no = [int]$d.Number
+        $boyut = [int64]0
+        try { $boyut = [int64]$d.Size } catch { $boyut = 0 }
+        if ($boyut -le 0) { continue }
+        $guid = ''
+        try { if ($d.Guid) { $guid = FormatToolGuidNormalle $d.Guid } } catch { $guid = '' }
+        $ps = ''
+        try { $ps = [string]$d.PartitionStyle } catch { $ps = '' }
+        $seri = ''
+        try { $seri = ([string]$d.SerialNumber).Trim() } catch { $seri = '' }
+        $ad = ''
+        try { $ad = [string]$d.FriendlyName } catch { $ad = '' }
+        $bus = ''
+        try { $bus = [string]$d.BusType } catch { $bus = '' }
+        $sistem = $false
+        try { $sistem = [bool]$d.IsSystem } catch { $sistem = $false }
+        $boot = $false
+        try { $boot = [bool]$d.IsBoot } catch { $boot = $false }
+        $bolumler = @(RemotePartitionleriGetir $no)
+        $liste += [pscustomobject]@{
+            Number = $no
+            FriendlyName = $ad
+            SerialNumber = $seri
+            SizeBytes = $boyut
+            SizeGB = [math]::Round(([double]$boyut / 1GB), 1)
+            Guid = $guid
+            PartitionStyle = $ps
+            IsSystem = $sistem
+            IsBoot = $boot
+            BusType = $bus
+            Bolumler = $bolumler
+        }
+    }
+    return @($liste)
+}
+
+function RemoteSystemSurucuHarfi {
+    $h = 'C'
+    if ($env:SystemDrive) { $h = ([string]$env:SystemDrive).TrimEnd(':') }
+    return $h
+}
+
+function RemoteCDiskNumarasi {
+    try {
+        $cp = Get-Partition -DriveLetter (RemoteSystemSurucuHarfi) -ErrorAction Stop
+        if ($cp) { return [int]$cp.DiskNumber }
+    } catch {}
+    return -1
+}
+
+function RemoteBilgisayarAdiGecerliMi {
+    param([string]$ad)
+    if ([string]::IsNullOrWhiteSpace($ad)) { return $false }
+    if ($ad.Length -lt 1 -or $ad.Length -gt 15) { return $false }
+    if ($ad -notmatch '^[A-Za-z0-9-]+$') { return $false }
+    if ($ad -match '^[0-9]+$') { return $false }
+    if ($ad.StartsWith('-')) { return $false }
+    return $true
+}
+
+function RemoteBilgisayarAdiTemizle {
+    param([string]$ad)
+    if ($null -eq $ad) { return '' }
+    $t = $ad.Trim()
+    $t = [regex]::Replace($t, '[^A-Za-z0-9-]', '-')
+    $t = [regex]::Replace($t, '-{2,}', '-')
+    $t = $t.Trim('-')
+    if ($t.Length -gt 15) { $t = $t.Substring(0, 15).TrimEnd('-') }
+    return $t
+}
+
+function RemoteKlavyeListesi {
+    $ham = @(
+        @{ Kod = 'tr-TR'; Klid = '0000041f'; Ad = 'Turkish Q' },
+        @{ Kod = 'tr-TR'; Klid = '0001041f'; Ad = 'Turkish F' },
+        @{ Kod = 'en-US'; Klid = '00000409'; Ad = 'English (US)' },
+        @{ Kod = 'en-GB'; Klid = '00000809'; Ad = 'English (UK)' },
+        @{ Kod = 'de-DE'; Klid = '00000407'; Ad = 'German' },
+        @{ Kod = 'fr-FR'; Klid = '0000040c'; Ad = 'French' },
+        @{ Kod = 'es-ES'; Klid = '0000040a'; Ad = 'Spanish' },
+        @{ Kod = 'it-IT'; Klid = '00000410'; Ad = 'Italian' },
+        @{ Kod = 'nl-NL'; Klid = '00000413'; Ad = 'Dutch' },
+        @{ Kod = 'pl-PL'; Klid = '00000415'; Ad = 'Polish' },
+        @{ Kod = 'pt-BR'; Klid = '00000416'; Ad = 'Portuguese (Brazil)' },
+        @{ Kod = 'pt-PT'; Klid = '00000816'; Ad = 'Portuguese (Portugal)' },
+        @{ Kod = 'ru-RU'; Klid = '00000419'; Ad = 'Russian' },
+        @{ Kod = 'uk-UA'; Klid = '00000422'; Ad = 'Ukrainian' },
+        @{ Kod = 'ar-SA'; Klid = '00000401'; Ad = 'Arabic' },
+        @{ Kod = 'bg-BG'; Klid = '00000402'; Ad = 'Bulgarian' },
+        @{ Kod = 'cs-CZ'; Klid = '00000405'; Ad = 'Czech' },
+        @{ Kod = 'da-DK'; Klid = '00000406'; Ad = 'Danish' },
+        @{ Kod = 'el-GR'; Klid = '00000408'; Ad = 'Greek' },
+        @{ Kod = 'fi-FI'; Klid = '0000040b'; Ad = 'Finnish' },
+        @{ Kod = 'he-IL'; Klid = '0000040d'; Ad = 'Hebrew' },
+        @{ Kod = 'hu-HU'; Klid = '0000040e'; Ad = 'Hungarian' },
+        @{ Kod = 'ja-JP'; Klid = '00000411'; Ad = 'Japanese' },
+        @{ Kod = 'ko-KR'; Klid = '00000412'; Ad = 'Korean' },
+        @{ Kod = 'nb-NO'; Klid = '00000414'; Ad = 'Norwegian' },
+        @{ Kod = 'ro-RO'; Klid = '00000418'; Ad = 'Romanian' },
+        @{ Kod = 'sk-SK'; Klid = '0000041b'; Ad = 'Slovak' },
+        @{ Kod = 'sl-SI'; Klid = '00000424'; Ad = 'Slovenian' },
+        @{ Kod = 'sr-Latn-RS'; Klid = '0000081a'; Ad = 'Serbian Latin' },
+        @{ Kod = 'sv-SE'; Klid = '0000041d'; Ad = 'Swedish' },
+        @{ Kod = 'th-TH'; Klid = '0000041e'; Ad = 'Thai' },
+        @{ Kod = 'zh-CN'; Klid = '00000804'; Ad = 'Chinese (Simplified)' },
+        @{ Kod = 'zh-TW'; Klid = '00000404'; Ad = 'Chinese (Traditional)' },
+        @{ Kod = 'es-MX'; Klid = '0000080a'; Ad = 'Spanish (Mexico)' },
+        @{ Kod = 'fr-CA'; Klid = '00000c0c'; Ad = 'French (Canada)' },
+        @{ Kod = 'en-CA'; Klid = '00001009'; Ad = 'English (Canada)' }
+    )
+    $liste = @()
+    foreach ($k in $ham) {
+        $lcid = ''
+        try { $lcid = ([System.Globalization.CultureInfo]::GetCultureInfo([string]$k.Kod)).LCID.ToString('x4') } catch { $lcid = '' }
+        $input = ''
+        if ($lcid) { $input = "$lcid`:$([string]$k.Klid)" }
+        $liste += [pscustomobject]@{ Kod = [string]$k.Kod; Klid = [string]$k.Klid; Ad = [string]$k.Ad; InputLocale = $input; Etiket = ("{0} ({1})" -f $k.Ad, $k.Kod) }
+    }
+    return @($liste)
+}
+
+function RemoteBolgeListesi {
+    $kodlar = @(
+        'TR','US','GB','DE','FR','ES','IT','NL','BE','AT','CH','SE','NO','DK','FI','PL','PT','RU','UA','RO','BG','GR','CZ','SK','HU','HR','SI','RS',
+        'CA','MX','BR','AR','CL','CO','PE','AU','NZ','JP','KR','CN','TW','HK','SG','IN','ID','TH','MY','PH','VN','ZA','EG','SA','AE','IL','KZ','AZ','GE','BY',
+        'LT','LV','EE','IS','IE','LU','MT','CY','AL','BA','MK','MD','AM','MN','PK','BD','LK','NP','NG','KE','MA','TN','DZ','QA','KW','BH','OM','JO','LB','IQ'
+    )
+    $gorulen = @{}
+    $liste = @()
+    foreach ($kod in $kodlar) {
+        try {
+            $r = New-Object System.Globalization.RegionInfo $kod
+            $geo = [int]$r.GeoId
+            if ($geo -le 0 -or $gorulen.ContainsKey($geo)) { continue }
+            $gorulen[$geo] = $true
+            $ad = [string]$r.DisplayName
+            if (-not $ad) { $ad = $kod }
+            $liste += [pscustomobject]@{ GeoId = $geo; Kod = $kod; Ad = $ad; Etiket = ("{0} ({1})" -f $ad, $kod) }
+        } catch {}
+    }
+    return @($liste | Sort-Object Ad)
+}
+
+function RemoteKlavyeVarsayilani {
+    param([string]$dilKodu, $klavyeler)
+    if (-not $klavyeler) { $klavyeler = @(RemoteKlavyeListesi) }
+    if ($dilKodu) {
+        foreach ($k in $klavyeler) {
+            if ([string]::Equals([string]$k.Kod, $dilKodu, [System.StringComparison]::OrdinalIgnoreCase)) { return $k }
+        }
+    }
+    foreach ($k in $klavyeler) {
+        if ([string]::Equals([string]$k.Kod, 'en-US', [System.StringComparison]::OrdinalIgnoreCase)) { return $k }
+    }
+    return $klavyeler[0]
+}
+
+function RemoteIsoEdisyonlariniGetir {
+    param([string]$IsoYolu = '')
+    $sonuc = @{ Basarili = $false; Hata = ''; Liste = @(); IsoYolu = '' }
+    if (-not $IsoYolu) {
+        if ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya))) { $IsoYolu = [string]$script:SonHedefDosya }
+        else {
+            $isoObj = IsoDosyasiniBul
+            if ($isoObj) { $IsoYolu = [string]$isoObj.FullName }
+        }
+    }
+    if (-not $IsoYolu -or -not (Test-Path -LiteralPath $IsoYolu)) { $sonuc.Hata = 'isoYok'; return $sonuc }
+    $sonuc.IsoYolu = $IsoYolu
+    $mounted = $false
+    try {
+        $harfsiz = $false
+        try { $harfsiz = [bool]((Get-Command Mount-DiskImage -ErrorAction Stop).Parameters.ContainsKey('NoDriveLetter')) } catch {}
+        $zatenBagli = $false
+        try {
+            $di = Get-DiskImage -ImagePath $IsoYolu -ErrorAction SilentlyContinue
+            if ($di -and $di.Attached) { $zatenBagli = $true }
+        } catch {}
+        if (-not $zatenBagli) {
+            if ($harfsiz) { Mount-DiskImage -ImagePath $IsoYolu -NoDriveLetter -ErrorAction Stop | Out-Null }
+            else { Mount-DiskImage -ImagePath $IsoYolu -ErrorAction Stop | Out-Null }
+            $mounted = $true
+        }
+        $vol = $null
+        for ($i = 1; $i -le 20; $i++) {
+            $vol = Get-DiskImage -ImagePath $IsoYolu -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue
+            if ($vol -and ($vol.UniqueId -or $vol.DriveLetter)) { break }
+            Start-Sleep -Milliseconds 500
+        }
+        if (-not $vol) { $sonuc.Hata = 'isoBaglanamadi'; return $sonuc }
+        if ($harfsiz) {
+            $kaynak = [string]$vol.Path
+            if (-not $kaynak) { $kaynak = [string]$vol.UniqueId }
+            if (-not $kaynak.EndsWith('\')) { $kaynak += '\' }
+        } else {
+            if (-not $vol.DriveLetter) { $sonuc.Hata = 'isoHarfYok'; return $sonuc }
+            $kaynak = "$($vol.DriveLetter):\"
+        }
+        $wim = Join-Path (Join-Path $kaynak 'sources') 'install.wim'
+        if (-not (Test-Path -LiteralPath $wim)) { $wim = Join-Path (Join-Path $kaynak 'sources') 'install.esd' }
+        if (-not (Test-Path -LiteralPath $wim)) { $sonuc.Hata = 'isoWimYok'; return $sonuc }
+        $cikti = (& dism.exe /English /Get-WimInfo "/WimFile:$wim" 2>&1 | Out-String)
+        if ($cikti -notmatch 'Index\s*:\s*\d+') { $sonuc.Hata = 'isoWimOkunamadi'; return $sonuc }
+        $liste = @()
+        $idx = 0; $ad = ''
+        foreach ($satir in ($cikti -split "`r?`n")) {
+            if ($satir -match '^\s*Index\s*:\s*(\d+)') {
+                if ($idx -gt 0 -and $ad) { $liste += [pscustomobject]@{ Index = $idx; Name = $ad; Display = ("{0}. {1}" -f $idx, $ad) } }
+                $idx = [int]$Matches[1]
+                $ad = ''
+            } elseif ($satir -match '^\s*Name\s*:\s*(.+?)\s*$') {
+                $ad = $Matches[1]
+            }
+        }
+        if ($idx -gt 0 -and $ad) { $liste += [pscustomobject]@{ Index = $idx; Name = $ad; Display = ("{0}. {1}" -f $idx, $ad) } }
+        if ($liste.Count -eq 0) { $sonuc.Hata = 'isoWimOkunamadi'; return $sonuc }
+        $sonuc.Liste = @($liste)
+        $sonuc.Basarili = $true
+        return $sonuc
+    } catch {
+        $sonuc.Hata = 'isoBaglanamadi'
+        return $sonuc
+    } finally {
+        if ($mounted) { try { Dismount-DiskImage -ImagePath $IsoYolu -ErrorAction SilentlyContinue | Out-Null } catch {} }
+    }
+}
+
+function RemoteMimariBul {
+    $mim = ''
+    try { if ($script:IsoDetay -and $script:IsoDetay.Mimari) { $mim = [string]$script:IsoDetay.Mimari } } catch { $mim = '' }
+    if (-not $mim) {
+        $pa = ([string]$env:PROCESSOR_ARCHITECTURE).ToUpperInvariant()
+        if ($pa -eq 'ARM64') { $mim = 'ARM64' } elseif ($pa -eq 'X86') { $mim = 'x86' } else { $mim = 'x64' }
+    }
+    switch ($mim.ToUpperInvariant()) {
+        'X86'   { return 'x86' }
+        'ARM64' { return 'arm64' }
+        default { return 'amd64' }
+    }
+}
+
+function RemoteAileBul {
+    $aile = ''
+    try { if ($script:IsoDetay -and $script:IsoDetay.Aile) { $aile = [string]$script:IsoDetay.Aile } } catch { $aile = '' }
+    if (-not $aile -and $ComboAile -and $ComboAile.SelectedItem) { $aile = [string]$ComboAile.SelectedItem }
+    return $aile
+}
+
+function RemoteAileGecerliMi {
+    $aile = RemoteAileBul
+    return (@('Windows 10','Windows 11','Windows Server') -contains $aile)
+}
+
+function RemoteFormatHazirMi {
+    $rf = $script:RemoteFormat
+    if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return $false }
+    if ([int]$rf.DiskNumber -lt 0 -or [int]$rf.WindowsDisk -lt 0) { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$rf.WindowsDiskGuid)) { return $false }
+    if (@($rf.Silinecek).Count -lt 1) { return $false }
+    if ([int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$rf.Dil)) { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$rf.Klavye1)) { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$rf.SaatDilimi)) { return $false }
+    if (-not (KullaniciAdiGecerliMi ([string]$rf.KullaniciAdi))) { return $false }
+    if (-not (RemoteBilgisayarAdiGecerliMi ([string]$rf.BilgisayarAdi))) { return $false }
+    $iso = ''
+    if ($script:SonHedefDosya) { $iso = [string]$script:SonHedefDosya }
+    if (-not $iso -or -not (Test-Path -LiteralPath $iso)) { return $false }
+    return $true
+}
+
+function RemoteDurumMetniniGuncelle {
+    if (-not $TxtRemoteNot) { return }
+    $m = $script:Diller[$script:aktifDil]
+    if (-not $m) { return }
+    $rf = $script:RemoteFormat
+    if ($rf -and [bool]$rf.Yapilandirildi -and (RemoteFormatHazirMi)) {
+        $TxtRemoteNot.Text = [string]::Format($m.remoteOzet, [int]$rf.DiskNumber, [string]$rf.EdisyonAd, [string]$rf.KullaniciAdi, [string]$rf.BilgisayarAdi)
+    } elseif ($rf -and [bool]$rf.Yapilandirildi) {
+        $TxtRemoteNot.Text = $m.remoteEksik
+    } else {
+        $TxtRemoteNot.Text = $m.remoteNot
+    }
+}
+
+function RemoteComboTagSec {
+    param($combo, [string]$tag)
+    if (-not $combo) { return }
+    for ($i = 0; $i -lt $combo.Items.Count; $i++) {
+        $it = $combo.Items[$i]
+        if ($it -and $null -ne $it.Tag -and [string]$it.Tag -eq $tag) {
+            $combo.SelectedIndex = $i
+            return
+        }
+    }
+}
+
+function RemotePanelDiskEtiketi {
+    param($d, $m)
+    $gb = ([double]$d.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+    return [string]::Format($m.remoteDiskSatir, [int]$d.Number, [string]$d.FriendlyName, $gb)
+}
+
+function RemotePanelDiskleriniDoldur {
+    if (-not $script:RemotePanel) { return }
+    $m = $script:Diller[$script:aktifDil]
+    $oncekiGuard = $script:RemoteFormatYukleniyor
+    $script:RemoteFormatYukleniyor = $true
+    try {
+        $diskler = @(RemoteDiskleriniGetir)
+        $script:RemotePanel.Disklar = $diskler
+        $eskiDisk = $null
+        if ($ComboRemoteDisk -and $ComboRemoteDisk.SelectedItem) { $eskiDisk = $ComboRemoteDisk.SelectedItem.Tag }
+        $eskiWin = $null
+        if ($ComboRemoteWindowsDisk -and $ComboRemoteWindowsDisk.SelectedItem) { $eskiWin = $ComboRemoteWindowsDisk.SelectedItem.Tag }
+        if ($ComboRemoteDisk) { $ComboRemoteDisk.Items.Clear() }
+        if ($ComboRemoteWindowsDisk) { $ComboRemoteWindowsDisk.Items.Clear() }
+        foreach ($d in $diskler) {
+            $et = RemotePanelDiskEtiketi $d $m
+            if ($ComboRemoteDisk) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = $et
+                $ci.Tag = [int]$d.Number
+                [void]$ComboRemoteDisk.Items.Add($ci)
+            }
+            if ($ComboRemoteWindowsDisk) {
+                $cw = New-Object System.Windows.Controls.ComboBoxItem
+                $cw.Content = $et
+                $cw.Tag = [int]$d.Number
+                [void]$ComboRemoteWindowsDisk.Items.Add($cw)
+            }
+        }
+        $cDisk = RemoteCDiskNumarasi
+        $rf = $script:RemoteFormat
+        if ($ComboRemoteDisk) {
+            if ($null -ne $eskiDisk) { RemoteComboTagSec $ComboRemoteDisk ([string]$eskiDisk) }
+            if ($ComboRemoteDisk.SelectedIndex -lt 0 -and $rf -and [int]$rf.DiskNumber -ge 0) { RemoteComboTagSec $ComboRemoteDisk ([string]$rf.DiskNumber) }
+            if ($ComboRemoteDisk.SelectedIndex -lt 0 -and $cDisk -ge 0) { RemoteComboTagSec $ComboRemoteDisk ([string]$cDisk) }
+            if ($ComboRemoteDisk.SelectedIndex -lt 0 -and $ComboRemoteDisk.Items.Count -gt 0) { $ComboRemoteDisk.SelectedIndex = 0 }
+        }
+        if ($ComboRemoteWindowsDisk) {
+            if ($null -ne $eskiWin) { RemoteComboTagSec $ComboRemoteWindowsDisk ([string]$eskiWin) }
+            if ($ComboRemoteWindowsDisk.SelectedIndex -lt 0 -and $rf -and [int]$rf.WindowsDisk -ge 0) { RemoteComboTagSec $ComboRemoteWindowsDisk ([string]$rf.WindowsDisk) }
+            if ($ComboRemoteWindowsDisk.SelectedIndex -lt 0 -and $cDisk -ge 0) { RemoteComboTagSec $ComboRemoteWindowsDisk ([string]$cDisk) }
+            if ($ComboRemoteWindowsDisk.SelectedIndex -lt 0 -and $ComboRemoteWindowsDisk.Items.Count -gt 0) { $ComboRemoteWindowsDisk.SelectedIndex = 0 }
+        }
+    } finally {
+        $script:RemoteFormatYukleniyor = $oncekiGuard
+    }
+}
+
+function RemotePanelDiskiGuncelle {
+    if (-not $script:RemotePanel) { return }
+    $m = $script:Diller[$script:aktifDil]
+    if (-not $PanelRemoteDiskler) { return }
+    $PanelRemoteDiskler.Children.Clear()
+    $disk = $null
+    if ($ComboRemoteDisk -and $ComboRemoteDisk.SelectedItem) {
+        $no = [int]$ComboRemoteDisk.SelectedItem.Tag
+        foreach ($d in @($script:RemotePanel.Disklar)) { if ([int]$d.Number -eq $no) { $disk = $d; break } }
+    }
+    if (-not $disk) {
+        if ($TxtRemoteDiskBilgi) { $TxtRemoteDiskBilgi.Text = $m.remoteDiskYok }
+        $tbYok = New-Object System.Windows.Controls.TextBlock
+        $tbYok.Text = $m.remoteDiskYok
+        $tbYok.FontSize = 12
+        $tbYok.Foreground = $RenkDonusturucu.ConvertFromString('#93A7C4')
+        [void]$PanelRemoteDiskler.Children.Add($tbYok)
+        return
+    }
+    if ($TxtRemoteDiskBilgi) {
+        $gb = ([double]$disk.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+        $seri = [string]$disk.SerialNumber
+        if (-not $seri) { $seri = '-' }
+        $guidG = [string]$disk.Guid
+        if (-not $guidG) { $guidG = '-' }
+        $TxtRemoteDiskBilgi.Text = [string]::Format($m.remoteDiskBilgi, [string]$disk.FriendlyName, $seri, $gb, $guidG)
+    }
+    $bolumler = @($disk.Bolumler)
+    if ($bolumler.Count -eq 0) {
+        $tbBos = New-Object System.Windows.Controls.TextBlock
+        $tbBos.Text = $m.remoteBolumYok
+        $tbBos.FontSize = 12
+        $tbBos.Foreground = $RenkDonusturucu.ConvertFromString('#93A7C4')
+        [void]$PanelRemoteDiskler.Children.Add($tbBos)
+        return
+    }
+    foreach ($p in $bolumler) {
+        $ad = ''
+        if ($p.DriveLetter) { $ad = "$($p.DriveLetter):" } else { $ad = [string]$p.Type }
+        if ($p.Label) { $ad = "$ad ($($p.Label))" }
+        $fs = [string]$p.FileSystem
+        if (-not $fs) { $fs = '-' }
+        $boyut = ([double]$p.SizeGB).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture)
+        $ek = ''
+        if ($p.Korunali) { $ek = [string]$m.remoteKorunan }
+        $cb = New-Object System.Windows.Controls.CheckBox
+        $cb.Content = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, $ek)
+        $cb.Tag = ("{0}|{1}" -f [int]$disk.Number, [string]$p.Key)
+        $cb.Margin = New-Object System.Windows.Thickness(0, 3, 0, 3)
+        $cb.FontSize = 11.5
+        $cb.Foreground = $RenkDonusturucu.ConvertFromString('#E2E8F0')
+        if ($p.Korunali) {
+            $cb.IsEnabled = $false
+            $cb.IsChecked = $false
+        } else {
+            $cb.IsChecked = $script:RemotePanel.Secilenler.ContainsKey([string]$cb.Tag)
+            $cb.Add_Checked({
+                param($s, $e)
+                if ($script:RemotePanel -and $s -and $s.Tag) { $script:RemotePanel.Secilenler[[string]$s.Tag] = $true }
+            })
+            $cb.Add_Unchecked({
+                param($s, $e)
+                if ($script:RemotePanel -and $s -and $s.Tag) {
+                    $k = [string]$s.Tag
+                    if ($script:RemotePanel.Secilenler.ContainsKey($k)) { [void]$script:RemotePanel.Secilenler.Remove($k) }
+                }
+            })
+        }
+        [void]$PanelRemoteDiskler.Children.Add($cb)
+    }
+}
+
+function RemotePanelDiskleriniYenile {
+    if (-not $script:RemotePanel) { return }
+    $onceki = $script:RemoteFormatYukleniyor
+    $script:RemoteFormatYukleniyor = $true
+    try {
+        RemotePanelDiskleriniDoldur
+    } finally {
+        $script:RemoteFormatYukleniyor = $onceki
+    }
+    RemotePanelDiskiGuncelle
+}
+
+function RemoteAyarPaneliniAc {
+    if (-not $PnlRemoteAyar) { return }
+    $m = $script:Diller[$script:aktifDil]
+    $isoYolu = ''
+    if ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya))) { $isoYolu = [string]$script:SonHedefDosya }
+    if (-not $isoYolu) {
+        $isoObj = IsoDosyasiniBul
+        if ($isoObj) { $isoYolu = [string]$isoObj.FullName }
+    }
+    if (-not $isoYolu -or -not (Test-Path -LiteralPath $isoYolu)) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $mm.remoteHataIso } })
+        return
+    }
+    $ed = RemoteIsoEdisyonlariniGetir -IsoYolu $isoYolu
+    if (-not $ed.Basarili) {
+        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $mm.remoteHataIso } })
+        return
+    }
+    $panel = @{
+        Disklar = @()
+        Secilenler = @{}
+        Edisyonlar = @($ed.Liste)
+        IsoYolu = $isoYolu
+    }
+    $rf = $script:RemoteFormat
+    $yapilandirildi = [bool]($rf -and [bool]$rf.Yapilandirildi)
+    if ($yapilandirildi) {
+        foreach ($s in @($rf.Silinecek)) {
+            if ($s -and $s.Key) { $panel.Secilenler[("{0}|{1}" -f [int]$s.DiskNumber, [string]$s.Key)] = $true }
+        }
+    }
+    $script:RemotePanel = $panel
+    $onceki = $script:RemoteFormatYukleniyor
+    $script:RemoteFormatYukleniyor = $true
+    try {
+        $klavyeler = @(RemoteKlavyeListesi)
+        $bolgeler = @(RemoteBolgeListesi)
+        $saatler = @([System.TimeZoneInfo]::GetSystemTimeZones() | Sort-Object DisplayName)
+
+        if ($ComboRemoteDil) {
+            $ComboRemoteDil.Items.Clear()
+            foreach ($d in $ISODilleri) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$d.Ad
+                $ci.Tag = [string]$d.Kod
+                [void]$ComboRemoteDil.Items.Add($ci)
+            }
+            $dilVars = ''
+            if ($yapilandirildi -and $rf.Dil) { $dilVars = [string]$rf.Dil }
+            if (-not $dilVars -and $script:IsoDetay -and $script:IsoDetay.DilKod) { $dilVars = [string]$script:IsoDetay.DilKod }
+            if (-not $dilVars) {
+                switch ([string]$script:aktifDil) {
+                    'tr' { $dilVars = 'tr-TR' }
+                    'de' { $dilVars = 'de-DE' }
+                    'fr' { $dilVars = 'fr-FR' }
+                    'es' { $dilVars = 'es-ES' }
+                    default { $dilVars = 'en-US' }
+                }
+            }
+            RemoteComboTagSec $ComboRemoteDil $dilVars
+            if ($ComboRemoteDil.SelectedIndex -lt 0 -and $ComboRemoteDil.Items.Count -gt 0) { $ComboRemoteDil.SelectedIndex = 0 }
+        }
+        $seciliDil = ''
+        if ($ComboRemoteDil -and $ComboRemoteDil.SelectedItem) { $seciliDil = [string]$ComboRemoteDil.SelectedItem.Tag }
+
+        if ($ComboRemoteKlavye1) {
+            $ComboRemoteKlavye1.Items.Clear()
+            foreach ($k in $klavyeler) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$k.Etiket
+                $ci.Tag = [string]$k.InputLocale
+                [void]$ComboRemoteKlavye1.Items.Add($ci)
+            }
+            $k1Vars = ''
+            if ($yapilandirildi -and $rf.Klavye1) { $k1Vars = [string]$rf.Klavye1 }
+            if (-not $k1Vars) { $k1Vars = [string](RemoteKlavyeVarsayilani $seciliDil $klavyeler).InputLocale }
+            RemoteComboTagSec $ComboRemoteKlavye1 $k1Vars
+            if ($ComboRemoteKlavye1.SelectedIndex -lt 0 -and $ComboRemoteKlavye1.Items.Count -gt 0) { $ComboRemoteKlavye1.SelectedIndex = 0 }
+        }
+        if ($ComboRemoteKlavye2) {
+            $ComboRemoteKlavye2.Items.Clear()
+            $yok = New-Object System.Windows.Controls.ComboBoxItem
+            $yok.Content = [string]$m.remoteKlavyeYok
+            $yok.Tag = ''
+            [void]$ComboRemoteKlavye2.Items.Add($yok)
+            foreach ($k in $klavyeler) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$k.Etiket
+                $ci.Tag = [string]$k.InputLocale
+                [void]$ComboRemoteKlavye2.Items.Add($ci)
+            }
+            $k2Vars = ''
+            if ($yapilandirildi -and $rf.Klavye2) { $k2Vars = [string]$rf.Klavye2 }
+            RemoteComboTagSec $ComboRemoteKlavye2 $k2Vars
+            if ($ComboRemoteKlavye2.SelectedIndex -lt 0) { $ComboRemoteKlavye2.SelectedIndex = 0 }
+        }
+        if ($ComboRemoteBolge) {
+            $ComboRemoteBolge.Items.Clear()
+            foreach ($b in $bolgeler) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$b.Etiket
+                $ci.Tag = [int]$b.GeoId
+                [void]$ComboRemoteBolge.Items.Add($ci)
+            }
+            $geoVars = 0
+            if ($yapilandirildi -and [int]$rf.BolgeGeoId -gt 0) { $geoVars = [int]$rf.BolgeGeoId }
+            if ($geoVars -le 0) { try { $geoVars = [int](Get-WinHomeLocation).GeoId } catch { $geoVars = 0 } }
+            if ($geoVars -le 0) { $geoVars = 235 }
+            RemoteComboTagSec $ComboRemoteBolge ([string]$geoVars)
+            if ($ComboRemoteBolge.SelectedIndex -lt 0 -and $ComboRemoteBolge.Items.Count -gt 0) { $ComboRemoteBolge.SelectedIndex = 0 }
+        }
+        if ($ComboRemoteSaatDilimi) {
+            $ComboRemoteSaatDilimi.Items.Clear()
+            foreach ($tz in $saatler) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$tz.DisplayName
+                $ci.Tag = [string]$tz.Id
+                [void]$ComboRemoteSaatDilimi.Items.Add($ci)
+            }
+            $tzVars = ''
+            if ($yapilandirildi -and $rf.SaatDilimi) { $tzVars = [string]$rf.SaatDilimi }
+            if (-not $tzVars) { try { $tzVars = [string][System.TimeZoneInfo]::Local.Id } catch { $tzVars = 'UTC' } }
+            RemoteComboTagSec $ComboRemoteSaatDilimi $tzVars
+            if ($ComboRemoteSaatDilimi.SelectedIndex -lt 0 -and $ComboRemoteSaatDilimi.Items.Count -gt 0) { $ComboRemoteSaatDilimi.SelectedIndex = 0 }
+        }
+        if ($ComboRemoteEdisyon) {
+            $ComboRemoteEdisyon.Items.Clear()
+            foreach ($e in @($panel.Edisyonlar)) {
+                $ci = New-Object System.Windows.Controls.ComboBoxItem
+                $ci.Content = [string]$e.Display
+                $ci.Tag = [int]$e.Index
+                [void]$ComboRemoteEdisyon.Items.Add($ci)
+            }
+            $edVars = 0
+            if ($yapilandirildi -and [int]$rf.EdisyonIndex -gt 0) { $edVars = [int]$rf.EdisyonIndex }
+            if ($edVars -gt 0) { RemoteComboTagSec $ComboRemoteEdisyon ([string]$edVars) }
+            if ($ComboRemoteEdisyon.SelectedIndex -lt 0 -and $ComboRemoteEdisyon.Items.Count -gt 0) { $ComboRemoteEdisyon.SelectedIndex = 0 }
+        }
+        if ($TxtRemoteKullaniciAdi) {
+            $kAd = ''
+            if ($yapilandirildi -and $rf.KullaniciAdi) { $kAd = [string]$rf.KullaniciAdi }
+            if (-not $kAd -and $varsayilanKullanici) { $kAd = KullaniciAdiTemizle ([string]$varsayilanKullanici) }
+            if ($kAd -and -not (KullaniciAdiGecerliMi $kAd)) { $kAd = '' }
+            $TxtRemoteKullaniciAdi.Text = $kAd
+        }
+        if ($TxtRemoteBilgisayarAdi) {
+            $bAd = ''
+            if ($yapilandirildi -and $rf.BilgisayarAdi) { $bAd = [string]$rf.BilgisayarAdi }
+            if (-not $bAd) { $bAd = RemoteBilgisayarAdiTemizle ([string]$env:COMPUTERNAME) }
+            $TxtRemoteBilgisayarAdi.Text = $bAd
+        }
+        if ($ChkRemoteBypass) { $ChkRemoteBypass.IsChecked = [bool]($yapilandirildi -and [bool]$rf.Bypass) }
+        if ($ChkRemoteVmd) { $ChkRemoteVmd.IsChecked = [bool]($yapilandirildi -and [bool]$rf.Vmd) }
+        RemotePanelDiskleriniDoldur
+    } finally {
+        $script:RemoteFormatYukleniyor = $onceki
+    }
+    RemotePanelDiskiGuncelle
+    $PnlRemoteAyar.Visibility = 'Visible'
+    if ($window) { $window.Activate() }
+}
+
+function RemoteAyarPaneliniKapat {
+    if ($PnlRemoteAyar) { $PnlRemoteAyar.Visibility = 'Collapsed' }
+    $script:RemotePanel = $null
+}
+
+function RemoteHataGoster {
+    param([string]$anahtar)
+    $m = $script:Diller[$script:aktifDil]
+    $metin = [string]$m.remoteHataAyar
+    if ($anahtar -and $m.ContainsKey($anahtar)) { $metin = [string]$m[$anahtar] }
+    GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $metin } }.GetNewClosure())
+}
+
+function RemoteAyarDogrula {
+    param($cand, $disklar = $null)
+    if ($null -eq $cand) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
+    if ([string]$env:firmware_type -ne 'UEFI') { return @{ Basarili = $false; HataAnahtari = 'remoteHataUefi' } }
+    if (-not (KullaniciAdiGecerliMi ([string]$cand.KullaniciAdi))) { return @{ Basarili = $false; HataAnahtari = 'remoteHataKullanici' } }
+    if (-not (RemoteBilgisayarAdiGecerliMi ([string]$cand.BilgisayarAdi))) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBilgisayar' } }
+    if ([string]::IsNullOrWhiteSpace([string]$cand.Dil) -or [string]::IsNullOrWhiteSpace([string]$cand.Klavye1) -or [string]::IsNullOrWhiteSpace([string]$cand.SaatDilimi)) {
+        return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' }
+    }
+    if (-not $disklar) { $disklar = @(RemoteDiskleriniGetir) }
+    $winNo = [int]$cand.WindowsDisk
+    $hedef = $null
+    foreach ($d in @($disklar)) { if ([int]$d.Number -eq $winNo) { $hedef = $d; break } }
+    if (-not $hedef) { return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' } }
+    if ([string]$hedef.PartitionStyle -ne 'GPT') { return @{ Basarili = $false; HataAnahtari = 'remoteHataGpt' } }
+    if ([string]::IsNullOrWhiteSpace([string]$cand.WindowsDiskGuid)) { return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' } }
+    if (-not [string]::Equals([string]$hedef.Guid, [string]$cand.WindowsDiskGuid, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' }
+    }
+    if ([string]$cand.DiskSeri -and -not [string]::Equals([string]$hedef.SerialNumber, [string]$cand.DiskSeri, [System.StringComparison]::Ordinal)) {
+        return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' }
+    }
+    $cDisk = RemoteCDiskNumarasi
+    if ($cDisk -lt 0 -or $cDisk -ne $winNo) { return @{ Basarili = $false; HataAnahtari = 'remoteHataHedefDisk' } }
+    $tum = @($hedef.Bolumler)
+    $efiVar = $false
+    $msrVar = $false
+    foreach ($p in $tum) {
+        if ([string]$p.GptType -eq 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b') { $efiVar = $true }
+        if ([string]$p.GptType -eq 'e3c9e316-0b5c-4db8-817d-f92df00215ae') { $msrVar = $true }
+    }
+    if (-not $efiVar -or -not $msrVar) { return @{ Basarili = $false; HataAnahtari = 'remoteHataEfi' } }
+    $sil = @($cand.Silinecek)
+    if ($sil.Count -lt 1) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBolum' } }
+    $cKey = ''
+    foreach ($p in $tum) { if ([bool]$p.SistemHarfi) { $cKey = [string]$p.Key; break } }
+    if (-not $cKey) { return @{ Basarili = $false; HataAnahtari = 'remoteHataC' } }
+    $toplam = [int64]0
+    $cSecili = $false
+    $normSil = @()
+    foreach ($s in $sil) {
+        if ($null -eq $s) { continue }
+        if ([int]$s.DiskNumber -ne $winNo) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBolum' } }
+        $esl = $null
+        foreach ($p in $tum) { if ([string]$p.Key -eq [string]$s.Key) { $esl = $p; break } }
+        if (-not $esl) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBolumKimlik' } }
+        if ([int64]$esl.Offset -ne [int64]$s.Offset -or [int64]$esl.Size -ne [int64]$s.Size) {
+            return @{ Basarili = $false; HataAnahtari = 'remoteHataBolumKimlik' }
+        }
+        if (-not [string]::Equals([string]$esl.Guid, [string]$s.Guid, [System.StringComparison]::OrdinalIgnoreCase)) {
+            return @{ Basarili = $false; HataAnahtari = 'remoteHataBolumKimlik' }
+        }
+        if ([bool]$esl.Korunali) { return @{ Basarili = $false; HataAnahtari = 'remoteHataKorumali' } }
+        $toplam += [int64]$esl.Size
+        if ([string]$esl.Key -eq $cKey) { $cSecili = $true }
+        $normSil += [pscustomobject]@{
+            DiskNumber = $winNo
+            PartitionNumber = [int]$esl.PartitionNumber
+            Guid = [string]$esl.Guid
+            Offset = [int64]$esl.Offset
+            Size = [int64]$esl.Size
+            SizeGB = [double]$esl.SizeGB
+            GptType = [string]$esl.GptType
+            Label = [string]$esl.Label
+            DriveLetter = [string]$esl.DriveLetter
+            FileSystem = [string]$esl.FileSystem
+            Key = [string]$esl.Key
+        }
+    }
+    if (-not $cSecili) { return @{ Basarili = $false; HataAnahtari = 'remoteHataC' } }
+    if ($toplam -lt (20GB)) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAlan' } }
+    $kayit = @{
+        Yapilandirildi = $true
+        DiskNumber = $winNo
+        DiskGuid = [string]$hedef.Guid
+        DiskSeri = [string]$hedef.SerialNumber
+        DiskModel = [string]$hedef.FriendlyName
+        DiskBoyut = [int64]$hedef.SizeBytes
+        Silinecek = @($normSil)
+        WindowsDisk = $winNo
+        WindowsDiskGuid = [string]$hedef.Guid
+        EdisyonIndex = [int]$cand.EdisyonIndex
+        EdisyonAd = [string]$cand.EdisyonAd
+        Dil = [string]$cand.Dil
+        BolgeGeoId = [int]$cand.BolgeGeoId
+        BolgeKod = [string]$cand.BolgeKod
+        Klavye1 = [string]$cand.Klavye1
+        Klavye2 = [string]$cand.Klavye2
+        SaatDilimi = [string]$cand.SaatDilimi
+        KullaniciAdi = [string]$cand.KullaniciAdi
+        BilgisayarAdi = [string]$cand.BilgisayarAdi
+        Bypass = [bool]$cand.Bypass
+        Vmd = [bool]$cand.Vmd
+    }
+    return @{ Basarili = $true; HataAnahtari = ''; Kayit = $kayit }
+}
+
+function RemoteFormatDogrula {
+    $rf = $script:RemoteFormat
+    if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
+    if ([string]$env:firmware_type -ne 'UEFI') { return @{ Basarili = $false; HataAnahtari = 'remoteHataUefi' } }
+    if (-not (RemoteAileGecerliMi)) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAile' } }
+    if ([int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) {
+        return @{ Basarili = $false; HataAnahtari = 'remoteHataEdisyon' }
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$rf.Dil) -or [string]::IsNullOrWhiteSpace([string]$rf.Klavye1) -or [string]::IsNullOrWhiteSpace([string]$rf.SaatDilimi)) {
+        return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' }
+    }
+    if (-not (KullaniciAdiGecerliMi ([string]$rf.KullaniciAdi))) { return @{ Basarili = $false; HataAnahtari = 'remoteHataKullanici' } }
+    if (-not (RemoteBilgisayarAdiGecerliMi ([string]$rf.BilgisayarAdi))) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBilgisayar' } }
+    $isoYolu = ''
+    if ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya))) { $isoYolu = [string]$script:SonHedefDosya }
+    if (-not $isoYolu) {
+        $isoObj = IsoDosyasiniBul
+        if ($isoObj) { $isoYolu = [string]$isoObj.FullName }
+    }
+    if (-not $isoYolu) { return @{ Basarili = $false; HataAnahtari = 'remoteHataIso' } }
+    $ed = RemoteIsoEdisyonlariniGetir -IsoYolu $isoYolu
+    if (-not $ed.Basarili) { return @{ Basarili = $false; HataAnahtari = 'remoteHataIso' } }
+    $esl = $false
+    foreach ($e in @($ed.Liste)) {
+        if ([int]$e.Index -eq [int]$rf.EdisyonIndex -and [string]$e.Name -eq [string]$rf.EdisyonAd) { $esl = $true; break }
+    }
+    if (-not $esl) { return @{ Basarili = $false; HataAnahtari = 'remoteHataEdisyon' } }
+    $disklar = @(RemoteDiskleriniGetir)
+    return (RemoteAyarDogrula $rf $disklar)
+}
+
+function RemotePanelDogrulaVeKaydet {
+    if (-not $script:RemotePanel) { return $false }
+    $m = $script:Diller[$script:aktifDil]
+    $winNo = -1
+    if ($ComboRemoteWindowsDisk -and $ComboRemoteWindowsDisk.SelectedItem) { $winNo = [int]$ComboRemoteWindowsDisk.SelectedItem.Tag }
+    $disklar = @(RemoteDiskleriniGetir)
+    $script:RemotePanel.Disklar = $disklar
+    $hedef = $null
+    foreach ($d in $disklar) { if ([int]$d.Number -eq $winNo) { $hedef = $d; break } }
+    if (-not $hedef) { RemoteHataGoster 'remoteHataDisk'; return $false }
+    $sil = @()
+    foreach ($tag in @($script:RemotePanel.Secilenler.Keys)) {
+        $parca = ([string]$tag).Split('|', 2)
+        if ($parca.Count -lt 2) { continue }
+        $dNo = 0
+        [void][int]::TryParse($parca[0], [ref]$dNo)
+        $pKey = $parca[1]
+        if ($dNo -ne $winNo) { RemoteHataGoster 'remoteHataBolum'; return $false }
+        $bol = $null
+        foreach ($p in @($hedef.Bolumler)) { if ([string]$p.Key -eq $pKey) { $bol = $p; break } }
+        if (-not $bol) { RemoteHataGoster 'remoteHataBolumKimlik'; return $false }
+        if ([bool]$bol.Korunali) { RemoteHataGoster 'remoteHataKorumali'; return $false }
+        $sil += [pscustomobject]@{
+            DiskNumber = $dNo
+            PartitionNumber = [int]$bol.PartitionNumber
+            Guid = [string]$bol.Guid
+            Offset = [int64]$bol.Offset
+            Size = [int64]$bol.Size
+            GptType = [string]$bol.GptType
+            Label = [string]$bol.Label
+            DriveLetter = [string]$bol.DriveLetter
+            FileSystem = [string]$bol.FileSystem
+            Key = [string]$bol.Key
+        }
+    }
+    if ($sil.Count -lt 1) { RemoteHataGoster 'remoteHataBolum'; return $false }
+    $edIdx = 0
+    $edAd = ''
+    if ($ComboRemoteEdisyon -and $ComboRemoteEdisyon.SelectedItem) {
+        $edIdx = [int]$ComboRemoteEdisyon.SelectedItem.Tag
+        foreach ($e in @($script:RemotePanel.Edisyonlar)) { if ([int]$e.Index -eq $edIdx) { $edAd = [string]$e.Name; break } }
+    }
+    if ($edIdx -le 0 -or -not $edAd) { RemoteHataGoster 'remoteHataEdisyon'; return $false }
+    $dil = ''
+    if ($ComboRemoteDil -and $ComboRemoteDil.SelectedItem) { $dil = [string]$ComboRemoteDil.SelectedItem.Tag }
+    $k1 = ''
+    if ($ComboRemoteKlavye1 -and $ComboRemoteKlavye1.SelectedItem) { $k1 = [string]$ComboRemoteKlavye1.SelectedItem.Tag }
+    $k2 = ''
+    if ($ComboRemoteKlavye2 -and $ComboRemoteKlavye2.SelectedItem) { $k2 = [string]$ComboRemoteKlavye2.SelectedItem.Tag }
+    $geoId = 0
+    $geoKod = ''
+    if ($ComboRemoteBolge -and $ComboRemoteBolge.SelectedItem) {
+        $geoId = [int]$ComboRemoteBolge.SelectedItem.Tag
+        foreach ($b in @(RemoteBolgeListesi)) { if ([int]$b.GeoId -eq $geoId) { $geoKod = [string]$b.Kod; break } }
+    }
+    $saat = ''
+    if ($ComboRemoteSaatDilimi -and $ComboRemoteSaatDilimi.SelectedItem) { $saat = [string]$ComboRemoteSaatDilimi.SelectedItem.Tag }
+    $kullanici = ''
+    if ($TxtRemoteKullaniciAdi) {
+        $hamK = [string]$TxtRemoteKullaniciAdi.Text
+        $kullanici = KullaniciAdiTemizle $hamK
+        if ($kullanici -and -not [string]::Equals($kullanici, $hamK, [System.StringComparison]::Ordinal)) { $TxtRemoteKullaniciAdi.Text = $kullanici }
+    }
+    $bilgisayar = ''
+    if ($TxtRemoteBilgisayarAdi) { $bilgisayar = ([string]$TxtRemoteBilgisayarAdi.Text).Trim() }
+    if (-not (KullaniciAdiGecerliMi $kullanici)) { RemoteHataGoster 'remoteHataKullanici'; return $false }
+    if (-not (RemoteBilgisayarAdiGecerliMi $bilgisayar)) { RemoteHataGoster 'remoteHataBilgisayar'; return $false }
+    $cand = @{
+        Yapilandirildi = $true
+        DiskNumber = $winNo
+        DiskGuid = [string]$hedef.Guid
+        DiskSeri = [string]$hedef.SerialNumber
+        DiskModel = [string]$hedef.FriendlyName
+        DiskBoyut = [int64]$hedef.SizeBytes
+        Silinecek = @($sil)
+        WindowsDisk = $winNo
+        WindowsDiskGuid = [string]$hedef.Guid
+        EdisyonIndex = $edIdx
+        EdisyonAd = $edAd
+        Dil = $dil
+        BolgeGeoId = $geoId
+        BolgeKod = $geoKod
+        Klavye1 = $k1
+        Klavye2 = $k2
+        SaatDilimi = $saat
+        KullaniciAdi = $kullanici
+        BilgisayarAdi = $bilgisayar
+        Bypass = [bool]($ChkRemoteBypass -and $ChkRemoteBypass.IsChecked -eq $true)
+        Vmd = [bool]($ChkRemoteVmd -and $ChkRemoteVmd.IsChecked -eq $true)
+    }
+    $v = RemoteAyarDogrula $cand $disklar
+    if (-not $v.Basarili) { RemoteHataGoster ([string]$v.HataAnahtari); return $false }
+    $script:RemoteFormat = $v.Kayit
+    if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
+    if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+    return $true
+}
+
+function RemoteXmlKacis {
+    param([string]$s)
+    if ($null -eq $s) { return '' }
+    return [System.Security.SecurityElement]::Escape($s)
+}
+
+function RemoteFormatXmlOlustur {
+    param($rf)
+    if ($null -eq $rf) { return '' }
+    $mim = RemoteMimariBul
+    $dil = RemoteXmlKacis ([string]$rf.Dil)
+    $klavye = [string]$rf.Klavye1
+    $k2 = [string]$rf.Klavye2
+    if ($k2) { $klavye = $klavye + ',' + $k2 }
+    $klavye = RemoteXmlKacis $klavye
+    $bilgisayar = RemoteXmlKacis ([string]$rf.BilgisayarAdi)
+    $saat = RemoteXmlKacis ([string]$rf.SaatDilimi)
+    $kullaniciXml = KullaniciAdiXmlMetni ([string]$rf.KullaniciAdi)
+    $diskN = [int]$rf.WindowsDisk
+    $edisyon = [int]$rf.EdisyonIndex
+    $geo = [int]$rf.BolgeGeoId
+    $bolgeKod = RemoteXmlKacis ([string]$rf.BolgeKod)
+    $pk = 'processorArchitecture="' + $mim + '" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"'
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine('<?xml version="1.0" encoding="utf-8"?>')
+    [void]$sb.AppendLine('<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">')
+    [void]$sb.AppendLine('  <settings pass="windowsPE">')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-International-Core-WinPE`" $pk>")
+    [void]$sb.AppendLine("      <SetupUILanguage><UILanguage>$dil</UILanguage></SetupUILanguage>")
+    [void]$sb.AppendLine("      <InputLocale>$klavye</InputLocale>")
+    [void]$sb.AppendLine("      <SystemLocale>$dil</SystemLocale>")
+    [void]$sb.AppendLine("      <UILanguage>$dil</UILanguage>")
+    [void]$sb.AppendLine("      <UserLocale>$dil</UserLocale>")
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-Setup`" $pk>")
+    [void]$sb.AppendLine('      <RunSynchronous>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>1</Order>')
+    [void]$sb.AppendLine('          <Description>Remote Format hazirlik</Description>')
+    [void]$sb.AppendLine('          <Path>cmd.exe /c X:\remote-format-hazirlik.cmd</Path>')
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('      </RunSynchronous>')
+    [void]$sb.AppendLine('      <DiskConfiguration>')
+    [void]$sb.AppendLine('        <WillShowUI>OnError</WillShowUI>')
+    [void]$sb.AppendLine('        <Disk wcm:action="add">')
+    [void]$sb.AppendLine("          <DiskID>$diskN</DiskID>")
+    [void]$sb.AppendLine('          <WillWipeDisk>false</WillWipeDisk>')
+    [void]$sb.AppendLine('          <CreatePartitions>')
+    [void]$sb.AppendLine('            <CreatePartition wcm:action="add">')
+    [void]$sb.AppendLine('              <Order>1</Order>')
+    [void]$sb.AppendLine('              <Type>Primary</Type>')
+    [void]$sb.AppendLine('              <Extend>true</Extend>')
+    [void]$sb.AppendLine('            </CreatePartition>')
+    [void]$sb.AppendLine('          </CreatePartitions>')
+    [void]$sb.AppendLine('          <ModifyPartitions>')
+    [void]$sb.AppendLine('            <ModifyPartition wcm:action="add">')
+    [void]$sb.AppendLine('              <Order>1</Order>')
+    [void]$sb.AppendLine('              <PartitionID>1</PartitionID>')
+    [void]$sb.AppendLine('              <Format>NTFS</Format>')
+    [void]$sb.AppendLine('              <Label>Windows</Label>')
+    [void]$sb.AppendLine('              <Letter>C</Letter>')
+    [void]$sb.AppendLine('            </ModifyPartition>')
+    [void]$sb.AppendLine('          </ModifyPartitions>')
+    [void]$sb.AppendLine('        </Disk>')
+    [void]$sb.AppendLine('      </DiskConfiguration>')
+    [void]$sb.AppendLine('      <ImageInstall>')
+    [void]$sb.AppendLine('        <OSImage>')
+    [void]$sb.AppendLine('          <InstallFrom>')
+    [void]$sb.AppendLine('            <MetaData wcm:action="add">')
+    [void]$sb.AppendLine('              <Key>/IMAGE/INDEX</Key>')
+    [void]$sb.AppendLine("              <Value>$edisyon</Value>")
+    [void]$sb.AppendLine('            </MetaData>')
+    [void]$sb.AppendLine('          </InstallFrom>')
+    [void]$sb.AppendLine('          <InstallTo>')
+    [void]$sb.AppendLine("            <DiskID>$diskN</DiskID>")
+    [void]$sb.AppendLine('            <PartitionID>1</PartitionID>')
+    [void]$sb.AppendLine('          </InstallTo>')
+    [void]$sb.AppendLine('          <WillShowUI>OnError</WillShowUI>')
+    [void]$sb.AppendLine('        </OSImage>')
+    [void]$sb.AppendLine('      </ImageInstall>')
+    [void]$sb.AppendLine('      <UserData>')
+    [void]$sb.AppendLine('        <AcceptEula>true</AcceptEula>')
+    [void]$sb.AppendLine('        <ProductKey><Key /></ProductKey>')
+    [void]$sb.AppendLine('      </UserData>')
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine('  </settings>')
+    [void]$sb.AppendLine('  <settings pass="specialize">')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-Shell-Setup`" $pk>")
+    [void]$sb.AppendLine("      <ComputerName>$bilgisayar</ComputerName>")
+    [void]$sb.AppendLine("      <TimeZone>$saat</TimeZone>")
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-Deployment`" $pk>")
+    [void]$sb.AppendLine('      <RunSynchronous>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>1</Order>')
+    [void]$sb.AppendLine('          <Path>reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v BypassNRO /t REG_DWORD /d 1 /f</Path>')
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>2</Order>')
+    [void]$sb.AppendLine('          <Path>reg load HKU\RFDEF C:\Users\Default\NTUSER.DAT</Path>')
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>3</Order>')
+    [void]$sb.AppendLine("          <Path>reg add `"HKU\RFDEF\Control Panel\International\Geo`" /v Nation /t REG_SZ /d $geo /f</Path>")
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>4</Order>')
+    [void]$sb.AppendLine("          <Path>reg add `"HKU\RFDEF\Control Panel\International\Geo`" /v Name /t REG_SZ /d $bolgeKod /f</Path>")
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('        <RunSynchronousCommand wcm:action="add">')
+    [void]$sb.AppendLine('          <Order>5</Order>')
+    [void]$sb.AppendLine('          <Path>reg unload HKU\RFDEF</Path>')
+    [void]$sb.AppendLine('        </RunSynchronousCommand>')
+    [void]$sb.AppendLine('      </RunSynchronous>')
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine('  </settings>')
+    [void]$sb.AppendLine('  <settings pass="oobeSystem">')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-International-Core`" $pk>")
+    [void]$sb.AppendLine("      <InputLocale>$klavye</InputLocale>")
+    [void]$sb.AppendLine("      <SystemLocale>$dil</SystemLocale>")
+    [void]$sb.AppendLine("      <UILanguage>$dil</UILanguage>")
+    [void]$sb.AppendLine("      <UserLocale>$dil</UserLocale>")
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine("    <component name=`"Microsoft-Windows-Shell-Setup`" $pk>")
+    [void]$sb.AppendLine('      <OOBE>')
+    [void]$sb.AppendLine('        <HideEULAPage>true</HideEULAPage>')
+    [void]$sb.AppendLine('        <HideLocalAccountScreen>true</HideLocalAccountScreen>')
+    [void]$sb.AppendLine('        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>')
+    [void]$sb.AppendLine('        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>')
+    [void]$sb.AppendLine('        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>')
+    [void]$sb.AppendLine('        <ProtectYourPC>3</ProtectYourPC>')
+    [void]$sb.AppendLine('      </OOBE>')
+    [void]$sb.AppendLine('      <UserAccounts>')
+    [void]$sb.AppendLine('        <LocalAccounts>')
+    [void]$sb.AppendLine('          <LocalAccount wcm:action="add">')
+    [void]$sb.AppendLine("            <Name>$kullaniciXml</Name>")
+    [void]$sb.AppendLine("            <DisplayName>$kullaniciXml</DisplayName>")
+    [void]$sb.AppendLine('            <Group>Administrators</Group>')
+    [void]$sb.AppendLine('            <Password><Value></Value><PlainText>false</PlainText></Password>')
+    [void]$sb.AppendLine('          </LocalAccount>')
+    [void]$sb.AppendLine('        </LocalAccounts>')
+    [void]$sb.AppendLine('      </UserAccounts>')
+    [void]$sb.AppendLine('    </component>')
+    [void]$sb.AppendLine('  </settings>')
+    [void]$sb.AppendLine('</unattend>')
+    return $sb.ToString()
+}
+
+function RemoteFormatXmlDogrula {
+    param([string]$xml, $rf)
+    if ([string]::IsNullOrWhiteSpace($xml) -or $null -eq $rf) { return $false }
+    for ($i = 0; $i -lt $xml.Length; $i++) {
+        if ([int]$xml[$i] -gt 127) { return $false }
+    }
+    $doc = $null
+    try {
+        $doc = New-Object System.Xml.XmlDocument
+        $doc.XmlResolver = $null
+        $doc.LoadXml($xml)
+    } catch { return $false }
+    $kullanici = [string]$rf.KullaniciAdi
+    $bilgisayar = [string]$rf.BilgisayarAdi
+    if (-not (KullaniciAdiGecerliMi $kullanici)) { return $false }
+    if (-not (RemoteBilgisayarAdiGecerliMi $bilgisayar)) { return $false }
+    $beklenenXml = KullaniciAdiXmlMetni $kullanici
+    if (-not $xml.Contains('<Name>' + $beklenenXml + '</Name>')) { return $false }
+    if (-not $xml.Contains('<DisplayName>' + $beklenenXml + '</DisplayName>')) { return $false }
+    $nName = $doc.SelectSingleNode('//*[local-name()="LocalAccount"]/*[local-name()="Name"]')
+    $nDisp = $doc.SelectSingleNode('//*[local-name()="LocalAccount"]/*[local-name()="DisplayName"]')
+    $nComp = $doc.SelectSingleNode('//*[local-name()="ComputerName"]')
+    if (-not $nName -or -not $nDisp -or -not $nComp) { return $false }
+    if (-not [string]::Equals($nName.InnerText, $kullanici, [System.StringComparison]::Ordinal)) { return $false }
+    if (-not [string]::Equals($nDisp.InnerText, $kullanici, [System.StringComparison]::Ordinal)) { return $false }
+    if (-not [string]::Equals($nComp.InnerText, $bilgisayar, [System.StringComparison]::Ordinal)) { return $false }
+    if ($xml -match '(?i)logonpasswordchg') { return $false }
+    if ($xml -match '(?i)net\s+user') { return $false }
+    if ($doc.SelectSingleNode('//*[local-name()="FirstLogonCommands"]')) { return $false }
+    if ($doc.SelectSingleNode('//*[local-name()="CommandLine"]')) { return $false }
+    $nLocal = $doc.SelectSingleNode('//*[local-name()="LocalAccount"]')
+    if (-not $nLocal) { return $false }
+    $nPw = $nLocal.SelectSingleNode('./*[local-name()="Password"]')
+    if (-not $nPw) { return $false }
+    $nVal = $nPw.SelectSingleNode('./*[local-name()="Value"]')
+    if (-not $nVal -or $nVal.InnerText.Trim() -ne '') { return $false }
+    $nKey = $doc.SelectSingleNode('//*[local-name()="ProductKey"]/*[local-name()="Key"]')
+    if (-not $nKey -or $nKey.InnerText.Trim() -ne '') { return $false }
+    $nDiskId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="DiskID"]')
+    if (-not $nDiskId -or [int]$nDiskId.InnerText -ne [int]$rf.WindowsDisk) { return $false }
+    $nImg = $doc.SelectSingleNode('//*[local-name()="ImageInstall"]/*[local-name()="OSImage"]/*[local-name()="InstallFrom"]/*[local-name()="MetaData"]/*[local-name()="Value"]')
+    if (-not $nImg -or [int]$nImg.InnerText -ne [int]$rf.EdisyonIndex) { return $false }
+    return $true
+}
+
+function RemoteFormatVeriJsonOlustur {
+    param($rf, $medya)
+    $sil = @()
+    foreach ($s in @($rf.Silinecek)) {
+        $sil += [ordered]@{
+            diskNumara = [int]$s.DiskNumber
+            bolumNumara = [int]$s.PartitionNumber
+            guid = [string]$s.Guid
+            offset = [int64]$s.Offset
+            boyut = [int64]$s.Size
+            gptTur = [string]$s.GptType
+            surucuHarfi = [string]$s.DriveLetter
+            etiket = [string]$s.Label
+            dosyaSistemi = [string]$s.FileSystem
+        }
+    }
+    $veri = [ordered]@{
+        surum = 1
+        olusturma = (Get-Date).ToString('o')
+        hedefDisk = [ordered]@{
+            numara = [int]$rf.WindowsDisk
+            guid = [string]$rf.WindowsDiskGuid
+            model = [string]$rf.DiskModel
+            seri = [string]$rf.DiskSeri
+            boyut = [int64]$rf.DiskBoyut
+        }
+        medya = [ordered]@{
+            harf = if ($medya) { [string]$medya.Harf } else { '' }
+            diskNumara = if ($medya) { [int]$medya.DiskNumber } else { -1 }
+            bolumNumara = if ($medya) { [int]$medya.PartitionNumber } else { 0 }
+            guid = if ($medya) { [string]$medya.PartitionGuid } else { '' }
+            offset = if ($medya) { [int64]$medya.Offset } else { [int64]0 }
+            boyut = if ($medya) { [int64]$medya.SizeBytes } else { [int64]0 }
+            korunacak = $true
+        }
+        silinecek = @($sil)
+        ayarlar = [ordered]@{
+            edisyonIndex = [int]$rf.EdisyonIndex
+            edisyon = [string]$rf.EdisyonAd
+            dil = [string]$rf.Dil
+            bolgeGeoId = [int]$rf.BolgeGeoId
+            bolgeKod = [string]$rf.BolgeKod
+            klavye1 = [string]$rf.Klavye1
+            klavye2 = [string]$rf.Klavye2
+            saatDilimi = [string]$rf.SaatDilimi
+            kullaniciAdi = [string]$rf.KullaniciAdi
+            bilgisayarAdi = [string]$rf.BilgisayarAdi
+            bypass = [bool]$rf.Bypass
+            vmd = [bool]$rf.Vmd
+        }
+    }
+    return ($veri | ConvertTo-Json -Depth 8)
+}
+
+function RemoteFormatHazirlikBetigiOlustur {
+    param($rf, $medya, $tumBolumler)
+    $diskNo = [int]$rf.WindowsDisk
+    $diskGuid = ([string]$rf.WindowsDiskGuid).Trim().Trim('{','}').ToLowerInvariant()
+    if (-not $diskGuid) { $diskGuid = ([string]$rf.DiskGuid).Trim().Trim('{','}').ToLowerInvariant() }
+    $tum = @($tumBolumler | Sort-Object PartitionNumber)
+    $secili = @($rf.Silinecek | Sort-Object PartitionNumber)
+    $seciliNo = @{}
+    foreach ($s in $secili) { $seciliNo[[int]$s.PartitionNumber] = $true }
+    $kalan = @($tum | Where-Object { -not $seciliNo.ContainsKey([int]$_.PartitionNumber) })
+
+    $dogrula = New-Object System.Collections.Generic.List[string]
+    $dogrula.Add("select disk $diskNo")
+    $dogrula.Add('detail disk')
+    $onceOffsetler = @()
+    $onceTurler = @()
+    foreach ($p in $tum) {
+        $dogrula.Add(("select partition {0}" -f [int]$p.PartitionNumber))
+        $dogrula.Add('detail partition')
+        $onceOffsetler += [string]([int64]$p.Offset)
+        if ([string]$p.GptType) { $onceTurler += ([string]$p.GptType).Trim().Trim('{','}').ToLowerInvariant() }
+    }
+    $sonra = New-Object System.Collections.Generic.List[string]
+    $sonra.Add("select disk $diskNo")
+    $sonra.Add('detail disk')
+    $sonraOffsetler = @()
+    $sonraIdx = 0
+    foreach ($p in $kalan) {
+        $sonraIdx++
+        $sonra.Add(("select partition {0}" -f $sonraIdx))
+        $sonra.Add('detail partition')
+        $sonraOffsetler += [string]([int64]$p.Offset)
+    }
+    $sil = New-Object System.Collections.Generic.List[string]
+    $sil.Add("select disk $diskNo")
+    $silSirali = @($secili | Sort-Object PartitionNumber -Descending)
+    foreach ($s in $silSirali) {
+        $sil.Add(("select partition {0}" -f [int]$s.PartitionNumber))
+        $sil.Add('delete partition override')
+    }
+    $silOffsetler = @()
+    foreach ($s in $secili) { $silOffsetler += [string]([int64]$s.Offset) }
+    $onceOffsetler = @($onceOffsetler | Where-Object { $_ -and $_ -ne '0' } | Select-Object -Unique)
+    $sonraOffsetler = @($sonraOffsetler | Where-Object { $_ -and $_ -ne '0' } | Select-Object -Unique)
+    $silOffsetler = @($silOffsetler | Where-Object { $_ -and $_ -ne '0' } | Select-Object -Unique)
+    $onceTurler = @($onceTurler | Where-Object { $_ } | Select-Object -Unique)
+
+    $cmd = New-Object System.Collections.Generic.List[string]
+    $cmd.Add('@echo off')
+    $cmd.Add('setlocal EnableExtensions')
+    $cmd.Add('set "LOG=X:\remote-format.log"')
+    $cmd.Add('echo [remote-format] baslatiliyor>"%LOG%"')
+    $cmd.Add('if not exist "X:\remote-format-dogrula.txt" goto :hata_dosya')
+    $cmd.Add('if not exist "X:\remote-format-sil.txt" goto :hata_dosya')
+    $cmd.Add('if not exist "X:\remote-format-sonra.txt" goto :hata_dosya')
+    $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-dogrula.txt > X:\remote-format-dogrula.out 2>&1')
+    $onceKontroller = @()
+    if ($diskGuid) { $onceKontroller += $diskGuid }
+    $onceKontroller += $onceOffsetler
+    $onceKontroller += $onceTurler
+    foreach ($k in @($onceKontroller | Select-Object -Unique)) {
+        $kk = ([string]$k) -replace '"', ''
+        if (-not $kk) { continue }
+        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-dogrula.out >nul' -f $kk))
+        $cmd.Add('if errorlevel 1 goto :hata_dogrula')
+    }
+    $cmd.Add('echo [remote-format] dogrulama basarili>>"%LOG%"')
+    $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-sil.txt >>"%LOG%" 2>&1')
+    $cmd.Add('if errorlevel 1 goto :hata_sil')
+    $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-sonra.txt > X:\remote-format-sonra.out 2>&1')
+    $cmd.Add('if errorlevel 1 goto :hata_sil')
+    if ($diskGuid) {
+        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $diskGuid))
+        $cmd.Add('if errorlevel 1 goto :hata_sil')
+    }
+    foreach ($off in $silOffsetler) {
+        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $off))
+        $cmd.Add('if not errorlevel 1 goto :hata_sil')
+    }
+    foreach ($off in $sonraOffsetler) {
+        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $off))
+        $cmd.Add('if errorlevel 1 goto :hata_sil')
+    }
+    $cmd.Add('echo [remote-format] tamam>>"%LOG%"')
+    $cmd.Add('exit /b 0')
+    $cmd.Add(':hata_dogrula')
+    $cmd.Add('echo [remote-format] HATA: disk veya bolum kimligi dogrulanamadi>>"%LOG%"')
+    $cmd.Add('type X:\remote-format-dogrula.out >>"%LOG%" 2>nul')
+    $cmd.Add('exit /b 1')
+    $cmd.Add(':hata_sil')
+    $cmd.Add('echo [remote-format] HATA: bolum silinemedi veya dogrulanamadi>>"%LOG%"')
+    $cmd.Add('type X:\remote-format-sonra.out >>"%LOG%" 2>nul')
+    $cmd.Add('exit /b 2')
+    $cmd.Add(':hata_dosya')
+    $cmd.Add('echo [remote-format] HATA: hazirlik dosyalari bulunamadi>>"%LOG%"')
+    $cmd.Add('exit /b 3')
+    $crlf = "`r`n"
+    return @{
+        Hazirlik = (($cmd -join $crlf) + $crlf)
+        Dogrula = (($dogrula -join $crlf) + $crlf)
+        Sil = (($sil -join $crlf) + $crlf)
+        Sonra = (($sonra -join $crlf) + $crlf)
+    }
+}
+
+function RemoteFormatPaketiniOlustur {
+    param($res)
+    $rf = $script:RemoteFormat
+    if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
+    $xml = RemoteFormatXmlOlustur $rf
+    if (-not (RemoteFormatXmlDogrula $xml $rf)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
+    $disklar = @(RemoteDiskleriniGetir)
+    $hedef = $null
+    foreach ($d in $disklar) {
+        if ([int]$d.Number -eq [int]$rf.WindowsDisk -and [string]::Equals([string]$d.Guid, [string]$rf.WindowsDiskGuid, [System.StringComparison]::OrdinalIgnoreCase)) { $hedef = $d; break }
+    }
+    if (-not $hedef) { return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' } }
+    $tum = @($hedef.Bolumler)
+    if ($tum.Count -lt 1) { return @{ Basarili = $false; HataAnahtari = 'remoteHataDisk' } }
+    $medya = $null
+    if ($res) {
+        $medya = @{
+            Harf = [string]$res.Harf
+            DiskNumber = [int]$res.DiskNumber
+            PartitionNumber = [int]$res.PartitionNumber
+            PartitionGuid = [string]$res.PartitionGuid
+            Offset = [int64]$res.Offset
+            SizeBytes = [int64]$res.SizeBytes
+        }
+    }
+    if (-not $medya -or -not $medya.Harf -or $medya.PartitionNumber -le 0) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
+    $medyaVar = $false
+    foreach ($p in $tum) {
+        if ([int]$p.PartitionNumber -eq [int]$medya.PartitionNumber -and [int64]$p.Offset -eq [int64]$medya.Offset) { $medyaVar = $true; break }
+    }
+    if (-not $medyaVar) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBolumKimlik' } }
+    $silGuncel = @()
+    foreach ($s in @($rf.Silinecek)) {
+        $esl = $null
+        foreach ($p in $tum) {
+            if ([string]$p.Key -eq [string]$s.Key -and [int]$p.PartitionNumber -eq [int]$s.PartitionNumber -and [int64]$p.Offset -eq [int64]$s.Offset) { $esl = $p; break }
+        }
+        if (-not $esl) { return @{ Basarili = $false; HataAnahtari = 'remoteHataBolumKimlik' } }
+        $silGuncel += [pscustomobject]@{
+            DiskNumber = [int]$esl.DiskNumber
+            PartitionNumber = [int]$esl.PartitionNumber
+            Guid = [string]$esl.Guid
+            Offset = [int64]$esl.Offset
+            Size = [int64]$esl.Size
+            SizeGB = [double]$esl.SizeGB
+            GptType = [string]$esl.GptType
+            Label = [string]$esl.Label
+            DriveLetter = [string]$esl.DriveLetter
+            FileSystem = [string]$esl.FileSystem
+            Key = [string]$esl.Key
+        }
+    }
+    $rfPaket = @{} + $rf
+    $rfPaket.Silinecek = @($silGuncel)
+    $json = RemoteFormatVeriJsonOlustur $rfPaket $medya
+    $betik = RemoteFormatHazirlikBetigiOlustur $rfPaket $medya $tum
+    $klasor = Join-Path $script:HazirlikKlasoru 'RemoteFormat'
+    $yollar = @{
+        Xml = Join-Path $klasor 'Autounattend.xml'
+        Hazirlik = Join-Path $klasor 'remote-format-hazirlik.cmd'
+        Dogrula = Join-Path $klasor 'remote-format-dogrula.txt'
+        Sil = Join-Path $klasor 'remote-format-sil.txt'
+        Sonra = Join-Path $klasor 'remote-format-sonra.txt'
+        Json = Join-Path $klasor 'remote-format-veri.json'
+    }
+    try {
+        if (Test-Path -LiteralPath $klasor) { Remove-Item -LiteralPath $klasor -Recurse -Force -ErrorAction Stop }
+        New-Item -ItemType Directory -Path $klasor -Force -ErrorAction Stop | Out-Null
+        $utf8 = New-Object System.Text.UTF8Encoding $false
+        $ascii = [System.Text.Encoding]::ASCII
+        [System.IO.File]::WriteAllText($yollar.Xml, $xml, $utf8)
+        [System.IO.File]::WriteAllText($yollar.Hazirlik, [string]$betik.Hazirlik, $ascii)
+        [System.IO.File]::WriteAllText($yollar.Dogrula, [string]$betik.Dogrula, $ascii)
+        [System.IO.File]::WriteAllText($yollar.Sil, [string]$betik.Sil, $ascii)
+        [System.IO.File]::WriteAllText($yollar.Sonra, [string]$betik.Sonra, $ascii)
+        [System.IO.File]::WriteAllText($yollar.Json, $json, $utf8)
+        if (-not [string]::Equals([System.IO.File]::ReadAllText($yollar.Xml, $utf8), $xml, [System.StringComparison]::Ordinal)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
+        if (-not [string]::Equals([System.IO.File]::ReadAllText($yollar.Hazirlik, $ascii), [string]$betik.Hazirlik, [System.StringComparison]::Ordinal)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
+        $jsonGeri = $null
+        try { $jsonGeri = ([System.IO.File]::ReadAllText($yollar.Json, $utf8) | ConvertFrom-Json) } catch { $jsonGeri = $null }
+        if (-not $jsonGeri -or -not $jsonGeri.hedefDisk) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
+    } catch {
+        return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' }
+    }
+    return @{
+        Basarili = $true
+        HataAnahtari = ''
+        Xml = $xml
+        Hazirlik = [string]$betik.Hazirlik
+        Dogrula = [string]$betik.Dogrula
+        Sil = [string]$betik.Sil
+        Sonra = [string]$betik.Sonra
+        Json = $json
+        Klasor = $klasor
+    }
 }
 
 function KurulumSonuTemizlikScriptiOlustur {
@@ -9404,25 +11304,39 @@ $BtnBolumOlustur.Add_Click({
         GenelMesajGoster ({ param($m) @{ Baslik = 'Yetki'; Mesaj = 'Bu işlem için uygulamayı yönetici olarak çalıştırın.' } })
         return
     }
-    $hamAd = [string]$TxtKullaniciAdi.Text
-    $hesapAdi = KullaniciAdiTemizle $hamAd
-    $hesapOlusturSecili = ($ChkHesapOlustur.IsChecked -eq $true)
-    if ($hesapOlusturSecili -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
-        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.hesapAdiGecersiz } })
-        return
-    }
-    if ($hesapOlusturSecili -and -not [string]::Equals($hesapAdi, $hamAd, [System.StringComparison]::Ordinal)) {
-        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
-        return
-    }
+    $remoteAktif = [bool]($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true)
+    $remoteAyar = $null
+    if ($remoteAktif) {
+        $rd = RemoteFormatDogrula
+        if (-not $rd.Basarili) {
+            RemoteHataGoster ([string]$rd.HataAnahtari)
+            return
+        }
+        $remoteAyar = $script:RemoteFormat
+        if ([bool]$remoteAyar.Vmd -and $script:Tarama -and $script:Tarama.VmdVar) { try { [void](VMDSurucuyuIndir) } catch {} }
+        $hesapAdi = [string]$remoteAyar.KullaniciAdi
+        $hesapOlusturSecili = $false
+    } else {
+        $hamAd = [string]$TxtKullaniciAdi.Text
+        $hesapAdi = KullaniciAdiTemizle $hamAd
+        $hesapOlusturSecili = ($ChkHesapOlustur.IsChecked -eq $true)
+        if ($hesapOlusturSecili -and -not (KullaniciAdiGecerliMi $hesapAdi)) {
+            GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.hesapAdiGecersiz } })
+            return
+        }
+        if ($hesapOlusturSecili -and -not [string]::Equals($hesapAdi, $hamAd, [System.StringComparison]::Ordinal)) {
+            GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
+            return
+        }
 
-    # Tiklama anindaki ayarlari dondur (snapshot) ve dogrula
-    if ($ChkVmd.IsChecked -eq $true -and $script:Tarama -and $script:Tarama.VmdVar) { try { [void](VMDSurucuyuIndir) } catch {} }
-    KurulumAyarlariniYaz
-    $ayarlar = $script:SonKurulumAyarlari
-    if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
-        GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
-        return
+        # Tiklama anindaki ayarlari dondur (snapshot) ve dogrula
+        if ($ChkVmd.IsChecked -eq $true -and $script:Tarama -and $script:Tarama.VmdVar) { try { [void](VMDSurucuyuIndir) } catch {} }
+        KurulumAyarlariniYaz
+        $ayarlar = $script:SonKurulumAyarlari
+        if (-not (KurulumAyarlariDogrula $ayarlar $hesapAdi $hesapOlusturSecili)) {
+            GenelMesajGoster ({ param($m) @{ Baslik = $m.genelHataBaslik; Mesaj = $m.ayarDogrulanamadi } })
+            return
+        }
     }
 
     KurulumGirdileriniKilitle $true
@@ -9436,15 +11350,39 @@ $BtnBolumOlustur.Add_Click({
     $BtnBolumOlustur.IsEnabled = $false
 
     $script:BolumOlusturM = $m
-    $script:BolumSecenek = @{
-        Bypass          = [bool]$ayarlar.Bypass
-        YerelHesap      = [bool]$ayarlar.YerelHesap
-        HesapOlustur    = [bool]$ayarlar.HesapOlustur
-        Vmd             = ($ChkVmd.IsChecked -eq $true)
-        Hazirlik        = $script:HazirlikKlasoru
-        KullaniciAdi    = [string]$ayarlar.KullaniciAdi
-        KullaniciAdiXml = [string]$ayarlar.KullaniciAdiXml
-        AutounattendXml = [string]$ayarlar.Xml
+    if ($remoteAktif) {
+        $script:BolumSecenek = @{
+            Bypass          = [bool]$remoteAyar.Bypass
+            YerelHesap      = $false
+            HesapOlustur    = $false
+            Vmd             = [bool]$remoteAyar.Vmd
+            Hazirlik        = $script:HazirlikKlasoru
+            KullaniciAdi    = [string]$remoteAyar.KullaniciAdi
+            KullaniciAdiXml = KullaniciAdiXmlMetni ([string]$remoteAyar.KullaniciAdi)
+            AutounattendXml = ''
+            Remote          = $true
+            RemoteAyar      = $remoteAyar
+            RemoteXml       = ''
+            RemoteHazirlik  = ''
+            RemoteDogrula   = ''
+            RemoteSil       = ''
+            RemoteSonra     = ''
+            RemoteJson      = ''
+            RemoteBilgisayar = [string]$remoteAyar.BilgisayarAdi
+        }
+    } else {
+        $script:BolumSecenek = @{
+            Bypass          = [bool]$ayarlar.Bypass
+            YerelHesap      = [bool]$ayarlar.YerelHesap
+            HesapOlustur    = [bool]$ayarlar.HesapOlustur
+            Vmd             = ($ChkVmd.IsChecked -eq $true)
+            Hazirlik        = $script:HazirlikKlasoru
+            KullaniciAdi    = [string]$ayarlar.KullaniciAdi
+            KullaniciAdiXml = [string]$ayarlar.KullaniciAdiXml
+            AutounattendXml = [string]$ayarlar.Xml
+            Remote          = $false
+            RemoteBilgisayar = ''
+        }
     }
 
     $shrink = 14GB
@@ -9544,7 +11482,7 @@ $result
     $script:BolumOlusturJob = Start-Job -ScriptBlock ([scriptblock]::Create($jobScript)) -ArgumentList $shrink, $script:BolumDurumDosyasi
 
     $isoJobScript = @'
-param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik, $autounattendXml, $hesapAdi)
+param($harf, $iso, $hazirlik, $bypass, $yerelHesap, $hesapOlustur, $vmd, $durum, $kurulumTemizlik, $remote, $remoteXml, $remoteHazirlik, $remoteDogrula, $remoteSil, $remoteSonra, $remoteJson, $remoteKullanici, $remoteBilgisayar, $autounattendXml, $hesapAdi)
 $result = @{ Success = $false; Harf = $harf; Error = '' }
 $mounted = $false
 $isoBaglanti = $null
@@ -9590,8 +11528,69 @@ try {
     $kod = $LASTEXITCODE
     if ($kod -ge 8) { $result.HataAnahtari = 'isoKopyalanamadi'; $result.HataArg = $kod; throw "Dosyalar kopyalanamadı (robocopy kodu $kod)." }
     DurumYaz 'isoAyarlariUygulaniyor'
+    $remoteDosyalar = $null
+    if ($remote) {
+        if ([string]::IsNullOrEmpty($remoteXml) -or [string]::IsNullOrEmpty($remoteHazirlik) -or [string]::IsNullOrEmpty($remoteDogrula) -or [string]::IsNullOrEmpty($remoteSil) -or [string]::IsNullOrEmpty($remoteSonra) -or [string]::IsNullOrEmpty($remoteJson)) {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        $remoteDosyalar = @{
+            'remote-format-hazirlik.cmd' = [string]$remoteHazirlik
+            'remote-format-dogrula.txt' = [string]$remoteDogrula
+            'remote-format-sil.txt' = [string]$remoteSil
+            'remote-format-sonra.txt' = [string]$remoteSonra
+            'remote-format-veri.json' = [string]$remoteJson
+        }
+        try {
+            $docR = New-Object System.Xml.XmlDocument
+            $docR.LoadXml([string]$remoteXml)
+        } catch {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        if ([string]$remoteXml -match '(?i)logonpasswordchg' -or [string]$remoteXml -match '(?i)net\s+user' -or
+            $docR.SelectSingleNode('//*[local-name()="FirstLogonCommands"]') -or
+            $docR.SelectSingleNode('//*[local-name()="CommandLine"]')) {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        $rAd = [string]$remoteKullanici
+        $rBil = [string]$remoteBilgisayar
+        $rLocal = $docR.SelectSingleNode('//*[local-name()="LocalAccounts"]/*[local-name()="LocalAccount"]')
+        $rName = $null
+        $rDisp = $null
+        $rPw = $null
+        if ($rLocal) {
+            $rName = $rLocal.SelectSingleNode('./*[local-name()="Name"]')
+            $rDisp = $rLocal.SelectSingleNode('./*[local-name()="DisplayName"]')
+            $rPw = $rLocal.SelectSingleNode('./*[local-name()="Password"]/*[local-name()="Value"]')
+        }
+        $rComp = $docR.SelectSingleNode('//*[local-name()="ComputerName"]')
+        if (-not $rLocal -or -not $rName -or -not $rDisp -or -not $rPw -or -not $rComp -or
+            [string]::IsNullOrWhiteSpace($rAd) -or [string]::IsNullOrWhiteSpace($rBil) -or
+            -not [string]::Equals($rName.InnerText, $rAd, [System.StringComparison]::Ordinal) -or
+            -not [string]::Equals($rDisp.InnerText, $rAd, [System.StringComparison]::Ordinal) -or
+            -not [string]::Equals($rComp.InnerText, $rBil, [System.StringComparison]::Ordinal) -or
+            $rPw.InnerText.Trim() -ne '') {
+            $result.HataAnahtari = 'isoAyarDogrulanamadi'
+            throw 'Kurulum ayarları doğrulanamadı.'
+        }
+        $asciiR = [System.Text.Encoding]::ASCII
+        $utf8R = New-Object System.Text.UTF8Encoding $false
+        foreach ($ad in @('remote-format-hazirlik.cmd','remote-format-dogrula.txt','remote-format-sil.txt','remote-format-sonra.txt','remote-format-veri.json')) {
+            $yol = Join-Path $hedef $ad
+            $kodlama = $asciiR
+            if ($ad -eq 'remote-format-veri.json') { $kodlama = $utf8R }
+            [System.IO.File]::WriteAllText($yol, [string]$remoteDosyalar[$ad], $kodlama)
+            $geriDosya = [System.IO.File]::ReadAllText($yol, $kodlama)
+            if (-not [string]::Equals($geriDosya, [string]$remoteDosyalar[$ad], [System.StringComparison]::Ordinal)) {
+                $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                throw 'Kurulum ayarları doğrulanamadı.'
+            }
+        }
+    }
     $aa = $null
-    if ($bypass -or $yerelHesap -or $hesapOlustur) {
+    if ($bypass -or $yerelHesap -or $hesapOlustur -or $remote) {
         if ([string]::IsNullOrEmpty($autounattendXml)) { $result.HataAnahtari = 'isoAutounattendYok'; throw 'Kurulum seçenek dosyası (autounattend.xml) bulunamadı.' }
         $doc = $null
         try {
@@ -9667,6 +11666,22 @@ try {
                         throw 'WIM içindeki Autounattend.xml doğrulanamadı.'
                     }
                 }
+                if ($aa -and $remote) {
+                    try {
+                        foreach ($ad in @('remote-format-hazirlik.cmd','remote-format-dogrula.txt','remote-format-sil.txt','remote-format-sonra.txt','remote-format-veri.json')) {
+                            $wimDosya = Join-Path $mnt $ad
+                            Copy-Item -LiteralPath (Join-Path $hedef $ad) -Destination $wimDosya -Force -ErrorAction Stop
+                            $wimIcerik = [System.IO.File]::ReadAllText($wimDosya, (New-Object System.Text.UTF8Encoding $false))
+                            if (-not [string]::Equals($wimIcerik, [string]$remoteDosyalar[$ad], [System.StringComparison]::Ordinal)) {
+                                $result.HataAnahtari = 'isoAyarDogrulanamadi'
+                                throw 'WIM içindeki uzak kurulum dosyası doğrulanamadı.'
+                            }
+                        }
+                    } catch {
+                        if (-not $result.HataAnahtari) { $result.HataAnahtari = 'isoAyarDogrulanamadi' }
+                        throw 'WIM içindeki uzak kurulum dosyası doğrulanamadı.'
+                    }
+                }
                 if ($aa -and $bypass) {
                     $hive = Join-Path $mnt 'Windows\System32\config\SYSTEM'
                     $regYuklendi = $false
@@ -9738,7 +11753,7 @@ $result
             $script:BolumIsoJob = $null
             $mm = $script:BolumOlusturM
             if ($res -and $res.Success) {
-                $bcdHata = OnyuklemeKaydiniOlustur $res.Harf $mm
+                $bcdHata = OnyuklemeKaydiniOlustur $res.Harf $mm -remote:([bool]($script:BolumSecenek -and $script:BolumSecenek.Remote))
                 if ($bcdHata) {
                     if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
                     KurulumGirdileriniKilitle $false
@@ -9804,7 +11819,36 @@ $result
                 if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
                 $kurulumTemizlikScripti = ''
                 try { $kurulumTemizlikScripti = KurulumSonuTemizlikScriptiOlustur $res } catch { $kurulumTemizlikScripti = '' }
-                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.HesapOlustur, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti, $script:BolumSecenek.AutounattendXml, $script:BolumSecenek.KullaniciAdi
+                $remotePaketHata = ''
+                if ($script:BolumSecenek -and $script:BolumSecenek.Remote) {
+                    $paket = RemoteFormatPaketiniOlustur $res
+                    if (-not $paket -or -not $paket.Basarili) {
+                        $remotePaketHata = 'remoteHataAyar'
+                        if ($paket -and $paket.HataAnahtari) { $remotePaketHata = [string]$paket.HataAnahtari }
+                    } else {
+                        $script:BolumSecenek.AutounattendXml = [string]$paket.Xml
+                        $script:BolumSecenek.RemoteXml = [string]$paket.Xml
+                        $script:BolumSecenek.RemoteHazirlik = [string]$paket.Hazirlik
+                        $script:BolumSecenek.RemoteDogrula = [string]$paket.Dogrula
+                        $script:BolumSecenek.RemoteSil = [string]$paket.Sil
+                        $script:BolumSecenek.RemoteSonra = [string]$paket.Sonra
+                        $script:BolumSecenek.RemoteJson = [string]$paket.Json
+                    }
+                }
+                if ($remotePaketHata) {
+                    $script:BolumOlusturTimer.Stop()
+                    if ($PnlBolumIslem) { $PnlBolumIslem.Visibility = 'Collapsed' }
+                    KurulumGirdileriniKilitle $false
+                    $hataMetni = [string]$mm.remoteHataAyar
+                    if ($mm.ContainsKey($remotePaketHata)) { $hataMetni = [string]$mm[$remotePaketHata] }
+                    $TxtAdim3Durum.Text = ($mm.bolumHata -f $hataMetni)
+                    $TxtAdim3Durum.Foreground = $RenkDonusturucu.ConvertFromString('#FB7185')
+                    if ($window) { $window.Activate() }
+                    if (Get-Command AdimDurumlariniGuncelle -ErrorAction SilentlyContinue) { AdimDurumlariniGuncelle }
+                    if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+                    return
+                }
+                $script:BolumIsoJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:BolumIsoJobScript)) -ArgumentList $hh, $script:BolumIsoKaynak, $script:BolumSecenek.Hazirlik, $script:BolumSecenek.Bypass, $script:BolumSecenek.YerelHesap, $script:BolumSecenek.HesapOlustur, $script:BolumSecenek.Vmd, $script:BolumDurumDosyasi, $kurulumTemizlikScripti, [bool]$script:BolumSecenek.Remote, $script:BolumSecenek.RemoteXml, $script:BolumSecenek.RemoteHazirlik, $script:BolumSecenek.RemoteDogrula, $script:BolumSecenek.RemoteSil, $script:BolumSecenek.RemoteSonra, $script:BolumSecenek.RemoteJson, $script:BolumSecenek.KullaniciAdi, $script:BolumSecenek.RemoteBilgisayar, $script:BolumSecenek.AutounattendXml, $script:BolumSecenek.KullaniciAdi
                 $script:BolumOlusturTimer.Start()
                 return
             } else {
@@ -10071,6 +12115,74 @@ $TxtKullaniciAdi.Add_LostFocus({
 })
 $ChkVmd.Add_Checked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
 $ChkVmd.Add_Unchecked({ KurulumAyarlariniYaz; if ($script:TaramaHazir) { GereksinimleriGoster } })
+
+# ===== Uzaktan Format (Remote Format) olaylari =====
+$ChkRemoteFormat.Add_Checked({
+    foreach ($k in @($ChkBypass, $ChkYerelHesap, $ChkHesapOlustur, $ChkVmd)) {
+        if ($k) { $k.IsChecked = $false; $k.IsEnabled = $false }
+    }
+    if ($TxtKullaniciAdi) { $TxtKullaniciAdi.IsEnabled = $false }
+    if ($BtnRemoteAyar) { $BtnRemoteAyar.IsEnabled = $true }
+    KurulumAyarlariniYaz
+    if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
+    if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+})
+$ChkRemoteFormat.Add_Unchecked({
+    $kilit = [bool]$script:KurulumGirdileriKilitli
+    foreach ($k in @($ChkBypass, $ChkYerelHesap, $ChkHesapOlustur, $ChkVmd)) {
+        if ($k) { $k.IsEnabled = (-not $kilit) }
+    }
+    if ($TxtKullaniciAdi) { $TxtKullaniciAdi.IsEnabled = ((-not $kilit) -and ($ChkHesapOlustur.IsChecked -eq $true)) }
+    if ($BtnRemoteAyar) { $BtnRemoteAyar.IsEnabled = $false }
+    if ($PnlRemoteAyar -and $PnlRemoteAyar.Visibility -eq 'Visible') { RemoteAyarPaneliniKapat }
+    KurulumAyarlariniYaz
+    if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
+    if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+})
+$BtnRemoteAyar.Add_Click({
+    if (-not (RemoteFormatAktifMi)) { return }
+    if ($script:KurulumGirdileriKilitli) { return }
+    RemoteAyarPaneliniAc
+})
+$BtnRemoteIptal.Add_Click({
+    RemoteAyarPaneliniKapat
+})
+$BtnRemoteTamam.Add_Click({
+    if (RemotePanelDogrulaVeKaydet) {
+        RemoteAyarPaneliniKapat
+        KurulumAyarlariniYaz
+        if ($script:TaramaHazir) { AdimDurumlariniGuncelle }
+    }
+})
+$BtnRemoteYenile.Add_Click({
+    if (-not $script:RemotePanel) { return }
+    RemotePanelDiskleriniYenile
+})
+$ComboRemoteDisk.Add_SelectionChanged({
+    if ($script:RemoteFormatYukleniyor) { return }
+    RemotePanelDiskiGuncelle
+})
+$ComboRemoteWindowsDisk.Add_SelectionChanged({
+    if ($script:RemoteFormatYukleniyor) { return }
+    if ($ComboRemoteDisk -and $ComboRemoteWindowsDisk.SelectedItem) {
+        $eskiGuard = $script:RemoteFormatYukleniyor
+        $script:RemoteFormatYukleniyor = $true
+        try { RemoteComboTagSec $ComboRemoteDisk ([string]$ComboRemoteWindowsDisk.SelectedItem.Tag) } finally { $script:RemoteFormatYukleniyor = $eskiGuard }
+    }
+    RemotePanelDiskiGuncelle
+})
+$ComboRemoteDil.Add_SelectionChanged({
+    if ($script:RemoteFormatYukleniyor) { return }
+    if (-not $ComboRemoteKlavye1) { return }
+    $dilKod = ''
+    if ($ComboRemoteDil.SelectedItem) { $dilKod = [string]$ComboRemoteDil.SelectedItem.Tag }
+    $k = RemoteKlavyeVarsayilani $dilKod @(RemoteKlavyeListesi)
+    if ($k -and $k.InputLocale) {
+        $eskiGuard = $script:RemoteFormatYukleniyor
+        $script:RemoteFormatYukleniyor = $true
+        try { RemoteComboTagSec $ComboRemoteKlavye1 ([string]$k.InputLocale) } finally { $script:RemoteFormatYukleniyor = $eskiGuard }
+    }
+})
 
 $BtnHazirla.Add_Click({
     $m = $script:Diller[$script:aktifDil]
@@ -10373,7 +12485,7 @@ $window.Add_Closing({
         $e.Cancel = $true
         $md = $script:Diller[$script:aktifDil]
         $acikOverlayler = @()
-        foreach ($p in @($PnlBolumTespit,$PnlBolumIslem,$PnlBolumSonuc,$PnlBolumTamam,$PnlIsoZatenIndirilmis,$PnlSbTpmUyari)) {
+        foreach ($p in @($PnlBolumTespit,$PnlBolumIslem,$PnlBolumSonuc,$PnlBolumTamam,$PnlIsoZatenIndirilmis,$PnlSbTpmUyari,$PnlRemoteAyar)) {
             if ($p -and $p.Visibility -eq 'Visible') { $acikOverlayler += $p; $p.Visibility = 'Collapsed' }
         }
         GenelMesajGoster ({ param($m) @{ Baslik = $m.guiBaslik; Mesaj = $m.kapatmaEngel } })
