@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.4">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.5">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.4" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.5" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.4"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.5"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9903,7 +9903,6 @@ function RemoteFormatXmlOlustur {
     [void]$sb.AppendLine("            <Name>$kullaniciXml</Name>")
     [void]$sb.AppendLine("            <DisplayName>$kullaniciXml</DisplayName>")
     [void]$sb.AppendLine('            <Group>Administrators</Group>')
-    [void]$sb.AppendLine('            <Password><Value></Value><PlainText>false</PlainText></Password>')
     [void]$sb.AppendLine('          </LocalAccount>')
     [void]$sb.AppendLine('        </LocalAccounts>')
     [void]$sb.AppendLine('      </UserAccounts>')
@@ -9945,10 +9944,7 @@ function RemoteFormatXmlDogrula {
     if ($doc.SelectSingleNode('//*[local-name()="CommandLine"]')) { return $false }
     $nLocal = $doc.SelectSingleNode('//*[local-name()="LocalAccount"]')
     if (-not $nLocal) { return $false }
-    $nPw = $nLocal.SelectSingleNode('./*[local-name()="Password"]')
-    if (-not $nPw) { return $false }
-    $nVal = $nPw.SelectSingleNode('./*[local-name()="Value"]')
-    if (-not $nVal -or $nVal.InnerText.Trim() -ne '') { return $false }
+    if ($nLocal.SelectSingleNode('./*[local-name()="Password"]')) { return $false }
     $nKey = $doc.SelectSingleNode('//*[local-name()="ProductKey"]/*[local-name()="Key"]')
     if (-not $nKey -or $nKey.InnerText.Trim() -ne '') { return $false }
     $nDiskId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="DiskID"]')
@@ -11814,19 +11810,18 @@ try {
         $rLocal = $docR.SelectSingleNode('//*[local-name()="LocalAccounts"]/*[local-name()="LocalAccount"]')
         $rName = $null
         $rDisp = $null
-        $rPw = $null
+        $rPwVar = $null
         if ($rLocal) {
             $rName = $rLocal.SelectSingleNode('./*[local-name()="Name"]')
             $rDisp = $rLocal.SelectSingleNode('./*[local-name()="DisplayName"]')
-            $rPw = $rLocal.SelectSingleNode('./*[local-name()="Password"]/*[local-name()="Value"]')
+            $rPwVar = $rLocal.SelectSingleNode('./*[local-name()="Password"]')
         }
         $rComp = $docR.SelectSingleNode('//*[local-name()="ComputerName"]')
-        if (-not $rLocal -or -not $rName -or -not $rDisp -or -not $rPw -or -not $rComp -or
+        if (-not $rLocal -or -not $rName -or -not $rDisp -or ($null -ne $rPwVar) -or -not $rComp -or
             [string]::IsNullOrWhiteSpace($rAd) -or [string]::IsNullOrWhiteSpace($rBil) -or
             -not [string]::Equals($rName.InnerText, $rAd, [System.StringComparison]::Ordinal) -or
             -not [string]::Equals($rDisp.InnerText, $rAd, [System.StringComparison]::Ordinal) -or
-            -not [string]::Equals($rComp.InnerText, $rBil, [System.StringComparison]::Ordinal) -or
-            $rPw.InnerText.Trim() -ne '') {
+            -not [string]::Equals($rComp.InnerText, $rBil, [System.StringComparison]::Ordinal)) {
             $result.HataAnahtari = 'isoAyarDogrulanamadi'
             throw 'Kurulum ayarları doğrulanamadı.'
         }
