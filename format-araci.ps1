@@ -38,6 +38,10 @@ $Diller = @{
         usbVazgec        = "Vazgeç"
         usbIslemBaslik   = "USB hazırlanıyor"
         usbIslemUyari    = "İşlem bitene kadar USB belleği çıkarmayın ve programı kapatmayın."
+        usbSureGecen     = "Geçen süre"
+        usbSureKalan     = "Kalan süre"
+        usbHizYazma      = "Yazma hızı"
+        usbHizOkuma      = "Okuma hızı"
         usbAdimIso       = "ISO dosyası bağlanıyor..."
         usbAdimHazirlaniyor = "USB disk temizleniyor ve biçimlendiriliyor..."
         usbAdimKopyalama = "Windows dosyaları USB'ye kopyalanıyor (birkaç dakika sürebilir)..."
@@ -316,6 +320,10 @@ $Diller = @{
         usbVazgec        = "Cancel"
         usbIslemBaslik   = "Preparing USB"
         usbIslemUyari    = "Do not remove the USB flash drive or close the program until the operation finishes."
+        usbSureGecen     = "Elapsed time"
+        usbSureKalan     = "Remaining time"
+        usbHizYazma      = "Write speed"
+        usbHizOkuma      = "Read speed"
         usbAdimIso       = "Mounting the ISO file..."
         usbAdimHazirlaniyor = "Erasing and formatting the USB disk..."
         usbAdimKopyalama = "Copying Windows files to the USB (may take several minutes)..."
@@ -594,6 +602,10 @@ $Diller = @{
         usbVazgec        = "Abbrechen"
         usbIslemBaslik   = "USB wird vorbereitet"
         usbIslemUyari    = "USB-Stick nicht entfernen und das Programm nicht schließen, bis der Vorgang abgeschlossen ist."
+        usbSureGecen     = "Verstrichene Zeit"
+        usbSureKalan     = "Verbleibende Zeit"
+        usbHizYazma      = "Schreibgeschwindigkeit"
+        usbHizOkuma      = "Lesegeschwindigkeit"
         usbAdimIso       = "ISO-Datei wird eingebunden..."
         usbAdimHazirlaniyor = "USB-Datenträger wird gelöscht und formatiert..."
         usbAdimKopyalama = "Windows-Dateien werden auf den USB kopiert (kann mehrere Minuten dauern)..."
@@ -872,6 +884,10 @@ $Diller = @{
         usbVazgec        = "Annuler"
         usbIslemBaslik   = "Préparation de l'USB"
         usbIslemUyari    = "Ne retirez pas la clé USB et ne fermez pas le programme avant la fin de l'opération."
+        usbSureGecen     = "Temps écoulé"
+        usbSureKalan     = "Temps restant"
+        usbHizYazma      = "Vitesse d'écriture"
+        usbHizOkuma      = "Vitesse de lecture"
         usbAdimIso       = "Montage du fichier ISO..."
         usbAdimHazirlaniyor = "Effacement et formatage du disque USB..."
         usbAdimKopyalama = "Copie des fichiers Windows sur l'USB (peut prendre plusieurs minutes)..."
@@ -1150,6 +1166,10 @@ $Diller = @{
         usbVazgec        = "Cancelar"
         usbIslemBaslik   = "Preparando USB"
         usbIslemUyari    = "No extraiga la memoria USB ni cierre el programa hasta que finalice la operación."
+        usbSureGecen     = "Tiempo transcurrido"
+        usbSureKalan     = "Tiempo restante"
+        usbHizYazma      = "Velocidad de escritura"
+        usbHizOkuma      = "Velocidad de lectura"
         usbAdimIso       = "Montando el archivo ISO..."
         usbAdimHazirlaniyor = "Borrando y formateando la unidad USB..."
         usbAdimKopyalama = "Copiando archivos de Windows a la USB (puede tardar varios minutos)..."
@@ -3620,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.2">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.3">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.2" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.3" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -3914,24 +3934,100 @@ Add-Type -AssemblyName PresentationFramework
 
         <!-- ===== USB islem overlay ===== -->
         <Grid x:Name="PnlUsbIslem" Grid.Row="1" Grid.RowSpan="2" Background="#D9080C17" Visibility="Collapsed" Panel.ZIndex="116">
-            <Border Background="{StaticResource KartArka}" BorderBrush="#2DD4BF" BorderThickness="1.5" CornerRadius="18"
-                    Padding="34,30" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <StackPanel HorizontalAlignment="Center">
-                    <Border Width="52" Height="52" CornerRadius="26" Background="#102E38" HorizontalAlignment="Center" Margin="0,0,0,16">
-                        <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#5EEAD4"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border Background="{StaticResource KartArka}" BorderThickness="1.5" CornerRadius="20"
+                    Padding="30,26,30,24" MaxWidth="540" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#2DD4BF" Offset="0"/>
+                        <GradientStop Color="#38BDF8" Offset="0.55"/>
+                        <GradientStop Color="#818CF8" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="28" ShadowDepth="6" Color="#000000" Opacity="0.45"/>
+                </Border.Effect>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="56" Height="56" CornerRadius="28" BorderBrush="#1E5B66" BorderThickness="1" Margin="0,0,16,0" VerticalAlignment="Center">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#123A44" Offset="0"/>
+                                    <GradientStop Color="#0C2534" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="&#xE88E;" FontFamily="Segoe MDL2 Assets" FontSize="23" Foreground="#5EEAD4"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtUsbIslemBaslik" Text="" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock x:Name="TxtUsbIslemAdim" Text="" FontSize="12.5" Foreground="#A9B8D0"
+                                       TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Background="#0B1424" BorderBrush="#1B2A45" BorderThickness="1" CornerRadius="14"
+                            Padding="16,12,16,15" Margin="0,18,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtUsbIslemYuzde" Text="%0" FontSize="28" FontWeight="Bold" Foreground="#4ADE80"
+                                       HorizontalAlignment="Right" Margin="0,0,2,5"/>
+                            <ProgressBar x:Name="PrgUsbIslem" Height="16" Minimum="0" Maximum="100" Value="0" Foreground="#22C55E"/>
+                        </StackPanel>
                     </Border>
-                    <TextBlock x:Name="TxtUsbIslemBaslik" Text="" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"
-                               HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                    <StackPanel Width="380" Margin="0,0,0,14">
-                        <TextBlock x:Name="TxtUsbIslemYuzde" Text="%0" FontSize="14" FontWeight="Bold" Foreground="#4ADE80"
-                                   HorizontalAlignment="Right" Margin="0,0,2,5"/>
-                        <ProgressBar x:Name="PrgUsbIslem" Height="14" Minimum="0" Maximum="100" Value="0" Foreground="#22C55E"/>
-                    </StackPanel>
-                    <TextBlock x:Name="TxtUsbIslemAdim" Text="" FontSize="13" Foreground="#E6EDF7"
-                               TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
-                    <TextBlock x:Name="TxtUsbIslemUyari" Text="" FontSize="11.5" Foreground="#FBBF24"
-                               TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,10,0,0"/>
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Background="#0B1424" BorderBrush="#1B2A45" BorderThickness="1" CornerRadius="12" Padding="13,9,13,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtUsbSureGecenEtiket" Text="Geçen süre" FontSize="10.5" Foreground="#8FA3BF"/>
+                                <TextBlock x:Name="TxtUsbGecenSure" Text="00:00:00" FontSize="19" FontWeight="SemiBold" Foreground="#F1F5F9"
+                                           FontFamily="Consolas" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="0" Grid.Column="2" Background="#0B1424" BorderBrush="#1B2A45" BorderThickness="1" CornerRadius="12" Padding="13,9,13,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtUsbSureKalanEtiket" Text="Kalan süre" FontSize="10.5" Foreground="#8FA3BF"/>
+                                <TextBlock x:Name="TxtUsbKalanSure" Text="--:--:--" FontSize="19" FontWeight="SemiBold" Foreground="#5EEAD4"
+                                           FontFamily="Consolas" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="2" Grid.Column="0" Background="#0B1424" BorderBrush="#1B2A45" BorderThickness="1" CornerRadius="12" Padding="13,9,13,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtUsbHizYazmaEtiket" Text="Yazma hızı" FontSize="10.5" Foreground="#8FA3BF"/>
+                                <TextBlock x:Name="TxtUsbYazmaHiz" Text="0,0 MB/s" FontSize="19" FontWeight="SemiBold" Foreground="#4ADE80"
+                                           FontFamily="Consolas" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="2" Grid.Column="2" Background="#0B1424" BorderBrush="#1B2A45" BorderThickness="1" CornerRadius="12" Padding="13,9,13,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtUsbHizOkumaEtiket" Text="Okuma hızı" FontSize="10.5" Foreground="#8FA3BF"/>
+                                <TextBlock x:Name="TxtUsbOkumaHiz" Text="0,0 MB/s" FontSize="19" FontWeight="SemiBold" Foreground="#38BDF8"
+                                           FontFamily="Consolas" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Background="#1C160B" BorderBrush="#6B4E14" BorderThickness="1" CornerRadius="12" Padding="12,9" Margin="0,14,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#FBBF24"
+                                       VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock x:Name="TxtUsbIslemUyari" Grid.Column="1" Text="" FontSize="11.5" Foreground="#FDE68A"
+                                       TextWrapping="Wrap" LineHeight="17"/>
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Border>
         </Grid>
@@ -4021,6 +4117,14 @@ $TxtUsbIslemYuzde = $window.FindName("TxtUsbIslemYuzde")
 $PrgUsbIslem = $window.FindName("PrgUsbIslem")
 $TxtUsbIslemAdim = $window.FindName("TxtUsbIslemAdim")
 $TxtUsbIslemUyari = $window.FindName("TxtUsbIslemUyari")
+$TxtUsbGecenSure = $window.FindName("TxtUsbGecenSure")
+$TxtUsbKalanSure = $window.FindName("TxtUsbKalanSure")
+$TxtUsbYazmaHiz = $window.FindName("TxtUsbYazmaHiz")
+$TxtUsbOkumaHiz = $window.FindName("TxtUsbOkumaHiz")
+$TxtUsbSureGecenEtiket = $window.FindName("TxtUsbSureGecenEtiket")
+$TxtUsbSureKalanEtiket = $window.FindName("TxtUsbSureKalanEtiket")
+$TxtUsbHizYazmaEtiket = $window.FindName("TxtUsbHizYazmaEtiket")
+$TxtUsbHizOkumaEtiket = $window.FindName("TxtUsbHizOkumaEtiket")
 $PnlBolumTespit = $window.FindName("PnlBolumTespit")
 $TxtBolumTespitBaslik = $window.FindName("TxtBolumTespitBaslik")
 $TxtBolumTespitDikkat = $window.FindName("TxtBolumTespitDikkat")
@@ -4499,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.2"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.3"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -4602,6 +4706,10 @@ function MetinleriGuncelle {
     if ($BtnUsbVazgec) { $BtnUsbVazgec.Content = $m.usbVazgec }
     if ($TxtUsbIslemBaslik) { $TxtUsbIslemBaslik.Text = $m.usbIslemBaslik }
     if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
+    if ($TxtUsbSureGecenEtiket) { $TxtUsbSureGecenEtiket.Text = $m.usbSureGecen }
+    if ($TxtUsbSureKalanEtiket) { $TxtUsbSureKalanEtiket.Text = $m.usbSureKalan }
+    if ($TxtUsbHizYazmaEtiket) { $TxtUsbHizYazmaEtiket.Text = $m.usbHizYazma }
+    if ($TxtUsbHizOkumaEtiket) { $TxtUsbHizOkumaEtiket.Text = $m.usbHizOkuma }
     if ($PnlUsbSecim -and $PnlUsbSecim.Visibility -eq 'Visible' -and (Get-Command UsbDiskListesiniDoldur -ErrorAction SilentlyContinue)) {
         if ($ComboUsbDisk) { $ComboUsbDisk.IsEnabled = $true }
         UsbDiskListesiniDoldur
@@ -6612,6 +6720,13 @@ function CikistaTemizle {
         }
         Set-Variable -Name $ad -Scope Script -Value $null -ErrorAction SilentlyContinue
     }
+    try {
+        if ($script:UsbHizJob) {
+            Stop-Job -Job $script:UsbHizJob -ErrorAction SilentlyContinue
+            Remove-Job -Job $script:UsbHizJob -Force -ErrorAction SilentlyContinue
+        }
+    } catch {}
+    $script:UsbHizJob = $null
     if ($aktifIsVardi) {
         try {
             $isoAcik = $null
@@ -6630,6 +6745,9 @@ function CikistaTemizle {
     try {
         foreach ($f in @($script:BolumDurumDosyasi, $script:UsbDurumDosyasi, $script:UsbYuzdeDosyasi)) {
             if ($f -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }
+        }
+        if ($script:UsbHizDosyasi -and (Test-Path -LiteralPath $script:UsbHizDosyasi)) {
+            Remove-Item -LiteralPath $script:UsbHizDosyasi -Force -ErrorAction SilentlyContinue
         }
     } catch {}
     try {
@@ -8247,11 +8365,31 @@ $BtnBolumTamamDevam.Add_Click({
 # --- USB'ye yazdirma ---
 $script:UsbDurumDosyasi = Join-Path $env:TEMP 'format-araci-usb-durum.txt'
 $script:UsbYuzdeDosyasi = $script:UsbDurumDosyasi + '.yuzde'
+$script:UsbHizDosyasi = $script:UsbDurumDosyasi + '.hiz'
 $script:UsbJob = $null
+$script:UsbHizJob = $null
 $script:UsbTimer = $null
 $script:UsbDiskler = @()
 $script:UsbSecim = $null
 $script:UsbM = $null
+$script:UsbBaslangic = $null
+$script:UsbKalanTahmin = $null
+$script:UsbSonSureMetni = ''
+$script:UsbSonKalanMetni = ''
+
+function SureMetni([double]$saniye) {
+    if ([double]::IsNaN($saniye) -or [double]::IsInfinity($saniye) -or $saniye -lt 0) { $saniye = 0 }
+    $sn = [int64][math]::Floor($saniye)
+    $sa = [int64][math]::Floor($sn / 3600)
+    $dk = [int64][math]::Floor(($sn % 3600) / 60)
+    $snk = [int64]($sn % 60)
+    return ('{0:00}:{1:00}:{2:00}' -f $sa, $dk, $snk)
+}
+
+function HizMetni([double]$mb) {
+    if ([double]::IsNaN($mb) -or [double]::IsInfinity($mb) -or $mb -lt 0) { $mb = 0 }
+    return ($mb.ToString('0.0', [System.Globalization.CultureInfo]::CurrentCulture) + ' MB/s')
+}
 
 function UsbDiskleriniGetir {
     $liste = @()
@@ -8959,14 +9097,61 @@ $BtnUsbBaslat.Add_Click({
     if ($TxtUsbIslemAdim) { $TxtUsbIslemAdim.Text = $m.usbAdimIso }
     if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = '%0' }
     if ($PrgUsbIslem) { $PrgUsbIslem.Value = 0 }
+    if ($TxtUsbGecenSure) { $TxtUsbGecenSure.Text = '00:00:00' }
+    if ($TxtUsbKalanSure) { $TxtUsbKalanSure.Text = '--:--:--' }
+    if ($TxtUsbYazmaHiz) { $TxtUsbYazmaHiz.Text = HizMetni 0 }
+    if ($TxtUsbOkumaHiz) { $TxtUsbOkumaHiz.Text = HizMetni 0 }
     $script:UsbSonYuzde = $null
     $script:UsbSonAdim = $null
+    $script:UsbBaslangic = [DateTime]::Now
+    $script:UsbKalanTahmin = $null
+    $script:UsbSonSureMetni = '00:00:00'
+    $script:UsbSonKalanMetni = '--:--:--'
     if ($TxtUsbIslemUyari) { $TxtUsbIslemUyari.Text = $m.usbIslemUyari }
     if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Visible' }
     if ($window) { $window.Activate() }
     try { Remove-Item -LiteralPath $script:UsbDurumDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     try { Remove-Item -LiteralPath $script:UsbYuzdeDosyasi -Force -ErrorAction SilentlyContinue } catch {}
+    try { Remove-Item -LiteralPath $script:UsbHizDosyasi -Force -ErrorAction SilentlyContinue } catch {}
     $sc = $script:UsbSecim
+    $hizBlok = {
+        param($diskNo, $hizYol)
+        $oncekiYazma = [int64]-1
+        $oncekiOkuma = [int64]-1
+        $oncekiZaman = $null
+        $yazmaHiz = 0.0
+        $okumaHiz = 0.0
+        $inv = [System.Globalization.CultureInfo]::InvariantCulture
+        while ($true) {
+            try {
+                $perf = Get-CimInstance -ClassName Win32_PerfRawData_PerfDisk_PhysicalDisk -Property Name, DiskReadBytesPersec, DiskWriteBytesPersec -ErrorAction Stop |
+                    Where-Object { $_.Name -match ('^' + $diskNo + '(\s|$)') } | Select-Object -First 1
+                if ($perf) {
+                    $simdi = [DateTime]::UtcNow
+                    $y = [int64]$perf.DiskWriteBytesPersec
+                    $o = [int64]$perf.DiskReadBytesPersec
+                    if ($null -ne $oncekiZaman -and $oncekiYazma -ge 0 -and $oncekiOkuma -ge 0) {
+                        $dt = ($simdi - $oncekiZaman).TotalSeconds
+                        if ($dt -gt 0.1) {
+                            $dy = [double]($y - $oncekiYazma) / $dt
+                            $do = [double]($o - $oncekiOkuma) / $dt
+                            if ($dy -lt 0) { $dy = 0 }
+                            if ($do -lt 0) { $do = 0 }
+                            if ($yazmaHiz -le 0) { $yazmaHiz = $dy } else { $yazmaHiz = ($yazmaHiz * 0.55) + ($dy * 0.45) }
+                            if ($okumaHiz -le 0) { $okumaHiz = $do } else { $okumaHiz = ($okumaHiz * 0.55) + ($do * 0.45) }
+                        }
+                    }
+                    $oncekiYazma = $y
+                    $oncekiOkuma = $o
+                    $oncekiZaman = $simdi
+                }
+                $metin = ((($yazmaHiz / 1MB).ToString('0.0', $inv)) + '|' + (($okumaHiz / 1MB).ToString('0.0', $inv)))
+                [System.IO.File]::WriteAllText($hizYol, $metin)
+            } catch {}
+            Start-Sleep -Milliseconds 700
+        }
+    }
+    $script:UsbHizJob = Start-Job -ScriptBlock $hizBlok -ArgumentList ([int]$disk.Number), $script:UsbHizDosyasi
     $script:UsbJob = Start-Job -ScriptBlock ([scriptblock]::Create($script:UsbJobScript)) -ArgumentList $sc.DiskNo, $sc.Iso, $sc.Hazirlik, $sc.Bypass, $sc.YerelHesap, $sc.HesapOlustur, $sc.Vmd, $script:UsbDurumDosyasi, $sc.AutounattendXml, $sc.KullaniciAdi, $sc.PartStyle, $sc.DosyaSistemi
     if (-not $script:UsbTimer) {
         $script:UsbTimer = New-Object System.Windows.Threading.DispatcherTimer
@@ -8987,10 +9172,57 @@ $BtnUsbBaslat.Add_Click({
                     }
                 }
             } catch {}
+            if (-not $script:UsbBaslangic) { $script:UsbBaslangic = [DateTime]::Now }
+            $gecenSn = ([DateTime]::Now - $script:UsbBaslangic).TotalSeconds
+            if ($gecenSn -lt 0) { $gecenSn = 0 }
+            $gecenMetin = SureMetni $gecenSn
+            if ($gecenMetin -ne $script:UsbSonSureMetni) {
+                $script:UsbSonSureMetni = $gecenMetin
+                if ($TxtUsbGecenSure) { $TxtUsbGecenSure.Text = $gecenMetin }
+            }
+            try {
+                if (Test-Path -LiteralPath $script:UsbHizDosyasi) {
+                    $hamHiz = ([string](Get-Content -LiteralPath $script:UsbHizDosyasi -Raw -ErrorAction SilentlyContinue)).Trim()
+                    $hizParca = $hamHiz.Split('|')
+                    if ($hizParca.Length -eq 2) {
+                        $yzD = 0.0
+                        $okD = 0.0
+                        $yzOk = [double]::TryParse([string]$hizParca[0], [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$yzD)
+                        $okOk = [double]::TryParse([string]$hizParca[1], [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$okD)
+                        if ($yzOk -and $okOk) {
+                            if ($yzD -lt 0) { $yzD = 0 } elseif ($yzD -gt 100000) { $yzD = 100000 }
+                            if ($okD -lt 0) { $okD = 0 } elseif ($okD -gt 100000) { $okD = 100000 }
+                            $yzMetin = HizMetni $yzD
+                            $okMetin = HizMetni $okD
+                            if ($TxtUsbYazmaHiz -and $TxtUsbYazmaHiz.Text -ne $yzMetin) { $TxtUsbYazmaHiz.Text = $yzMetin }
+                            if ($TxtUsbOkumaHiz -and $TxtUsbOkumaHiz.Text -ne $okMetin) { $TxtUsbOkumaHiz.Text = $okMetin }
+                        }
+                    }
+                }
+            } catch {}
             if ($null -ne $yuzde -and $yuzde -ne $script:UsbSonYuzde) {
                 $script:UsbSonYuzde = $yuzde
                 if ($PrgUsbIslem) { $PrgUsbIslem.Value = $yuzde }
                 if ($TxtUsbIslemYuzde) { $TxtUsbIslemYuzde.Text = "%$yuzde" }
+            }
+            if ($null -ne $yuzde) {
+                if ($yuzde -ge 100) {
+                    $kalanMetin = SureMetni 0
+                } elseif ($yuzde -ge 10 -and $gecenSn -ge 5) {
+                    $hamKalan = $gecenSn * (100 - $yuzde) / [double]$yuzde
+                    if ($null -ne $script:UsbKalanTahmin) {
+                        $script:UsbKalanTahmin = ($script:UsbKalanTahmin * 0.7) + ($hamKalan * 0.3)
+                    } else {
+                        $script:UsbKalanTahmin = $hamKalan
+                    }
+                    $kalanMetin = SureMetni $script:UsbKalanTahmin
+                } else {
+                    $kalanMetin = '--:--:--'
+                }
+                if ($kalanMetin -ne $script:UsbSonKalanMetni) {
+                    $script:UsbSonKalanMetni = $kalanMetin
+                    if ($TxtUsbKalanSure) { $TxtUsbKalanSure.Text = $kalanMetin }
+                }
             }
             $adimMetni = $mm.usbAdimHazirlaniyor
             switch ($durum) {
@@ -9020,6 +9252,11 @@ $BtnUsbBaslat.Add_Click({
                     $res = @{ Success = $false; Error = $_.Exception.Message }
                 }
                 Remove-Job -Job $job -Force -ErrorAction SilentlyContinue
+                if ($script:UsbHizJob) {
+                    Stop-Job -Job $script:UsbHizJob -ErrorAction SilentlyContinue
+                    Remove-Job -Job $script:UsbHizJob -Force -ErrorAction SilentlyContinue
+                    $script:UsbHizJob = $null
+                }
                 $script:UsbJob = $null
                 $script:UsbSecim = $null
                 if ($PnlUsbIslem) { $PnlUsbIslem.Visibility = 'Collapsed' }
