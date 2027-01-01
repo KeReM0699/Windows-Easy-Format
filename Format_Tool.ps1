@@ -304,6 +304,7 @@ $Diller = @{
         remoteBolumEtiket = "Silinecek bölümleri seçin (işaretli bölümler kurulumdan önce silinir)"
         remoteBolumSatir = "Disk {4} Bölüm {0} — {1} — {2} — {3}{5}"
         remoteKorunan   = " (Bu birim silinemez)"
+        remoteSilinecek = " (Dikkat: Bu birimi silinecek birim olarak işaretlediniz)"
         remoteBolumYok   = "Bu diskte bölüm bulunamadı."
         remoteDiskYok    = "Disk bulunamadı."
         remoteEdisyonEtiket = "Windows sürümü (edisyon)"
@@ -640,6 +641,7 @@ $Diller = @{
         remoteBolumEtiket = "Select partitions to delete (checked partitions are deleted before setup)"
         remoteBolumSatir = "Disk {4} Partition {0} — {1} — {2} — {3}{5}"
         remoteKorunan   = " (This volume cannot be deleted)"
+        remoteSilinecek = " (Warning: You marked this volume as a volume to be deleted)"
         remoteBolumYok   = "No partitions found on this disk."
         remoteDiskYok    = "No disks found."
         remoteEdisyonEtiket = "Windows edition"
@@ -976,6 +978,7 @@ $Diller = @{
         remoteBolumEtiket = "Zu löschende Partitionen auswählen (markierte Partitionen werden vor dem Setup gelöscht)"
         remoteBolumSatir = "Datenträger {4} Partition {0} — {1} — {2} — {3}{5}"
         remoteKorunan   = " (Dieses Volume kann nicht gelöscht werden)"
+        remoteSilinecek = " (Achtung: Sie haben dieses Volume zum Löschen markiert)"
         remoteBolumYok   = "Auf diesem Datenträger wurden keine Partitionen gefunden."
         remoteDiskYok    = "Keine Datenträger gefunden."
         remoteEdisyonEtiket = "Windows-Edition"
@@ -1312,6 +1315,7 @@ $Diller = @{
         remoteBolumEtiket = "Sélectionnez les partitions à supprimer (les partitions cochées sont supprimées avant l'installation)"
         remoteBolumSatir = "Disque {4} Partition {0} — {1} — {2} — {3}{5}"
         remoteKorunan   = " (Ce volume ne peut pas être supprimé)"
+        remoteSilinecek = " (Attention : Vous avez marqué ce volume comme volume à supprimer)"
         remoteBolumYok   = "Aucune partition trouvée sur ce disque."
         remoteDiskYok    = "Aucun disque trouvé."
         remoteEdisyonEtiket = "Édition de Windows"
@@ -1648,6 +1652,7 @@ $Diller = @{
         remoteBolumEtiket = "Seleccione las particiones que se eliminarán (las marcadas se eliminan antes de la instalación)"
         remoteBolumSatir = "Disco {4} Partición {0} — {1} — {2} — {3}{5}"
         remoteKorunan   = " (Este volumen no se puede eliminar)"
+        remoteSilinecek = " (Atención: Ha marcado este volumen como volumen a eliminar)"
         remoteBolumYok   = "No se encontraron particiones en este disco."
         remoteDiskYok    = "No se encontraron discos."
         remoteEdisyonEtiket = "Edición de Windows"
@@ -3925,10 +3930,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.8">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.9">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.8" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.9" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5062,7 +5067,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.8"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.9"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -5273,6 +5278,8 @@ function Prop($obj, $ad) {
 }
 
 $RenkDonusturucu = New-Object System.Windows.Media.BrushConverter
+$script:RenkBolumNormal = $RenkDonusturucu.ConvertFromString('#E2E8F0')
+$script:RenkBolumSilinecek = $RenkDonusturucu.ConvertFromString('#F87171')
 
 function SatirEkle($durum, $metin) {
     $renk = switch ($durum) {
@@ -9290,28 +9297,60 @@ function RemotePanelDiskiGuncelle {
         $fs = [string]$p.FileSystem
         if (-not $fs) { $fs = '-' }
         $boyut = RemoteBoyutMetni ([double]$p.Size) $m
+        $anahtar = "{0}|{1}" -f [int]$disk.Number, [string]$p.Key
+        $secili = $false
+        if (-not $p.Korunali) { $secili = $script:RemotePanel.Secilenler.ContainsKey($anahtar) }
         $ek = ''
         if ($p.Korunali) { $ek = [string]$m.remoteKorunan }
+        elseif ($secili) { $ek = [string]$m.remoteSilinecek }
+        $satirTemel = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, [int]$disk.Number, '')
+        $tb = New-Object System.Windows.Controls.TextBlock
+        $tb.Text = $satirTemel + $ek
+        $tb.TextWrapping = [System.Windows.TextWrapping]::Wrap
+        $tb.Tag = $satirTemel
         $cb = New-Object System.Windows.Controls.CheckBox
-        $cb.Content = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, [int]$disk.Number, $ek)
-        $cb.Tag = ("{0}|{1}" -f [int]$disk.Number, [string]$p.Key)
+        $cb.Content = $tb
+        $cb.Tag = $anahtar
         $cb.Margin = New-Object System.Windows.Thickness(0, 3, 0, 3)
         $cb.FontSize = 11.5
-        $cb.Foreground = $RenkDonusturucu.ConvertFromString('#E2E8F0')
+        $cb.Foreground = $script:RenkBolumNormal
+        $tb.Foreground = $script:RenkBolumNormal
+        if ($secili) {
+            $cb.Foreground = $script:RenkBolumSilinecek
+            $tb.Foreground = $script:RenkBolumSilinecek
+            $tb.FontWeight = [System.Windows.FontWeights]::SemiBold
+        }
         if ($p.Korunali) {
             $cb.IsEnabled = $false
             $cb.IsChecked = $false
         } else {
-            $cb.IsChecked = $script:RemotePanel.Secilenler.ContainsKey([string]$cb.Tag)
+            $cb.IsChecked = $secili
             $cb.Add_Checked({
                 param($s, $e)
-                if ($script:RemotePanel -and $s -and $s.Tag) { $script:RemotePanel.Secilenler[[string]$s.Tag] = $true }
+                if ($script:RemotePanel -and $s -and $s.Tag) {
+                    $script:RemotePanel.Secilenler[[string]$s.Tag] = $true
+                    $icerik = $s.Content
+                    if ($icerik -is [System.Windows.Controls.TextBlock]) {
+                        $mm = $script:Diller[$script:aktifDil]
+                        $icerik.Text = [string]$icerik.Tag + [string]$mm.remoteSilinecek
+                        $icerik.Foreground = $script:RenkBolumSilinecek
+                        $icerik.FontWeight = [System.Windows.FontWeights]::SemiBold
+                        $s.Foreground = $script:RenkBolumSilinecek
+                    }
+                }
             })
             $cb.Add_Unchecked({
                 param($s, $e)
                 if ($script:RemotePanel -and $s -and $s.Tag) {
                     $k = [string]$s.Tag
                     if ($script:RemotePanel.Secilenler.ContainsKey($k)) { [void]$script:RemotePanel.Secilenler.Remove($k) }
+                    $icerik = $s.Content
+                    if ($icerik -is [System.Windows.Controls.TextBlock]) {
+                        $icerik.Text = [string]$icerik.Tag
+                        $icerik.Foreground = $script:RenkBolumNormal
+                        $icerik.FontWeight = [System.Windows.FontWeights]::Normal
+                        $s.Foreground = $script:RenkBolumNormal
+                    }
                 }
             })
         }
