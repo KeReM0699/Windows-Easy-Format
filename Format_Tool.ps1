@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.0">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.1">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.0" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.1" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.0"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.1"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9904,13 +9904,15 @@ function RemoteFormatHazirlikBetigiOlustur {
     $cmd.Add('if not exist "X:\remote-format-sonra.txt" goto :hata_dosya')
     $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-dogrula.txt > X:\remote-format-dogrula.out 2>&1')
     $onceKontroller = @()
-    if ($diskGuid) { $onceKontroller += $diskGuid }
-    $onceKontroller += $onceOffsetler
-    $onceKontroller += $onceTurler
-    foreach ($k in @($onceKontroller | Select-Object -Unique)) {
-        $kk = ([string]$k) -replace '"', ''
+    if ($diskGuid) { $onceKontroller += @{ Ad = 'disk-guid'; Deger = $diskGuid } }
+    foreach ($o in $onceOffsetler) { $onceKontroller += @{ Ad = 'offset'; Deger = $o } }
+    foreach ($t in $onceTurler) { $onceKontroller += @{ Ad = 'gpt-tur'; Deger = $t } }
+    foreach ($k in $onceKontroller) {
+        $kk = ([string]$k.Deger) -replace '"', ''
         if (-not $kk) { continue }
-        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-dogrula.out >nul' -f $kk))
+        $etiket = ([string]$k.Ad) -replace '[^A-Za-z0-9_-]', ''
+        $cmd.Add(('set "KONTROL={0}:{1}"' -f $etiket, $kk))
+        $cmd.Add(('%SystemRoot%\System32\find.exe /I "{0}" X:\remote-format-dogrula.out >nul' -f $kk))
         $cmd.Add('if errorlevel 1 goto :hata_dogrula')
     }
     $cmd.Add('echo [remote-format] dogrulama basarili>>"%LOG%"')
@@ -9919,25 +9921,28 @@ function RemoteFormatHazirlikBetigiOlustur {
     $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-sonra.txt > X:\remote-format-sonra.out 2>&1')
     $cmd.Add('if errorlevel 1 goto :hata_sil')
     if ($diskGuid) {
-        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $diskGuid))
+        $cmd.Add(('set "KONTROL=sonra-disk-guid:{0}"' -f $diskGuid))
+        $cmd.Add(('%SystemRoot%\System32\find.exe /I "{0}" X:\remote-format-sonra.out >nul' -f $diskGuid))
         $cmd.Add('if errorlevel 1 goto :hata_sil')
     }
     foreach ($off in $silOffsetler) {
-        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $off))
+        $cmd.Add(('set "KONTROL=sonra-silinen-offset:{0}"' -f $off))
+        $cmd.Add(('%SystemRoot%\System32\find.exe /I "{0}" X:\remote-format-sonra.out >nul' -f $off))
         $cmd.Add('if not errorlevel 1 goto :hata_sil')
     }
     foreach ($off in $sonraOffsetler) {
-        $cmd.Add(('findstr /I /C:"{0}" X:\remote-format-sonra.out >nul' -f $off))
+        $cmd.Add(('set "KONTROL=sonra-kalan-offset:{0}"' -f $off))
+        $cmd.Add(('%SystemRoot%\System32\find.exe /I "{0}" X:\remote-format-sonra.out >nul' -f $off))
         $cmd.Add('if errorlevel 1 goto :hata_sil')
     }
     $cmd.Add('echo [remote-format] tamam>>"%LOG%"')
     $cmd.Add('exit /b 0')
     $cmd.Add(':hata_dogrula')
-    $cmd.Add('echo [remote-format] HATA: disk veya bolum kimligi dogrulanamadi>>"%LOG%"')
+    $cmd.Add('echo [remote-format] HATA: disk veya bolum kimligi dogrulanamadi [%KONTROL%]>>"%LOG%"')
     $cmd.Add('type X:\remote-format-dogrula.out >>"%LOG%" 2>nul')
     $cmd.Add('exit /b 1')
     $cmd.Add(':hata_sil')
-    $cmd.Add('echo [remote-format] HATA: bolum silinemedi veya dogrulanamadi>>"%LOG%"')
+    $cmd.Add('echo [remote-format] HATA: bolum silinemedi veya dogrulanamadi [%KONTROL%]>>"%LOG%"')
     $cmd.Add('type X:\remote-format-sonra.out >>"%LOG%" 2>nul')
     $cmd.Add('exit /b 2')
     $cmd.Add(':hata_dosya')
