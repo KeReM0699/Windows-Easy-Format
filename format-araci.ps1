@@ -3640,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.5">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.6">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.5" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.6" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4603,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.5"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.6"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8565,6 +8565,7 @@ $ProgressPreference = 'SilentlyContinue'
 $uefiNtfsUrl = 'https://raw.githubusercontent.com/pbatard/rufus/v4.16/res/uefi/uefi-ntfs.img'
 $uefiNtfsSha = '72683FA1250EEEA772D3399277B434D4E55BA8DD0DC926E52D817E701FC2EB9E'
 $uefiNtfsBoyut = 1048576
+$uefiNtfsEtiket = 'FTool_EFI'
 if (-not $fsType) { $fsType = 'FAT32' }
 function DurumYaz([string]$k) { try { [System.IO.File]::WriteAllText($durum, $k) } catch {} }
 function YuzdeYaz([int]$p) {
@@ -8744,6 +8745,13 @@ try {
             $result.HataArg = 'boyut veya SHA-256 uyuşmuyor'
             throw 'UEFI:NTFS imajı doğrulanamadı.'
         }
+        # FAT12 birim etiketi 11 baytlik alana sigar; kok dizin etiketi de ayni sekilde guncellenir.
+        $etiketBayt = [System.Text.Encoding]::ASCII.GetBytes($uefiNtfsEtiket.PadRight(11, ' '))
+        [System.Buffer]::BlockCopy($etiketBayt, 0, $img, 0x2B, 11)
+        $kokDizin = ([int]$img[14] + ([int]$img[16] * [BitConverter]::ToUInt16($img, 22))) * [BitConverter]::ToUInt16($img, 11)
+        [System.Buffer]::BlockCopy($etiketBayt, 0, $img, $kokDizin, 11)
+        $shaYaz = [System.Security.Cryptography.SHA256]::Create()
+        try { $ozetYaz = (($shaYaz.ComputeHash($img) | ForEach-Object { $_.ToString('X2') }) -join '') } finally { $shaYaz.Dispose() }
         $akis = $null
         try {
             $akis = New-Object System.IO.FileStream("\\.\PhysicalDrive$([int]$diskNo)", [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::ReadWrite, 4096, [System.IO.FileOptions]::WriteThrough)
@@ -8761,7 +8769,7 @@ try {
             if ($okunan -ne $img.Length) { throw 'Geri okunan bayt sayısı uyuşmuyor.' }
             $shaGeri = [System.Security.Cryptography.SHA256]::Create()
             try { $ozetGeri = (($shaGeri.ComputeHash($geri) | ForEach-Object { $_.ToString('X2') }) -join '') } finally { $shaGeri.Dispose() }
-            if ($ozetGeri -ne $uefiNtfsSha) { throw 'Geri okuma SHA-256 değeri uyuşmuyor.' }
+            if ($ozetGeri -ne $ozetYaz) { throw 'Geri okuma SHA-256 değeri uyuşmuyor.' }
         } catch {
             if (-not $result.HataAnahtari) {
                 $result.HataAnahtari = 'usbUefiNtfsYazilamadi'
@@ -8795,7 +8803,7 @@ try {
     $fmtHata = ''
     for ($i = 1; $i -le 3; $i++) {
         try {
-            Format-Volume -Partition $part -FileSystem $fsSecim -AllocationUnitSize $kumeBoyut -NewFileSystemLabel 'FORMATARACI' -Confirm:$false -Force -ErrorAction Stop | Out-Null
+            Format-Volume -Partition $part -FileSystem $fsSecim -AllocationUnitSize $kumeBoyut -NewFileSystemLabel 'Format_Tool' -Confirm:$false -Force -ErrorAction Stop | Out-Null
             $fmtTamam = $true
             break
         } catch {
