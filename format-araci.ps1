@@ -3640,10 +3640,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.4">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.5.5">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.4" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.5.5" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -4603,7 +4603,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.4"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.5.5"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8378,6 +8378,7 @@ $script:UsbKalanTahmin = $null
 $script:UsbSonSureMetni = ''
 $script:UsbSonKalanMetni = ''
 $script:UsbAutoPlayAyar = $null
+$script:UsbAutoPlayYedekDosyasi = Join-Path $env:TEMP 'format-araci-autoplay-yedek.txt'
 
 function SureMetni([double]$saniye) {
     if ([double]::IsNaN($saniye) -or [double]::IsInfinity($saniye) -or $saniye -lt 0) { $saniye = 0 }
@@ -8394,42 +8395,100 @@ function HizMetni([double]$mb) {
 }
 
 function UsbAutoPlayKapat {
-    param([string]$KayitYolu = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers')
+    param(
+        [string]$KayitYolu = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer',
+        [string]$YedekYolu = ''
+    )
+    if (-not $YedekYolu) { $YedekYolu = $script:UsbAutoPlayYedekDosyasi }
     if ($script:UsbAutoPlayAyar) { return }
+    $ayar = $null
     try {
         $anahtarVar = Test-Path -LiteralPath $KayitYolu
         $vardi = $false
-        $deger = 0
-        $mevcut = Get-ItemProperty -LiteralPath $KayitYolu -Name 'DisableAutoplay' -ErrorAction SilentlyContinue
-        if ($null -ne $mevcut) {
-            $vardi = $true
-            $deger = [int]$mevcut.DisableAutoplay
+        [int64]$deger = 0
+        if ($anahtarVar) {
+            $mevcut = Get-ItemProperty -LiteralPath $KayitYolu -Name 'NoDriveTypeAutorun' -ErrorAction SilentlyContinue
+            if ($null -ne $mevcut) {
+                $vardi = $true
+                $deger = [int64]$mevcut.NoDriveTypeAutorun
+            }
         }
-        $script:UsbAutoPlayAyar = @{ Yol = $KayitYolu; AnahtarVar = $anahtarVar; Vardi = $vardi; Deger = $deger }
+        $ayar = @{ Yol = $KayitYolu; AnahtarVar = $anahtarVar; Vardi = $vardi; Deger = $deger; Yedek = $YedekYolu }
+        if ($YedekYolu) {
+            $satirlar = @([string]$KayitYolu, $(if ($anahtarVar) { '1' } else { '0' }), $(if ($vardi) { '1' } else { '0' }), ([string]$deger))
+            [System.IO.File]::WriteAllLines($YedekYolu, $satirlar, (New-Object System.Text.UTF8Encoding $false))
+        }
+        $script:UsbAutoPlayAyar = $ayar
         if (-not $anahtarVar) { New-Item -Path $KayitYolu -Force | Out-Null }
-        New-ItemProperty -LiteralPath $KayitYolu -Name 'DisableAutoplay' -Value 1 -PropertyType DWord -Force | Out-Null
+        New-ItemProperty -LiteralPath $KayitYolu -Name 'NoDriveTypeAutorun' -Value 0x9E -PropertyType DWord -Force | Out-Null
     } catch {
-        $script:UsbAutoPlayAyar = $null
+        if ($script:UsbAutoPlayAyar) {
+            try { UsbAutoPlayGeriYukle -YedekYolu $YedekYolu } catch {}
+        } else {
+            try { if ($YedekYolu -and (Test-Path -LiteralPath $YedekYolu)) { Remove-Item -LiteralPath $YedekYolu -Force -ErrorAction SilentlyContinue } } catch {}
+        }
     }
 }
 
 function UsbAutoPlayGeriYukle {
-    if (-not $script:UsbAutoPlayAyar) { return }
+    param([string]$YedekYolu = '')
     $ayar = $script:UsbAutoPlayAyar
+    if (-not $YedekYolu) {
+        if ($ayar -and $ayar.Yedek) { $YedekYolu = [string]$ayar.Yedek }
+        elseif ($script:UsbAutoPlayYedekDosyasi) { $YedekYolu = [string]$script:UsbAutoPlayYedekDosyasi }
+    }
+    if (-not $ayar) { return }
     $script:UsbAutoPlayAyar = $null
+    $basarili = $false
     try {
-        if (-not (Test-Path -LiteralPath $ayar.Yol)) { return }
         if ($ayar.AnahtarVar) {
             if ($ayar.Vardi) {
-                Set-ItemProperty -LiteralPath $ayar.Yol -Name 'DisableAutoplay' -Value ([int]$ayar.Deger)
-            } else {
-                Remove-ItemProperty -LiteralPath $ayar.Yol -Name 'DisableAutoplay' -ErrorAction SilentlyContinue
+                if (-not (Test-Path -LiteralPath $ayar.Yol)) { New-Item -Path $ayar.Yol -Force | Out-Null }
+                New-ItemProperty -LiteralPath $ayar.Yol -Name 'NoDriveTypeAutorun' -Value ([int64]$ayar.Deger) -PropertyType DWord -Force | Out-Null
+            } elseif (Test-Path -LiteralPath $ayar.Yol) {
+                Remove-ItemProperty -LiteralPath $ayar.Yol -Name 'NoDriveTypeAutorun' -ErrorAction SilentlyContinue
             }
-        } else {
-            Remove-Item -LiteralPath $ayar.Yol -Recurse -Force -ErrorAction SilentlyContinue
+        } elseif (Test-Path -LiteralPath $ayar.Yol) {
+            Remove-ItemProperty -LiteralPath $ayar.Yol -Name 'NoDriveTypeAutorun' -ErrorAction SilentlyContinue
+            $k = Get-Item -LiteralPath $ayar.Yol -ErrorAction SilentlyContinue
+            if ($k -and @($k.GetValueNames()).Count -eq 0 -and @($k.GetSubKeyNames()).Count -eq 0) {
+                Remove-Item -LiteralPath $ayar.Yol -Force -ErrorAction SilentlyContinue
+            }
+        }
+        $basarili = $true
+    } catch {}
+    if ($basarili) {
+        try { if ($YedekYolu -and (Test-Path -LiteralPath $YedekYolu)) { Remove-Item -LiteralPath $YedekYolu -Force -ErrorAction SilentlyContinue } } catch {}
+    }
+}
+
+function UsbAutoPlayKurtar {
+    param([string]$YedekYolu = '')
+    if (-not $YedekYolu) { $YedekYolu = $script:UsbAutoPlayYedekDosyasi }
+    if (-not $YedekYolu -or -not (Test-Path -LiteralPath $YedekYolu)) { return }
+    if ($script:UsbAutoPlayAyar) { return }
+    try {
+        $satirlar = @([System.IO.File]::ReadAllLines($YedekYolu, [System.Text.Encoding]::UTF8))
+        if ($satirlar.Count -ge 4) {
+            $yol = [string]$satirlar[0]
+            $anahtarVar = ($satirlar[1].Trim() -eq '1')
+            $vardi = ($satirlar[2].Trim() -eq '1')
+            [int64]$deger = 0
+            $ok = [int64]::TryParse($satirlar[3].Trim(), [System.Globalization.NumberStyles]::Integer, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$deger)
+            if ($yol -and $ok) {
+                $script:UsbAutoPlayAyar = @{ Yol = $yol; AnahtarVar = $anahtarVar; Vardi = $vardi; Deger = $deger; Yedek = $YedekYolu }
+            }
         }
     } catch {}
+    if ($script:UsbAutoPlayAyar) {
+        UsbAutoPlayGeriYukle -YedekYolu $YedekYolu
+    } else {
+        try { Remove-Item -LiteralPath $YedekYolu -Force -ErrorAction SilentlyContinue } catch {}
+    }
 }
+
+# Onceki oturum coktuyse yarim kalan NoDriveTypeAutorun degerini geri yukle
+try { UsbAutoPlayKurtar } catch {}
 
 function UsbDiskleriniGetir {
     $liste = @()
