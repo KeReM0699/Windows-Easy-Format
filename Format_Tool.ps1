@@ -1,7 +1,7 @@
 # ==============================================================================================
-#                                     Windows Easy Format Tool 
-#                             Developer : https://github.com/KeReM0699
-#                                Comm: bW9jLmxpYW1nQDU1NHltZXJlaw==
+#                                     Windows Easy Format Tool                                 # 
+#                             Developer : https://github.com/KeReM0699                         # 
+#                                Comm: bW9jLmxpYW1nQDU1NHltZXJlaw==                            # 
 # ==============================================================================================
 
 # --- GitHub raw tabani 
