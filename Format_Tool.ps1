@@ -298,7 +298,7 @@ $Diller = @{
         remoteWindowsDiskEtiket = "Windows'un kurulacağı hedef disk"
         remoteDiskBilgi  = "Model: {0} | Seri No: {1} | Boyut: {2} GB | GPT GUID: {3}"
         remoteBolumEtiket = "Silinecek bölümleri seçin (işaretli bölümler kurulumdan önce silinir)"
-        remoteBolumSatir = "Bölüm {0} — {1} — {2} — {3} GB{4}"
+        remoteBolumSatir = "Disk {4} Bölüm {0} — {1} — {2} — {3} GB{5}"
         remoteKorunan   = " (korunur)"
         remoteBolumYok   = "Bu diskte bölüm bulunamadı."
         remoteDiskYok    = "Disk bulunamadı."
@@ -316,7 +316,7 @@ $Diller = @{
         remoteYenile     = "Yenile"
         remoteTamam      = "Kaydet"
         remoteIptal      = "İptal"
-        remoteUyari      = "DİKKAT: İşaretlediğiniz bölümler kurulum başlamadan önce silinecek ve Windows seçilen diske sıfırdan kurulacak. Bu işlem geri alınamaz. EFI, MSR, kurtarma ve FormatTool bölümleri korunur. Yalnızca UEFI + GPT diskler ve Windows 10/11/Server desteklenir."
+        remoteUyari      = "DİKKAT: İşaretlediğiniz bölümler kurulum başlamadan önce silinecek ve Windows seçilen diske sıfırdan kurulacak. Bu işlem geri alınamaz. Silinen EFI (Sistem) ve MSR bölümleri kurulum sırasında yeniden oluşturulur; kurtarma ve FormatTool bölümleri korunur. Yalnızca UEFI + GPT diskler ve Windows 10/11/Server desteklenir."
         remoteOzet       = "Uzaktan Format hazır: Disk {0} · {1} · Kullanıcı: {2} · Bilgisayar: {3}"
         remoteEksik      = "Uzaktan Format ayarları tamamlanmadı. Çark (⚙) düğmesinden tüm seçenekleri doldurun."
         btnRemoteBaslat  = "Uzaktan Formatı Başlat"
@@ -327,12 +327,12 @@ $Diller = @{
         remoteHataGpt    = "Hedef disk GPT biçiminde olmalıdır."
         remoteHataDisk   = "Seçilen disk kimliği değişti. Ayarları yenileyip yeniden seçin."
         remoteHataBolum  = "Silinecek en az bir bölüm seçin ve hedef diskte bir bölüm işaretleyin."
-        remoteHataKorumali = "Korumalı bir bölüm seçildi; EFI, MSR, kurtarma ve FormatTool bölümleri silinemez."
+        remoteHataKorumali = "Korumalı bir bölüm seçildi; kurtarma ve FormatTool bölümleri silinemez."
         remoteHataEdisyon = "Seçilen edisyon ISO içinde bulunamadı. Edisyonu yeniden seçin."
         remoteHataKullanici = "Geçerli bir kullanıcı adı girin (en fazla 20 karakter, ayrılmış adlar kullanılamaz)."
         remoteHataBilgisayar = "Geçerli bir bilgisayar adı girin (1-15 karakter; harf, rakam ve tire)."
         remoteHataIso    = "ISO dosyası bulunamadı veya edisyon listesi okunamadı."
-        remoteHataEfi    = "Hedef diskte korunacak EFI ve MSR bölümleri bulunmalıdır."
+        remoteHataEfi    = "Hedef diskte EFI ve MSR bölümleri bulunmalıdır."
         remoteHataAlan   = "Windows kurulumu için hedef diskte en az 20 GB boş alan oluşturacak bölüm seçmelisiniz."
         remoteHataC      = "Windows'un şu an kurulu olduğu C: bölümü silinecek bölümler arasında seçilmelidir."
         remoteHataBolumKimlik = "Seçilen bölüm kimlikleri değişti. Ayarları yenileyip yeniden seçin."
@@ -630,7 +630,7 @@ $Diller = @{
         remoteWindowsDiskEtiket = "Target disk where Windows will be installed"
         remoteDiskBilgi  = "Model: {0} | Serial No: {1} | Size: {2} GB | GPT GUID: {3}"
         remoteBolumEtiket = "Select partitions to delete (checked partitions are deleted before setup)"
-        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} GB{4}"
+        remoteBolumSatir = "Disk {4} Partition {0} — {1} — {2} — {3} GB{5}"
         remoteKorunan   = " (protected)"
         remoteBolumYok   = "No partitions found on this disk."
         remoteDiskYok    = "No disks found."
@@ -648,7 +648,7 @@ $Diller = @{
         remoteYenile     = "Refresh"
         remoteTamam      = "Save"
         remoteIptal      = "Cancel"
-        remoteUyari      = "WARNING: The partitions you check will be deleted before setup and Windows will be installed from scratch on the selected disk. This cannot be undone. EFI, MSR, recovery and FormatTool partitions are protected. Only UEFI + GPT disks and Windows 10/11/Server are supported."
+        remoteUyari      = "WARNING: The partitions you check will be deleted before setup and Windows will be installed from scratch on the selected disk. This cannot be undone. Deleted EFI (System) and MSR partitions are recreated during setup; recovery and FormatTool partitions are protected. Only UEFI + GPT disks and Windows 10/11/Server are supported."
         remoteOzet       = "Remote Format ready: Disk {0} · {1} · User: {2} · Computer: {3}"
         remoteEksik      = "Remote Format settings are incomplete. Fill in all options from the gear (⚙) button."
         btnRemoteBaslat  = "Start Remote Format"
@@ -659,12 +659,12 @@ $Diller = @{
         remoteHataGpt    = "The target disk must be GPT."
         remoteHataDisk   = "The selected disk identity changed. Refresh the settings and select again."
         remoteHataBolum  = "Select at least one partition to delete, including a partition on the target disk."
-        remoteHataKorumali = "A protected partition was selected; EFI, MSR, recovery and FormatTool partitions cannot be deleted."
+        remoteHataKorumali = "A protected partition was selected; recovery and FormatTool partitions cannot be deleted."
         remoteHataEdisyon = "The selected edition was not found in the ISO. Select the edition again."
         remoteHataKullanici = "Enter a valid username (up to 20 characters, reserved names are not allowed)."
         remoteHataBilgisayar = "Enter a valid computer name (1-15 characters; letters, digits and hyphens)."
         remoteHataIso    = "ISO file not found or the edition list could not be read."
-        remoteHataEfi    = "The target disk must contain EFI and MSR partitions that can be preserved."
+        remoteHataEfi    = "The target disk must contain EFI and MSR partitions."
         remoteHataAlan   = "Select partitions that free at least 20 GB on the target disk for Windows setup."
         remoteHataC      = "The C: partition where Windows is currently installed must be selected among the partitions to delete."
         remoteHataBolumKimlik = "The selected partition identities have changed. Refresh the settings and select again."
@@ -962,7 +962,7 @@ $Diller = @{
         remoteWindowsDiskEtiket = "Zieldatenträger für Windows"
         remoteDiskBilgi  = "Modell: {0} | Seriennummer: {1} | Größe: {2} GB | GPT-GUID: {3}"
         remoteBolumEtiket = "Zu löschende Partitionen auswählen (markierte Partitionen werden vor dem Setup gelöscht)"
-        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} GB{4}"
+        remoteBolumSatir = "Datenträger {4} Partition {0} — {1} — {2} — {3} GB{5}"
         remoteKorunan   = " (geschützt)"
         remoteBolumYok   = "Auf diesem Datenträger wurden keine Partitionen gefunden."
         remoteDiskYok    = "Keine Datenträger gefunden."
@@ -980,7 +980,7 @@ $Diller = @{
         remoteYenile     = "Aktualisieren"
         remoteTamam      = "Speichern"
         remoteIptal      = "Abbrechen"
-        remoteUyari      = "ACHTUNG: Die markierten Partitionen werden vor dem Setup gelöscht und Windows wird neu auf dem gewählten Datenträger installiert. Dies kann nicht rückgängig gemacht werden. EFI-, MSR-, Wiederherstellungs- und FormatTool-Partitionen sind geschützt. Nur UEFI + GPT-Datenträger und Windows 10/11/Server werden unterstützt."
+        remoteUyari      = "ACHTUNG: Die markierten Partitionen werden vor dem Setup gelöscht und Windows wird neu auf dem gewählten Datenträger installiert. Dies kann nicht rückgängig gemacht werden. Gelöschte EFI- (System-) und MSR-Partitionen werden während des Setups neu erstellt; Wiederherstellungs- und FormatTool-Partitionen sind geschützt. Nur UEFI + GPT-Datenträger und Windows 10/11/Server werden unterstützt."
         remoteOzet       = "Remote Format bereit: Datenträger {0} · {1} · Benutzer: {2} · Computer: {3}"
         remoteEksik      = "Remote-Format-Einstellungen sind unvollständig. Füllen Sie alle Optionen über die Zahnrad-Schaltfläche (⚙) aus."
         btnRemoteBaslat  = "Remote Format starten"
@@ -991,12 +991,12 @@ $Diller = @{
         remoteHataGpt    = "Der Zieldatenträger muss GPT sein."
         remoteHataDisk   = "Die Identität des gewählten Datenträgers hat sich geändert. Aktualisieren Sie die Einstellungen und wählen Sie erneut."
         remoteHataBolum  = "Wählen Sie mindestens eine zu löschende Partition, darunter eine auf dem Zieldatenträger."
-        remoteHataKorumali = "Eine geschützte Partition wurde gewählt; EFI-, MSR-, Wiederherstellungs- und FormatTool-Partitionen können nicht gelöscht werden."
+        remoteHataKorumali = "Eine geschützte Partition wurde gewählt; Wiederherstellungs- und FormatTool-Partitionen können nicht gelöscht werden."
         remoteHataEdisyon = "Die gewählte Edition wurde im ISO nicht gefunden. Wählen Sie die Edition erneut."
         remoteHataKullanici = "Geben Sie einen gültigen Benutzernamen ein (max. 20 Zeichen, reservierte Namen sind nicht erlaubt)."
         remoteHataBilgisayar = "Geben Sie einen gültigen Computernamen ein (1-15 Zeichen; Buchstaben, Ziffern und Bindestriche)."
         remoteHataIso    = "ISO-Datei nicht gefunden oder Editionsliste konnte nicht gelesen werden."
-        remoteHataEfi    = "Der Zieldatenträger muss geschützte EFI- und MSR-Partitionen enthalten."
+        remoteHataEfi    = "Der Zieldatenträger muss EFI- und MSR-Partitionen enthalten."
         remoteHataAlan   = "Wählen Sie Partitionen, die mindestens 20 GB auf dem Zieldatenträger für die Windows-Installation freigeben."
         remoteHataC      = "Die Partition C:, auf der Windows derzeit installiert ist, muss unter den zu löschenden Partitionen ausgewählt werden."
         remoteHataBolumKimlik = "Die Kennungen der ausgewählten Partitionen haben sich geändert. Aktualisieren Sie die Einstellungen und wählen Sie erneut aus."
@@ -1294,7 +1294,7 @@ $Diller = @{
         remoteWindowsDiskEtiket = "Disque cible où Windows sera installé"
         remoteDiskBilgi  = "Modèle : {0} | N° de série : {1} | Taille : {2} Go | GUID GPT : {3}"
         remoteBolumEtiket = "Sélectionnez les partitions à supprimer (les partitions cochées sont supprimées avant l'installation)"
-        remoteBolumSatir = "Partition {0} — {1} — {2} — {3} Go{4}"
+        remoteBolumSatir = "Disque {4} Partition {0} — {1} — {2} — {3} Go{5}"
         remoteKorunan   = " (protégée)"
         remoteBolumYok   = "Aucune partition trouvée sur ce disque."
         remoteDiskYok    = "Aucun disque trouvé."
@@ -1312,7 +1312,7 @@ $Diller = @{
         remoteYenile     = "Actualiser"
         remoteTamam      = "Enregistrer"
         remoteIptal      = "Annuler"
-        remoteUyari      = "ATTENTION : les partitions cochées seront supprimées avant l'installation et Windows sera réinstallé sur le disque sélectionné. Cette action est irréversible. Les partitions EFI, MSR, de récupération et FormatTool sont protégées. Seuls les disques UEFI + GPT et Windows 10/11/Server sont pris en charge."
+        remoteUyari      = "ATTENTION : les partitions cochées seront supprimées avant l'installation et Windows sera réinstallé sur le disque sélectionné. Cette action est irréversible. Les partitions EFI (Système) et MSR supprimées sont recréées pendant l'installation ; les partitions de récupération et FormatTool sont protégées. Seuls les disques UEFI + GPT et Windows 10/11/Server sont pris en charge."
         remoteOzet       = "Remote Format prêt : Disque {0} · {1} · Utilisateur : {2} · Ordinateur : {3}"
         remoteEksik      = "Les paramètres Remote Format sont incomplets. Remplissez toutes les options via le bouton engrenage (⚙)."
         btnRemoteBaslat  = "Démarrer Remote Format"
@@ -1323,12 +1323,12 @@ $Diller = @{
         remoteHataGpt    = "Le disque cible doit être en GPT."
         remoteHataDisk   = "L'identité du disque sélectionné a changé. Actualisez les paramètres et sélectionnez à nouveau."
         remoteHataBolum  = "Sélectionnez au moins une partition à supprimer, dont une sur le disque cible."
-        remoteHataKorumali = "Une partition protégée a été sélectionnée ; les partitions EFI, MSR, de récupération et FormatTool ne peuvent pas être supprimées."
+        remoteHataKorumali = "Une partition protégée a été sélectionnée ; les partitions de récupération et FormatTool ne peuvent pas être supprimées."
         remoteHataEdisyon = "L'édition sélectionnée est introuvable dans l'ISO. Sélectionnez à nouveau l'édition."
         remoteHataKullanici = "Saisissez un nom d'utilisateur valide (20 caractères max., noms réservés interdits)."
         remoteHataBilgisayar = "Saisissez un nom d'ordinateur valide (1-15 caractères ; lettres, chiffres et tirets)."
         remoteHataIso    = "Fichier ISO introuvable ou liste des éditions illisible."
-        remoteHataEfi    = "Le disque cible doit contenir des partitions EFI et MSR à préserver."
+        remoteHataEfi    = "Le disque cible doit contenir des partitions EFI et MSR."
         remoteHataAlan   = "Sélectionnez des partitions libérant au moins 20 Go sur le disque cible pour l'installation de Windows."
         remoteHataC      = "La partition C: sur laquelle Windows est actuellement installé doit être sélectionnée parmi les partitions à supprimer."
         remoteHataBolumKimlik = "Les identifiants des partitions sélectionnées ont changé. Actualisez les paramètres et sélectionnez à nouveau."
@@ -1626,7 +1626,7 @@ $Diller = @{
         remoteWindowsDiskEtiket = "Disco de destino donde se instalará Windows"
         remoteDiskBilgi  = "Modelo: {0} | N.º de serie: {1} | Tamaño: {2} GB | GUID GPT: {3}"
         remoteBolumEtiket = "Seleccione las particiones que se eliminarán (las marcadas se eliminan antes de la instalación)"
-        remoteBolumSatir = "Partición {0} — {1} — {2} — {3} GB{4}"
+        remoteBolumSatir = "Disco {4} Partición {0} — {1} — {2} — {3} GB{5}"
         remoteKorunan   = " (protegida)"
         remoteBolumYok   = "No se encontraron particiones en este disco."
         remoteDiskYok    = "No se encontraron discos."
@@ -1644,7 +1644,7 @@ $Diller = @{
         remoteYenile     = "Actualizar"
         remoteTamam      = "Guardar"
         remoteIptal      = "Cancelar"
-        remoteUyari      = "AVISO: Las particiones marcadas se eliminarán antes de la instalación y Windows se instalará desde cero en el disco seleccionado. Esto no se puede deshacer. Las particiones EFI, MSR, de recuperación y FormatTool están protegidas. Solo se admiten discos UEFI + GPT y Windows 10/11/Server."
+        remoteUyari      = "AVISO: Las particiones marcadas se eliminarán antes de la instalación y Windows se instalará desde cero en el disco seleccionado. Esto no se puede deshacer. Las particiones EFI (Sistema) y MSR eliminadas se vuelven a crear durante la instalación; las particiones de recuperación y FormatTool están protegidas. Solo se admiten discos UEFI + GPT y Windows 10/11/Server."
         remoteOzet       = "Remote Format listo: Disco {0} · {1} · Usuario: {2} · Equipo: {3}"
         remoteEksik      = "La configuración de Remote Format está incompleta. Rellene todas las opciones desde el botón de engranaje (⚙)."
         btnRemoteBaslat  = "Iniciar Remote Format"
@@ -1655,12 +1655,12 @@ $Diller = @{
         remoteHataGpt    = "El disco de destino debe ser GPT."
         remoteHataDisk   = "La identidad del disco seleccionado cambió. Actualice la configuración y vuelva a seleccionarlo."
         remoteHataBolum  = "Seleccione al menos una partición para eliminar, incluida una del disco de destino."
-        remoteHataKorumali = "Se seleccionó una partición protegida; las particiones EFI, MSR, de recuperación y FormatTool no se pueden eliminar."
+        remoteHataKorumali = "Se seleccionó una partición protegida; las particiones de recuperación y FormatTool no se pueden eliminar."
         remoteHataEdisyon = "La edición seleccionada no se encontró en la ISO. Vuelva a seleccionar la edición."
         remoteHataKullanici = "Introduzca un nombre de usuario válido (máx. 20 caracteres; no se permiten nombres reservados)."
         remoteHataBilgisayar = "Introduzca un nombre de equipo válido (1-15 caracteres; letras, dígitos y guiones)."
         remoteHataIso    = "No se encontró el archivo ISO o no se pudo leer la lista de ediciones."
-        remoteHataEfi    = "El disco de destino debe contener particiones EFI y MSR que se puedan conservar."
+        remoteHataEfi    = "El disco de destino debe contener particiones EFI y MSR."
         remoteHataAlan   = "Seleccione particiones que liberen al menos 20 GB en el disco de destino para la instalación de Windows."
         remoteHataC      = "La partición C: donde Windows está instalado actualmente debe seleccionarse entre las particiones que se eliminarán."
         remoteHataBolumKimlik = "Los identificadores de las particiones seleccionadas han cambiado. Actualice la configuración y seleccione de nuevo."
@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.3">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.4">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.3" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.4" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.3"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.4"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -8675,8 +8675,6 @@ function RemoteGptKorunanTur {
     $g = ([string]$gpt).Trim().Trim('{','}').ToLowerInvariant()
     if (-not $g) { return $false }
     return @(
-        'c12a7328-f81f-11d2-ba4b-00a0c93ec93b',
-        'e3c9e316-0b5c-4db8-817d-f92df00215ae',
         'de94bba4-06d1-4d40-a16a-bfd50179d6ac',
         '5808c8aa-7e8f-42e0-85d2-e1e90434cfb3',
         'af9b60a0-1431-4f62-bc68-3311714a69ad'
@@ -8724,11 +8722,14 @@ function RemotePartitionleriGetir {
         $korunali = $false
         $neden = ''
         $sistemHarfiMi = ($harf -and $harf.ToUpperInvariant() -eq $sysHarf.ToUpperInvariant())
+        $efiMsrMi = ($gpt -eq 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b' -or $gpt -eq 'e3c9e316-0b5c-4db8-817d-f92df00215ae')
         if (-not $sistemHarfiMi) {
-            if (RemoteGptKorunanTur $gpt) { $korunali = $true; $neden = 'gpt' }
-            elseif ($tip -and $tip -ne 'Basic') { $korunali = $true; $neden = 'tip' }
-            elseif ($p.IsSystem) { $korunali = $true; $neden = 'sistem' }
-            elseif ($markerVar -or $etiket -eq 'FormatTool') { $korunali = $true; $neden = 'format-tool' }
+            if ($markerVar -or $etiket -eq 'FormatTool') { $korunali = $true; $neden = 'format-tool' }
+            elseif (-not $efiMsrMi) {
+                if (RemoteGptKorunanTur $gpt) { $korunali = $true; $neden = 'gpt' }
+                elseif ($tip -and $tip -ne 'Basic') { $korunali = $true; $neden = 'tip' }
+                elseif ($p.IsSystem) { $korunali = $true; $neden = 'sistem' }
+            }
         }
         $size = [int64]0
         try { $size = [int64]$p.Size } catch { $size = 0 }
@@ -9161,7 +9162,7 @@ function RemotePanelDiskiGuncelle {
         $ek = ''
         if ($p.Korunali) { $ek = [string]$m.remoteKorunan }
         $cb = New-Object System.Windows.Controls.CheckBox
-        $cb.Content = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, $ek)
+        $cb.Content = [string]::Format($m.remoteBolumSatir, [int]$p.PartitionNumber, $ad, $fs, $boyut, [int]$disk.Number, $ek)
         $cb.Tag = ("{0}|{1}" -f [int]$disk.Number, [string]$p.Key)
         $cb.Margin = New-Object System.Windows.Thickness(0, 3, 0, 3)
         $cb.FontSize = 11.5
@@ -9606,50 +9607,151 @@ function RemoteXmlKacis {
     return [System.Security.SecurityElement]::Escape($s)
 }
 
-function RemoteYeniBolumIdHesapla {
+function RemoteDiskPlaniOlustur {
     param($tumBolumler, $silinecek, [int64]$diskBoyut = 0)
+    $efiTur = 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'
+    $msrTur = 'e3c9e316-0b5c-4db8-817d-f92df00215ae'
+    $blok = [int64]1048576
     $tum = @($tumBolumler | Sort-Object { [int64]$_.Offset })
-    if ($tum.Count -lt 1) { return 1 }
+    if ($tum.Count -lt 1) { return $null }
+    $sil = @()
+    foreach ($s in @($silinecek)) { if ($null -ne $s) { $sil += $s } }
     $kalan = @()
+    $efiSil = $false
+    $msrSil = $false
+    $efiBoyut = [int64]0
+    $msrBoyut = [int64]0
     foreach ($p in $tum) {
         $silindi = $false
-        foreach ($s in @($silinecek)) {
-            if ($null -eq $s) { continue }
+        foreach ($s in $sil) {
             if ([int]$s.PartitionNumber -eq [int]$p.PartitionNumber -and [string]::Equals([string]$s.Guid, [string]$p.Guid, [System.StringComparison]::OrdinalIgnoreCase)) {
                 $silindi = $true
                 break
             }
         }
-        if (-not $silindi) { $kalan += $p }
+        if (-not $silindi) { $kalan += $p; continue }
+        $gt = ([string]$p.GptType).Trim().Trim('{','}').ToLowerInvariant()
+        if ($gt -eq $efiTur) { $efiSil = $true; $efiBoyut = [int64]$p.Size }
+        elseif ($gt -eq $msrTur) { $msrSil = $true; $msrBoyut = [int64]$p.Size }
     }
-    if ($kalan.Count -lt 1) { return 1 }
-    $enIyiBas = [int64]0
-    $enIyiBoyut = [int64]-1
+    if ($kalan.Count -lt 1) { return $null }
+    $diskSon = [int64]$diskBoyut
+    foreach ($p in $tum) {
+        $son = [int64]$p.Offset + [int64]$p.Size
+        if ($son -gt $diskSon) { $diskSon = $son }
+    }
+    if ($diskSon -le 0) { return $null }
+
+    $extents = @()
     $oncekiSon = [int64]0
     foreach ($p in $kalan) {
         $bas = [int64]$p.Offset
-        $bosluk = $bas - $oncekiSon
-        if ($bosluk -gt $enIyiBoyut) { $enIyiBoyut = $bosluk; $enIyiBas = $oncekiSon }
-        $son = $bas + [int64]$p.Size
-        if ($son -gt $oncekiSon) { $oncekiSon = $son }
+        if ($bas -gt $oncekiSon) { $extents += [pscustomobject]@{ Bas = $oncekiSon; Son = $bas } }
+        $pSon = $bas + [int64]$p.Size
+        if ($pSon -gt $oncekiSon) { $oncekiSon = $pSon }
     }
-    if ($diskBoyut -gt $oncekiSon) {
-        $bosluk = $diskBoyut - $oncekiSon
-        if ($bosluk -gt $enIyiBoyut) { $enIyiBoyut = $bosluk; $enIyiBas = $oncekiSon }
+    if ($diskSon -gt $oncekiSon) { $extents += [pscustomobject]@{ Bas = $oncekiSon; Son = $diskSon } }
+
+    $olustur = @()
+    if ($efiSil) {
+        $mb = [int64][math]::Floor([double]$efiBoyut / 1048576.0)
+        if ($mb -lt 100) { $mb = 100 }
+        $olustur += [pscustomobject]@{ Tur = 'EFI'; BoyutMB = [int]$mb; Boyut = ([int64]$mb * $blok); PartitionId = 0; Offset = [int64]0 }
     }
-    $id = 1
-    foreach ($p in $kalan) {
-        if ([int64]$p.Offset -lt $enIyiBas) { $id++ }
+    if ($msrSil) {
+        $mb = [int64][math]::Floor([double]$msrBoyut / 1048576.0)
+        if ($mb -lt 16) { $mb = 16 }
+        $olustur += [pscustomobject]@{ Tur = 'MSR'; BoyutMB = [int]$mb; Boyut = ([int64]$mb * $blok); PartitionId = 0; Offset = [int64]0 }
     }
-    return $id
+    $olustur += [pscustomobject]@{ Tur = 'Windows'; BoyutMB = 0; Boyut = [int64]0; PartitionId = 0; Offset = [int64]0 }
+
+    foreach ($c in $olustur) {
+        $sec = -1
+        $secBas = [int64]0
+        if ($c.Tur -eq 'Windows') {
+            $enIyiKap = [int64]-1
+            for ($i = 0; $i -lt $extents.Count; $i++) {
+                $e = $extents[$i]
+                $b = [int64]$e.Bas
+                if ($b -lt $blok) { $b = $blok }
+                $k = $b % $blok
+                if ($k -ne 0) { $b += ($blok - $k) }
+                $kap = [int64]$e.Son - $b
+                if ($kap -gt $enIyiKap) { $enIyiKap = $kap; $sec = $i; $secBas = $b }
+            }
+            if ($sec -lt 0 -or $enIyiKap -le 0) { return $null }
+        } else {
+            for ($i = 0; $i -lt $extents.Count; $i++) {
+                $e = $extents[$i]
+                $b = [int64]$e.Bas
+                if ($b -lt $blok) { $b = $blok }
+                $k = $b % $blok
+                if ($k -ne 0) { $b += ($blok - $k) }
+                if (($b + [int64]$c.Boyut) -le [int64]$e.Son) { $sec = $i; $secBas = $b; break }
+            }
+            if ($sec -lt 0) { return $null }
+        }
+        $c.Offset = $secBas
+        $eSec = $extents[$sec]
+        $yeni = @()
+        for ($i = 0; $i -lt $extents.Count; $i++) {
+            if ($i -ne $sec) { $yeni += $extents[$i]; continue }
+            $araBas = $secBas + [int64]$c.Boyut
+            if ($c.Tur -eq 'Windows') { $araBas = [int64]$eSec.Son }
+            if ([int64]$eSec.Son -gt $araBas) { $yeni += [pscustomobject]@{ Bas = $araBas; Son = [int64]$eSec.Son } }
+        }
+        $extents = $yeni
+    }
+
+    $sirali = @()
+    foreach ($p in $kalan) { $sirali += [pscustomobject]@{ Offset = [int64]$p.Offset; Kayit = $null } }
+    foreach ($c in $olustur) { $sirali += [pscustomobject]@{ Offset = [int64]$c.Offset; Kayit = $c } }
+    $sirali = @($sirali | Sort-Object { [int64]$_.Offset })
+    for ($i = 0; $i -lt $sirali.Count; $i++) {
+        if ($null -ne $sirali[$i].Kayit) { $sirali[$i].Kayit.PartitionId = $i + 1 }
+    }
+    $efiId = 0
+    $msrId = 0
+    $winId = 0
+    $efiMB = 0
+    $msrMB = 0
+    $winBas = [int64]0
+    foreach ($c in $olustur) {
+        if ($c.Tur -eq 'EFI') { $efiId = [int]$c.PartitionId; $efiMB = [int]$c.BoyutMB }
+        elseif ($c.Tur -eq 'MSR') { $msrId = [int]$c.PartitionId; $msrMB = [int]$c.BoyutMB }
+        elseif ($c.Tur -eq 'Windows') { $winId = [int]$c.PartitionId; $winBas = [int64]$c.Offset }
+    }
+    if ($winId -lt 1) { return $null }
+    return [pscustomobject]@{
+        Create = @($olustur)
+        WindowsPartitionId = $winId
+        EfiPartitionId = $efiId
+        MsrPartitionId = $msrId
+        EfiBoyutMB = $efiMB
+        MsrBoyutMB = $msrMB
+        WindowsOffset = $winBas
+    }
 }
 
 function RemoteFormatXmlOlustur {
     param($rf)
     if ($null -eq $rf) { return '' }
-    $yeniBolumId = 0
-    if ($null -ne $rf.YeniBolumId) { $yeniBolumId = [int]$rf.YeniBolumId }
-    if ($yeniBolumId -lt 1) { $yeniBolumId = 1 }
+    $plan = $rf.DiskPlani
+    if ($null -eq $plan -or $null -eq $plan.Create -or @($plan.Create).Count -lt 1) {
+        $yeniBolumId = 0
+        if ($null -ne $rf.YeniBolumId) { $yeniBolumId = [int]$rf.YeniBolumId }
+        if ($yeniBolumId -lt 1) { $yeniBolumId = 1 }
+        $plan = [pscustomobject]@{
+            Create = @([pscustomobject]@{ Tur = 'Windows'; BoyutMB = 0; PartitionId = $yeniBolumId })
+            WindowsPartitionId = $yeniBolumId
+            EfiPartitionId = 0
+            MsrPartitionId = 0
+            EfiBoyutMB = 0
+            MsrBoyutMB = 0
+        }
+    }
+    $yarat = @($plan.Create)
+    $winBolumId = [int]$plan.WindowsPartitionId
     $mim = RemoteMimariBul
     $dil = RemoteXmlKacis ([string]$rf.Dil)
     $klavye = [string]$rf.Klavye1
@@ -9689,20 +9791,42 @@ function RemoteFormatXmlOlustur {
     [void]$sb.AppendLine("          <DiskID>$diskN</DiskID>")
     [void]$sb.AppendLine('          <WillWipeDisk>false</WillWipeDisk>')
     [void]$sb.AppendLine('          <CreatePartitions>')
-    [void]$sb.AppendLine('            <CreatePartition wcm:action="add">')
-    [void]$sb.AppendLine('              <Order>1</Order>')
-    [void]$sb.AppendLine('              <Type>Primary</Type>')
-    [void]$sb.AppendLine('              <Extend>true</Extend>')
-    [void]$sb.AppendLine('            </CreatePartition>')
+    $cs = 0
+    foreach ($c in $yarat) {
+        $cs++
+        [void]$sb.AppendLine('            <CreatePartition wcm:action="add">')
+        [void]$sb.AppendLine("              <Order>$cs</Order>")
+        if ([string]$c.Tur -eq 'EFI') {
+            [void]$sb.AppendLine('              <Type>EFI</Type>')
+            [void]$sb.AppendLine("              <Size>$([int]$c.BoyutMB)</Size>")
+        } elseif ([string]$c.Tur -eq 'MSR') {
+            [void]$sb.AppendLine('              <Type>MSR</Type>')
+            [void]$sb.AppendLine("              <Size>$([int]$c.BoyutMB)</Size>")
+        } else {
+            [void]$sb.AppendLine('              <Type>Primary</Type>')
+            [void]$sb.AppendLine('              <Extend>true</Extend>')
+        }
+        [void]$sb.AppendLine('            </CreatePartition>')
+    }
     [void]$sb.AppendLine('          </CreatePartitions>')
     [void]$sb.AppendLine('          <ModifyPartitions>')
-    [void]$sb.AppendLine('            <ModifyPartition wcm:action="add">')
-    [void]$sb.AppendLine('              <Order>1</Order>')
-    [void]$sb.AppendLine("              <PartitionID>$yeniBolumId</PartitionID>")
-    [void]$sb.AppendLine('              <Format>NTFS</Format>')
-    [void]$sb.AppendLine('              <Label>Windows</Label>')
-    [void]$sb.AppendLine('              <Letter>C</Letter>')
-    [void]$sb.AppendLine('            </ModifyPartition>')
+    $ms = 0
+    foreach ($c in $yarat) {
+        if ([string]$c.Tur -eq 'MSR') { continue }
+        $ms++
+        [void]$sb.AppendLine('            <ModifyPartition wcm:action="add">')
+        [void]$sb.AppendLine("              <Order>$ms</Order>")
+        [void]$sb.AppendLine("              <PartitionID>$([int]$c.PartitionId)</PartitionID>")
+        if ([string]$c.Tur -eq 'EFI') {
+            [void]$sb.AppendLine('              <Format>FAT32</Format>')
+            [void]$sb.AppendLine('              <Label>System</Label>')
+        } else {
+            [void]$sb.AppendLine('              <Format>NTFS</Format>')
+            [void]$sb.AppendLine('              <Label>Windows</Label>')
+            [void]$sb.AppendLine('              <Letter>C</Letter>')
+        }
+        [void]$sb.AppendLine('            </ModifyPartition>')
+    }
     [void]$sb.AppendLine('          </ModifyPartitions>')
     [void]$sb.AppendLine('        </Disk>')
     [void]$sb.AppendLine('      </DiskConfiguration>')
@@ -9716,7 +9840,7 @@ function RemoteFormatXmlOlustur {
     [void]$sb.AppendLine('          </InstallFrom>')
     [void]$sb.AppendLine('          <InstallTo>')
     [void]$sb.AppendLine("            <DiskID>$diskN</DiskID>")
-    [void]$sb.AppendLine("            <PartitionID>$yeniBolumId</PartitionID>")
+    [void]$sb.AppendLine("            <PartitionID>$winBolumId</PartitionID>")
     [void]$sb.AppendLine('          </InstallTo>')
     [void]$sb.AppendLine('          <WillShowUI>OnError</WillShowUI>')
     [void]$sb.AppendLine('        </OSImage>')
@@ -9829,13 +9953,75 @@ function RemoteFormatXmlDogrula {
     if (-not $nKey -or $nKey.InnerText.Trim() -ne '') { return $false }
     $nDiskId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="DiskID"]')
     if (-not $nDiskId -or [int]$nDiskId.InnerText -ne [int]$rf.WindowsDisk) { return $false }
-    $beklenenPartId = 0
-    if ($null -ne $rf.YeniBolumId) { $beklenenPartId = [int]$rf.YeniBolumId }
-    if ($beklenenPartId -lt 1) { $beklenenPartId = 1 }
-    $nModId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="ModifyPartitions"]/*[local-name()="ModifyPartition"]/*[local-name()="PartitionID"]')
-    if (-not $nModId -or [int]$nModId.InnerText -ne $beklenenPartId) { return $false }
+    $planBek = $rf.DiskPlani
+    if ($null -eq $planBek -or $null -eq $planBek.Create -or @($planBek.Create).Count -lt 1) {
+        $yeniBolumId = 0
+        if ($null -ne $rf.YeniBolumId) { $yeniBolumId = [int]$rf.YeniBolumId }
+        if ($yeniBolumId -lt 1) { $yeniBolumId = 1 }
+        $planBek = [pscustomobject]@{
+            Create = @([pscustomobject]@{ Tur = 'Windows'; BoyutMB = 0; PartitionId = $yeniBolumId })
+            WindowsPartitionId = $yeniBolumId
+            EfiPartitionId = 0
+            MsrPartitionId = 0
+        }
+    }
+    $beklenenWinId = [int]$planBek.WindowsPartitionId
+    $beklenenEfiId = [int]$planBek.EfiPartitionId
+    if ($beklenenWinId -lt 1) { return $false }
+    $beklenen = @($planBek.Create)
     $nInstId = $doc.SelectSingleNode('//*[local-name()="ImageInstall"]/*[local-name()="OSImage"]/*[local-name()="InstallTo"]/*[local-name()="PartitionID"]')
-    if (-not $nInstId -or [int]$nInstId.InnerText -ne $beklenenPartId) { return $false }
+    if (-not $nInstId -or [int]$nInstId.InnerText -ne $beklenenWinId) { return $false }
+    $nCreate = @($doc.SelectNodes('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="CreatePartitions"]/*[local-name()="CreatePartition"]'))
+    if ($nCreate.Count -ne $beklenen.Count) { return $false }
+    for ($i = 0; $i -lt $nCreate.Count; $i++) {
+        $cn = $nCreate[$i]
+        $bc = $beklenen[$i]
+        $ordN = $cn.SelectSingleNode('./*[local-name()="Order"]')
+        $ordV = 0
+        if (-not $ordN -or -not [int]::TryParse($ordN.InnerText.Trim(), [ref]$ordV) -or $ordV -ne ($i + 1)) { return $false }
+        $tn = $cn.SelectSingleNode('./*[local-name()="Type"]')
+        $bekTip = 'Primary'
+        if ([string]$bc.Tur -eq 'EFI') { $bekTip = 'EFI' }
+        elseif ([string]$bc.Tur -eq 'MSR') { $bekTip = 'MSR' }
+        if (-not $tn -or $tn.InnerText.Trim() -ne $bekTip) { return $false }
+        if ([string]$bc.Tur -eq 'MSR' -or [string]$bc.Tur -eq 'EFI') {
+            $szN = $cn.SelectSingleNode('./*[local-name()="Size"]')
+            $szV = 0
+            if (-not $szN -or -not [int]::TryParse($szN.InnerText.Trim(), [ref]$szV) -or $szV -ne [int]$bc.BoyutMB) { return $false }
+        } else {
+            $extN = $cn.SelectSingleNode('./*[local-name()="Extend"]')
+            if (-not $extN -or $extN.InnerText.Trim() -ne 'true') { return $false }
+        }
+    }
+    $bekModSay = 0
+    foreach ($bc in $beklenen) { if ([string]$bc.Tur -ne 'MSR') { $bekModSay++ } }
+    $nModlar = @($doc.SelectNodes('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="ModifyPartitions"]/*[local-name()="ModifyPartition"]'))
+    if ($nModlar.Count -ne $bekModSay) { return $false }
+    $winModVar = $false
+    $efiModVar = $false
+    foreach ($mn in $nModlar) {
+        $pidN = $mn.SelectSingleNode('./*[local-name()="PartitionID"]')
+        if (-not $pidN) { return $false }
+        $pidV = 0
+        if (-not [int]::TryParse($pidN.InnerText.Trim(), [ref]$pidV)) { return $false }
+        $fmtN = $mn.SelectSingleNode('./*[local-name()="Format"]')
+        $lblN = $mn.SelectSingleNode('./*[local-name()="Label"]')
+        $harfN = $mn.SelectSingleNode('./*[local-name()="Letter"]')
+        if ($pidV -eq $beklenenWinId) {
+            if (-not $fmtN -or $fmtN.InnerText.Trim() -ne 'NTFS') { return $false }
+            if (-not $lblN -or $lblN.InnerText.Trim() -ne 'Windows') { return $false }
+            if (-not $harfN -or $harfN.InnerText.Trim() -ne 'C') { return $false }
+            $winModVar = $true
+        } elseif ($beklenenEfiId -gt 0 -and $pidV -eq $beklenenEfiId) {
+            if (-not $fmtN -or $fmtN.InnerText.Trim() -ne 'FAT32') { return $false }
+            if (-not $lblN -or $lblN.InnerText.Trim() -ne 'System') { return $false }
+            $efiModVar = $true
+        } else {
+            return $false
+        }
+    }
+    if (-not $winModVar) { return $false }
+    if (($beklenenEfiId -gt 0) -ne $efiModVar) { return $false }
     $nImg = $doc.SelectSingleNode('//*[local-name()="ImageInstall"]/*[local-name()="OSImage"]/*[local-name()="InstallFrom"]/*[local-name()="MetaData"]/*[local-name()="Value"]')
     if (-not $nImg -or [int]$nImg.InnerText -ne [int]$rf.EdisyonIndex) { return $false }
     return $true
@@ -9855,6 +10041,17 @@ function RemoteFormatVeriJsonOlustur {
             surucuHarfi = [string]$s.DriveLetter
             etiket = [string]$s.Label
             dosyaSistemi = [string]$s.FileSystem
+        }
+    }
+    $olusturulacak = @()
+    if ($rf.DiskPlani -and $rf.DiskPlani.Create) {
+        foreach ($c in @($rf.DiskPlani.Create)) {
+            $olusturulacak += [ordered]@{
+                tur = [string]$c.Tur
+                partitionId = [int]$c.PartitionId
+                boyutMB = [int]$c.BoyutMB
+                offset = [int64]$c.Offset
+            }
         }
     }
     $veri = [ordered]@{
@@ -9877,6 +10074,7 @@ function RemoteFormatVeriJsonOlustur {
             korunacak = $true
         }
         silinecek = @($sil)
+        olusturulacak = @($olusturulacak)
         ayarlar = [ordered]@{
             edisyonIndex = [int]$rf.EdisyonIndex
             edisyon = [string]$rf.EdisyonAd
@@ -10057,7 +10255,10 @@ function RemoteFormatPaketiniOlustur {
     }
     $rfPaket = @{} + $rf
     $rfPaket.Silinecek = @($silGuncel)
-    $rfPaket.YeniBolumId = RemoteYeniBolumIdHesapla $tum @($silGuncel) ([int64]$rf.DiskBoyut)
+    $diskPlani = RemoteDiskPlaniOlustur $tum @($silGuncel) ([int64]$rf.DiskBoyut)
+    if ($null -eq $diskPlani) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
+    $rfPaket.DiskPlani = $diskPlani
+    $rfPaket.YeniBolumId = [int]$diskPlani.WindowsPartitionId
     $xml = RemoteFormatXmlOlustur $rfPaket
     if (-not (RemoteFormatXmlDogrula $xml $rfPaket)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
     $json = RemoteFormatVeriJsonOlustur $rfPaket $medya
