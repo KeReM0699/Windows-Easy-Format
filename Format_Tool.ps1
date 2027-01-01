@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.1">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.2">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.1" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.2" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.1"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.2"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9873,10 +9873,8 @@ function RemoteFormatHazirlikBetigiOlustur {
     $sonra.Add("select disk $diskNo")
     $sonra.Add('detail disk')
     $sonraOffsetler = @()
-    $sonraIdx = 0
     foreach ($p in $kalan) {
-        $sonraIdx++
-        $sonra.Add(("select partition {0}" -f $sonraIdx))
+        $sonra.Add(("select partition {0}" -f [int]$p.PartitionNumber))
         $sonra.Add('detail partition')
         $sonraOffsetler += [string]([int64]$p.Offset)
     }
@@ -9916,8 +9914,10 @@ function RemoteFormatHazirlikBetigiOlustur {
         $cmd.Add('if errorlevel 1 goto :hata_dogrula')
     }
     $cmd.Add('echo [remote-format] dogrulama basarili>>"%LOG%"')
+    $cmd.Add('set "KONTROL=diskpart-sil"')
     $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-sil.txt >>"%LOG%" 2>&1')
     $cmd.Add('if errorlevel 1 goto :hata_sil')
+    $cmd.Add('set "KONTROL=diskpart-sonra"')
     $cmd.Add('%SystemRoot%\System32\diskpart.exe /s X:\remote-format-sonra.txt > X:\remote-format-sonra.out 2>&1')
     $cmd.Add('if errorlevel 1 goto :hata_sil')
     if ($diskGuid) {
