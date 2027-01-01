@@ -305,6 +305,8 @@ $Diller = @{
         remoteBolumYok   = "Bu diskte bölüm bulunamadı."
         remoteDiskYok    = "Disk bulunamadı."
         remoteEdisyonEtiket = "Windows sürümü (edisyon)"
+        remoteEdisyonBekliyor = "ISO indirildikten sonra seçilecek"
+        remoteIsoBekliyor = "Uzaktan Format ayarları kaydedildi. Edisyon, ISO indirildiğinde otomatik seçilecek; bulunamazsa çark (⚙) menüsünden seçin."
         remoteDilEtiket  = "Dil"
         remoteBolgeEtiket = "Bölge"
         remoteKlavye1Etiket = "Klavye (birincil)"
@@ -637,6 +639,8 @@ $Diller = @{
         remoteBolumYok   = "No partitions found on this disk."
         remoteDiskYok    = "No disks found."
         remoteEdisyonEtiket = "Windows edition"
+        remoteEdisyonBekliyor = "Will be selected after the ISO is downloaded"
+        remoteIsoBekliyor = "Remote Format settings saved. The edition will be selected automatically once the ISO is downloaded; if not found, choose it from the gear (⚙) menu."
         remoteDilEtiket  = "Language"
         remoteBolgeEtiket = "Region"
         remoteKlavye1Etiket = "Keyboard (primary)"
@@ -969,6 +973,8 @@ $Diller = @{
         remoteBolumYok   = "Auf diesem Datenträger wurden keine Partitionen gefunden."
         remoteDiskYok    = "Keine Datenträger gefunden."
         remoteEdisyonEtiket = "Windows-Edition"
+        remoteEdisyonBekliyor = "Wird nach dem Herunterladen des ISO ausgewählt"
+        remoteIsoBekliyor = "Remote-Format-Einstellungen gespeichert. Die Edition wird nach dem Herunterladen des ISO automatisch ausgewählt; falls nicht gefunden, im Zahnradmenü (⚙) auswählen."
         remoteDilEtiket  = "Sprache"
         remoteBolgeEtiket = "Region"
         remoteKlavye1Etiket = "Tastatur (primär)"
@@ -1301,6 +1307,8 @@ $Diller = @{
         remoteBolumYok   = "Aucune partition trouvée sur ce disque."
         remoteDiskYok    = "Aucun disque trouvé."
         remoteEdisyonEtiket = "Édition de Windows"
+        remoteEdisyonBekliyor = "Sera sélectionnée après le téléchargement de l'ISO"
+        remoteIsoBekliyor = "Paramètres Remote Format enregistrés. L'édition sera sélectionnée automatiquement après le téléchargement de l'ISO ; si introuvable, choisissez-la dans le menu engrenage (⚙)."
         remoteDilEtiket  = "Langue"
         remoteBolgeEtiket = "Région"
         remoteKlavye1Etiket = "Clavier (principal)"
@@ -1633,6 +1641,8 @@ $Diller = @{
         remoteBolumYok   = "No se encontraron particiones en este disco."
         remoteDiskYok    = "No se encontraron discos."
         remoteEdisyonEtiket = "Edición de Windows"
+        remoteEdisyonBekliyor = "Se seleccionará después de descargar la ISO"
+        remoteIsoBekliyor = "Ajustes de Remote Format guardados. La edición se seleccionará automáticamente al descargar la ISO; si no se encuentra, elígela en el menú del engranaje (⚙)."
         remoteDilEtiket  = "Idioma"
         remoteBolgeEtiket = "Región"
         remoteKlavye1Etiket = "Teclado (principal)"
@@ -3905,10 +3915,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.6">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.7">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.6" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.7" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5042,7 +5052,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.6"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.7"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -5318,7 +5328,7 @@ function GereksinimleriGoster {
     $edisyon= [string]$ComboEdisyon.SelectedItem
     $mimari = [string]$ComboMimari.SelectedItem
     $m = $script:Diller[$script:aktifDil]
-    $atla = ($ChkBypass.IsChecked -eq $true)
+    $atla = UyumlulukBypassAktifMi
     $script:TpmSorunVar = $false
     $script:SbSorunVar = $false
     $t = $script:Tarama
@@ -5606,7 +5616,15 @@ function GereksinimleriGoster {
     # Secure Boot sorusuna onay verildiyse bypass kutusu en son isaretlenir (Checked olayi denetimi taze haliyle yeniden calistirir)
     if ($script:SbOnayBekliyor) {
         $script:SbOnayBekliyor = $false
-        $ChkBypass.IsChecked = $true
+        if (RemoteFormatAktifMi) {
+            $oncekiYuk = $script:RemoteFormatYukleniyor
+            $script:RemoteFormatYukleniyor = $true
+            try { if ($ChkRemoteBypass) { $ChkRemoteBypass.IsChecked = $true } } finally { $script:RemoteFormatYukleniyor = $oncekiYuk }
+            if ($script:RemoteFormat) { $script:RemoteFormat.Bypass = $true }
+            GereksinimleriGoster
+        } else {
+            $ChkBypass.IsChecked = $true
+        }
     }
 }
 
@@ -7760,6 +7778,13 @@ function RemoteFormatAktifMi {
     return [bool]($ChkRemoteFormat -and $ChkRemoteFormat.IsChecked -eq $true)
 }
 
+function UyumlulukBypassAktifMi {
+    if (RemoteFormatAktifMi) {
+        return [bool]($ChkRemoteBypass -and $ChkRemoteBypass.IsChecked -eq $true)
+    }
+    return [bool]($ChkBypass -and $ChkBypass.IsChecked -eq $true)
+}
+
 function KurulumGirdileriniKilitle {
     param([bool]$kilit)
     $script:KurulumGirdileriKilitli = $kilit
@@ -8042,6 +8067,11 @@ function AdimDurumlariniGuncelle {
     $iso = IsoDosyasiniBul
     if ($iso) {
         $script:Adim2Tamam = $true
+        if ($script:RemoteFormat -and [bool]$script:RemoteFormat.Yapilandirildi -and [bool]$script:RemoteFormat.EdisyonBekliyor) {
+            if ((Get-Command RemoteEdisyonuCoz -ErrorAction SilentlyContinue) -and (RemoteEdisyonuCoz)) {
+                if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
+            }
+        }
         $Tab3.IsEnabled = ($Tab1.IsSelected -eq $false)
         $TxtAdim3Durum.Text = $m.adim3Hazir
         $TxtAdim3Iso.Text = "$($iso.Name) | $([math]::Round($iso.Length / 1GB, 2)) GB | $($script:IsoBilgi)`n$($iso.FullName)"
@@ -8658,6 +8688,8 @@ $script:RemoteFormat = @{
     WindowsDiskGuid = ''
     EdisyonIndex = 0
     EdisyonAd = ''
+    EdisyonBekliyor = $false
+    EdisyonIstek = ''
     Dil = ''
     BolgeGeoId = 0
     BolgeKod = ''
@@ -8671,6 +8703,7 @@ $script:RemoteFormat = @{
 }
 $script:RemotePanel = $null
 $script:RemoteFormatYukleniyor = $false
+$script:RemoteEdisyonCozCache = @{}
 
 function RemoteGptKorunanTur {
     param([string]$gpt)
@@ -8994,6 +9027,73 @@ function RemoteIsoEdisyonlariniGetir {
     }
 }
 
+function RemoteEdisyonEslesmeBul {
+    param($liste, [string]$aile, [string]$istek)
+    if ([string]::IsNullOrWhiteSpace($istek)) { return $null }
+    $ad = $istek.Trim()
+    foreach ($e in @($liste)) {
+        if ([string]::Equals([string]$e.Name, $ad, [System.StringComparison]::OrdinalIgnoreCase)) { return $e }
+    }
+    if ($aile) {
+        $tam = "{0} {1}" -f $aile, $ad
+        foreach ($e in @($liste)) {
+            if ([string]::Equals([string]$e.Name, $tam, [System.StringComparison]::OrdinalIgnoreCase)) { return $e }
+        }
+    }
+    $adaylar = @()
+    foreach ($e in @($liste)) {
+        if ([string]$e.Name.EndsWith(' ' + $ad, [System.StringComparison]::OrdinalIgnoreCase)) { $adaylar += $e }
+    }
+    if ($adaylar.Count -eq 1) { return $adaylar[0] }
+    return $null
+}
+
+function RemoteEdisyonuCoz {
+    $rf = $script:RemoteFormat
+    if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return $false }
+    if (-not [bool]$rf.EdisyonBekliyor -and [int]$rf.EdisyonIndex -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) { return $true }
+    if (-not [bool]$rf.EdisyonBekliyor) { return $false }
+    $istek = [string]$rf.EdisyonIstek
+    if (-not $istek) { $istek = [string]$rf.EdisyonAd }
+    if ([string]::IsNullOrWhiteSpace($istek)) { return $false }
+    $isoYolu = ''
+    if ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya))) { $isoYolu = [string]$script:SonHedefDosya }
+    if (-not $isoYolu) {
+        $isoObj = IsoDosyasiniBul
+        if ($isoObj) { $isoYolu = [string]$isoObj.FullName }
+    }
+    if (-not $isoYolu -or -not (Test-Path -LiteralPath $isoYolu)) { return $false }
+    $bilgi = $null
+    try { $bilgi = Get-Item -LiteralPath $isoYolu -ErrorAction Stop } catch { return $false }
+    $aile = RemoteAileBul
+    $anahtar = ("{0}|{1}|{2}|{3}|{4}" -f $isoYolu, $bilgi.Length, $bilgi.LastWriteTimeUtc.Ticks, $aile, $istek)
+    if ($script:RemoteEdisyonCozCache.ContainsKey($anahtar)) {
+        $c = $script:RemoteEdisyonCozCache[$anahtar]
+        if ($c) {
+            $rf.EdisyonIndex = [int]$c.Index
+            $rf.EdisyonAd = [string]$c.Name
+            $rf.EdisyonBekliyor = $false
+            return $true
+        }
+        return $false
+    }
+    $ed = RemoteIsoEdisyonlariniGetir -IsoYolu $isoYolu
+    if (-not $ed.Basarili) {
+        $script:RemoteEdisyonCozCache[$anahtar] = $null
+        return $false
+    }
+    $esl = RemoteEdisyonEslesmeBul $ed.Liste $aile $istek
+    if ($esl) {
+        $rf.EdisyonIndex = [int]$esl.Index
+        $rf.EdisyonAd = [string]$esl.Name
+        $rf.EdisyonBekliyor = $false
+        $script:RemoteEdisyonCozCache[$anahtar] = [pscustomobject]@{ Index = [int]$esl.Index; Name = [string]$esl.Name }
+        return $true
+    }
+    $script:RemoteEdisyonCozCache[$anahtar] = $null
+    return $false
+}
+
 function RemoteMimariBul {
     $mim = ''
     try { if ($script:IsoDetay -and $script:IsoDetay.Mimari) { $mim = [string]$script:IsoDetay.Mimari } } catch { $mim = '' }
@@ -9026,7 +9126,9 @@ function RemoteFormatHazirMi {
     if ([int]$rf.DiskNumber -lt 0 -or [int]$rf.WindowsDisk -lt 0) { return $false }
     if ([string]::IsNullOrWhiteSpace([string]$rf.WindowsDiskGuid)) { return $false }
     if (@($rf.Silinecek).Count -lt 1) { return $false }
-    if ([int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) { return $false }
+    if ([bool]$rf.EdisyonBekliyor -or [int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) {
+        if (-not (RemoteEdisyonuCoz)) { return $false }
+    }
     if ([string]::IsNullOrWhiteSpace([string]$rf.Dil)) { return $false }
     if ([string]::IsNullOrWhiteSpace([string]$rf.Klavye1)) { return $false }
     if ([string]::IsNullOrWhiteSpace([string]$rf.SaatDilimi)) { return $false }
@@ -9045,6 +9147,8 @@ function RemoteDurumMetniniGuncelle {
     $rf = $script:RemoteFormat
     if ($rf -and [bool]$rf.Yapilandirildi -and (RemoteFormatHazirMi)) {
         $TxtRemoteNot.Text = [string]::Format($m.remoteOzet, [int]$rf.DiskNumber, [string]$rf.EdisyonAd, [string]$rf.KullaniciAdi, [string]$rf.BilgisayarAdi)
+    } elseif ($rf -and [bool]$rf.Yapilandirildi -and [bool]$rf.EdisyonBekliyor) {
+        $TxtRemoteNot.Text = $m.remoteIsoBekliyor
     } elseif ($rf -and [bool]$rf.Yapilandirildi) {
         $TxtRemoteNot.Text = $m.remoteEksik
     } else {
@@ -9205,29 +9309,41 @@ function RemotePanelDiskleriniYenile {
 function RemoteAyarPaneliniAc {
     if (-not $PnlRemoteAyar) { return }
     $m = $script:Diller[$script:aktifDil]
+    $rf = $script:RemoteFormat
+    $yapilandirildi = [bool]($rf -and [bool]$rf.Yapilandirildi)
     $isoYolu = ''
     if ($script:SonHedefDosya -and (Test-Path -LiteralPath ([string]$script:SonHedefDosya))) { $isoYolu = [string]$script:SonHedefDosya }
     if (-not $isoYolu) {
         $isoObj = IsoDosyasiniBul
         if ($isoObj) { $isoYolu = [string]$isoObj.FullName }
     }
-    if (-not $isoYolu -or -not (Test-Path -LiteralPath $isoYolu)) {
-        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $mm.remoteHataIso } })
-        return
+    $edBasarili = $false
+    $edListe = @()
+    if ($isoYolu -and (Test-Path -LiteralPath $isoYolu)) {
+        $ed = RemoteIsoEdisyonlariniGetir -IsoYolu $isoYolu
+        if (-not $ed.Basarili) {
+            GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $mm.remoteHataIso } })
+            return
+        }
+        $edBasarili = $true
+        $edListe = @($ed.Liste)
     }
-    $ed = RemoteIsoEdisyonlariniGetir -IsoYolu $isoYolu
-    if (-not $ed.Basarili) {
-        GenelMesajGoster ({ param($mm) @{ Baslik = $mm.remoteHataBaslik; Mesaj = $mm.remoteHataIso } })
-        return
+    $edBekliyor = -not $edBasarili
+    $edIstek = ''
+    if ($edBekliyor) {
+        if ($yapilandirildi -and [bool]$rf.EdisyonBekliyor -and $rf.EdisyonIstek) { $edIstek = [string]$rf.EdisyonIstek }
+        elseif ($yapilandirildi -and [int]$rf.EdisyonIndex -gt 0 -and -not [bool]$rf.EdisyonBekliyor -and $rf.EdisyonAd) { $edIstek = [string]$rf.EdisyonAd }
+        elseif ($ComboEdisyon -and $ComboEdisyon.SelectedItem) { $edIstek = [string]$ComboEdisyon.SelectedItem }
+        elseif ($yapilandirildi -and $rf.EdisyonAd) { $edIstek = [string]$rf.EdisyonAd }
     }
     $panel = @{
         Disklar = @()
         Secilenler = @{}
-        Edisyonlar = @($ed.Liste)
+        Edisyonlar = @($edListe)
+        EdisyonBekliyor = $edBekliyor
+        EdisyonIstek = $edIstek
         IsoYolu = $isoYolu
     }
-    $rf = $script:RemoteFormat
-    $yapilandirildi = [bool]($rf -and [bool]$rf.Yapilandirildi)
     if ($yapilandirildi) {
         foreach ($s in @($rf.Silinecek)) {
             if ($s -and $s.Key) { $panel.Secilenler[("{0}|{1}" -f [int]$s.DiskNumber, [string]$s.Key)] = $true }
@@ -9329,16 +9445,30 @@ function RemoteAyarPaneliniAc {
         }
         if ($ComboRemoteEdisyon) {
             $ComboRemoteEdisyon.Items.Clear()
-            foreach ($e in @($panel.Edisyonlar)) {
+            if ([bool]$panel.EdisyonBekliyor) {
                 $ci = New-Object System.Windows.Controls.ComboBoxItem
-                $ci.Content = [string]$e.Display
-                $ci.Tag = [int]$e.Index
+                if ($panel.EdisyonIstek) { $ci.Content = [string]$panel.EdisyonIstek } else { $ci.Content = [string]$m.remoteEdisyonBekliyor }
+                $ci.Tag = 0
                 [void]$ComboRemoteEdisyon.Items.Add($ci)
+                $ComboRemoteEdisyon.SelectedIndex = 0
+            } else {
+                foreach ($e in @($panel.Edisyonlar)) {
+                    $ci = New-Object System.Windows.Controls.ComboBoxItem
+                    $ci.Content = [string]$e.Display
+                    $ci.Tag = [int]$e.Index
+                    [void]$ComboRemoteEdisyon.Items.Add($ci)
+                }
+                $edVars = 0
+                if ($yapilandirildi -and -not [bool]$rf.EdisyonBekliyor -and [int]$rf.EdisyonIndex -gt 0) { $edVars = [int]$rf.EdisyonIndex }
+                if ($edVars -gt 0) { RemoteComboTagSec $ComboRemoteEdisyon ([string]$edVars) }
+                $edBekleyenBulunamadi = $false
+                if ($ComboRemoteEdisyon.SelectedIndex -lt 0 -and $yapilandirildi -and [bool]$rf.EdisyonBekliyor) {
+                    $esl = RemoteEdisyonEslesmeBul $panel.Edisyonlar (RemoteAileBul) ([string]$rf.EdisyonIstek)
+                    if ($esl) { RemoteComboTagSec $ComboRemoteEdisyon ([string]$esl.Index) }
+                    else { $edBekleyenBulunamadi = $true }
+                }
+                if (-not $edBekleyenBulunamadi -and $ComboRemoteEdisyon.SelectedIndex -lt 0 -and $ComboRemoteEdisyon.Items.Count -gt 0) { $ComboRemoteEdisyon.SelectedIndex = 0 }
             }
-            $edVars = 0
-            if ($yapilandirildi -and [int]$rf.EdisyonIndex -gt 0) { $edVars = [int]$rf.EdisyonIndex }
-            if ($edVars -gt 0) { RemoteComboTagSec $ComboRemoteEdisyon ([string]$edVars) }
-            if ($ComboRemoteEdisyon.SelectedIndex -lt 0 -and $ComboRemoteEdisyon.Items.Count -gt 0) { $ComboRemoteEdisyon.SelectedIndex = 0 }
         }
         if ($TxtRemoteKullaniciAdi) {
             $kAd = ''
@@ -9366,6 +9496,10 @@ function RemoteAyarPaneliniAc {
 
 function RemoteAyarPaneliniKapat {
     if ($PnlRemoteAyar) { $PnlRemoteAyar.Visibility = 'Collapsed' }
+    if ($ChkRemoteBypass) {
+        $rf = $script:RemoteFormat
+        $ChkRemoteBypass.IsChecked = [bool]($rf -and [bool]$rf.Bypass)
+    }
     $script:RemotePanel = $null
 }
 
@@ -9460,6 +9594,8 @@ function RemoteAyarDogrula {
         WindowsDiskGuid = [string]$hedef.Guid
         EdisyonIndex = [int]$cand.EdisyonIndex
         EdisyonAd = [string]$cand.EdisyonAd
+        EdisyonBekliyor = [bool]$cand.EdisyonBekliyor
+        EdisyonIstek = [string]$cand.EdisyonIstek
         Dil = [string]$cand.Dil
         BolgeGeoId = [int]$cand.BolgeGeoId
         BolgeKod = [string]$cand.BolgeKod
@@ -9479,8 +9615,10 @@ function RemoteFormatDogrula {
     if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
     if ([string]$env:firmware_type -ne 'UEFI') { return @{ Basarili = $false; HataAnahtari = 'remoteHataUefi' } }
     if (-not (RemoteAileGecerliMi)) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAile' } }
-    if ([int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) {
-        return @{ Basarili = $false; HataAnahtari = 'remoteHataEdisyon' }
+    if ([bool]$rf.EdisyonBekliyor -or [int]$rf.EdisyonIndex -le 0 -or [string]::IsNullOrWhiteSpace([string]$rf.EdisyonAd)) {
+        if (-not (RemoteEdisyonuCoz)) {
+            return @{ Basarili = $false; HataAnahtari = 'remoteHataEdisyon' }
+        }
     }
     if ([string]::IsNullOrWhiteSpace([string]$rf.Dil) -or [string]::IsNullOrWhiteSpace([string]$rf.Klavye1) -or [string]::IsNullOrWhiteSpace([string]$rf.SaatDilimi)) {
         return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' }
@@ -9543,11 +9681,21 @@ function RemotePanelDogrulaVeKaydet {
     if ($sil.Count -lt 1) { RemoteHataGoster 'remoteHataBolum'; return $false }
     $edIdx = 0
     $edAd = ''
-    if ($ComboRemoteEdisyon -and $ComboRemoteEdisyon.SelectedItem) {
-        $edIdx = [int]$ComboRemoteEdisyon.SelectedItem.Tag
-        foreach ($e in @($script:RemotePanel.Edisyonlar)) { if ([int]$e.Index -eq $edIdx) { $edAd = [string]$e.Name; break } }
+    $edIstek = ''
+    $edBekliyor = [bool]$script:RemotePanel.EdisyonBekliyor
+    if ($edBekliyor) {
+        $edIstek = [string]$script:RemotePanel.EdisyonIstek
+        if (-not $edIstek -and $ComboEdisyon -and $ComboEdisyon.SelectedItem) { $edIstek = [string]$ComboEdisyon.SelectedItem }
+        if ([string]::IsNullOrWhiteSpace($edIstek)) { RemoteHataGoster 'remoteHataEdisyon'; return $false }
+        $edAd = $edIstek
+    } else {
+        if ($ComboRemoteEdisyon -and $ComboRemoteEdisyon.SelectedItem) {
+            $edIdx = [int]$ComboRemoteEdisyon.SelectedItem.Tag
+            foreach ($e in @($script:RemotePanel.Edisyonlar)) { if ([int]$e.Index -eq $edIdx) { $edAd = [string]$e.Name; break } }
+        }
+        if ($edIdx -le 0 -or -not $edAd) { RemoteHataGoster 'remoteHataEdisyon'; return $false }
+        $edIstek = $edAd
     }
-    if ($edIdx -le 0 -or -not $edAd) { RemoteHataGoster 'remoteHataEdisyon'; return $false }
     $dil = ''
     if ($ComboRemoteDil -and $ComboRemoteDil.SelectedItem) { $dil = [string]$ComboRemoteDil.SelectedItem.Tag }
     $k1 = ''
@@ -9584,6 +9732,8 @@ function RemotePanelDogrulaVeKaydet {
         WindowsDiskGuid = [string]$hedef.Guid
         EdisyonIndex = $edIdx
         EdisyonAd = $edAd
+        EdisyonBekliyor = $edBekliyor
+        EdisyonIstek = $edIstek
         Dil = $dil
         BolgeGeoId = $geoId
         BolgeKod = $geoKod
@@ -12377,6 +12527,7 @@ $ChkRemoteFormat.Add_Checked({
     KurulumAyarlariniYaz
     if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
     if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+    if ($script:TaramaHazir) { GereksinimleriGoster }
 })
 $ChkRemoteFormat.Add_Unchecked({
     $kilit = [bool]$script:KurulumGirdileriKilitli
@@ -12389,6 +12540,15 @@ $ChkRemoteFormat.Add_Unchecked({
     KurulumAyarlariniYaz
     if (Get-Command RemoteDurumMetniniGuncelle -ErrorAction SilentlyContinue) { RemoteDurumMetniniGuncelle }
     if (Get-Command Adim3BolumButonunuGuncelle -ErrorAction SilentlyContinue) { Adim3BolumButonunuGuncelle }
+    if ($script:TaramaHazir) { GereksinimleriGoster }
+})
+$ChkRemoteBypass.Add_Checked({
+    if ($script:RemoteFormatYukleniyor) { return }
+    if ($script:TaramaHazir) { GereksinimleriGoster }
+})
+$ChkRemoteBypass.Add_Unchecked({
+    if ($script:RemoteFormatYukleniyor) { return }
+    if ($script:TaramaHazir) { GereksinimleriGoster }
 })
 $BtnRemoteAyar.Add_Click({
     if (-not (RemoteFormatAktifMi)) { return }
@@ -12402,7 +12562,7 @@ $BtnRemoteTamam.Add_Click({
     if (RemotePanelDogrulaVeKaydet) {
         RemoteAyarPaneliniKapat
         KurulumAyarlariniYaz
-        if ($script:TaramaHazir) { AdimDurumlariniGuncelle }
+        if ($script:TaramaHazir) { GereksinimleriGoster } else { AdimDurumlariniGuncelle }
     }
 })
 $BtnRemoteYenile.Add_Click({
