@@ -3903,10 +3903,10 @@ Add-Type -AssemblyName PresentationFramework
         <Border Grid.Row="2" Padding="22,0,22,14">
             <Grid>
                 <Border Background="#0E182B" BorderBrush="#1E2C47" BorderThickness="1" CornerRadius="12"
-                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.2">
+                        Padding="12,6,14,6" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="1.6.3">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="#2DD4BF" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.2" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtSurumEtiketi" Text="Sürüm Numarası : 1.6.3" FontSize="11" FontWeight="SemiBold"
                                    Foreground="#A9B8D0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
@@ -5040,7 +5040,7 @@ function MetinleriGuncelle {
     $RbOsClick.Content = $m.kaynakOsClick
     $window.FindName("TxtHazirla").Text = $m.btnHazirla
     $window.FindName("TxtCikis").Text = "   " + $m.btnCikis
-    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.2"
+    $window.FindName("TxtSurumEtiketi").Text = $m.releaseNumber + " : 1.6.3"
     $window.FindName("LblBolumKontrol").Text = $m.bolumKontrol
     $window.FindName("LblBolumKurulum").Text = $m.bolumKurulum
     $ChkBypass.Content = $m.chkAtla
@@ -9606,9 +9606,50 @@ function RemoteXmlKacis {
     return [System.Security.SecurityElement]::Escape($s)
 }
 
+function RemoteYeniBolumIdHesapla {
+    param($tumBolumler, $silinecek, [int64]$diskBoyut = 0)
+    $tum = @($tumBolumler | Sort-Object { [int64]$_.Offset })
+    if ($tum.Count -lt 1) { return 1 }
+    $kalan = @()
+    foreach ($p in $tum) {
+        $silindi = $false
+        foreach ($s in @($silinecek)) {
+            if ($null -eq $s) { continue }
+            if ([int]$s.PartitionNumber -eq [int]$p.PartitionNumber -and [string]::Equals([string]$s.Guid, [string]$p.Guid, [System.StringComparison]::OrdinalIgnoreCase)) {
+                $silindi = $true
+                break
+            }
+        }
+        if (-not $silindi) { $kalan += $p }
+    }
+    if ($kalan.Count -lt 1) { return 1 }
+    $enIyiBas = [int64]0
+    $enIyiBoyut = [int64]-1
+    $oncekiSon = [int64]0
+    foreach ($p in $kalan) {
+        $bas = [int64]$p.Offset
+        $bosluk = $bas - $oncekiSon
+        if ($bosluk -gt $enIyiBoyut) { $enIyiBoyut = $bosluk; $enIyiBas = $oncekiSon }
+        $son = $bas + [int64]$p.Size
+        if ($son -gt $oncekiSon) { $oncekiSon = $son }
+    }
+    if ($diskBoyut -gt $oncekiSon) {
+        $bosluk = $diskBoyut - $oncekiSon
+        if ($bosluk -gt $enIyiBoyut) { $enIyiBoyut = $bosluk; $enIyiBas = $oncekiSon }
+    }
+    $id = 1
+    foreach ($p in $kalan) {
+        if ([int64]$p.Offset -lt $enIyiBas) { $id++ }
+    }
+    return $id
+}
+
 function RemoteFormatXmlOlustur {
     param($rf)
     if ($null -eq $rf) { return '' }
+    $yeniBolumId = 0
+    if ($null -ne $rf.YeniBolumId) { $yeniBolumId = [int]$rf.YeniBolumId }
+    if ($yeniBolumId -lt 1) { $yeniBolumId = 1 }
     $mim = RemoteMimariBul
     $dil = RemoteXmlKacis ([string]$rf.Dil)
     $klavye = [string]$rf.Klavye1
@@ -9657,7 +9698,7 @@ function RemoteFormatXmlOlustur {
     [void]$sb.AppendLine('          <ModifyPartitions>')
     [void]$sb.AppendLine('            <ModifyPartition wcm:action="add">')
     [void]$sb.AppendLine('              <Order>1</Order>')
-    [void]$sb.AppendLine('              <PartitionID>1</PartitionID>')
+    [void]$sb.AppendLine("              <PartitionID>$yeniBolumId</PartitionID>")
     [void]$sb.AppendLine('              <Format>NTFS</Format>')
     [void]$sb.AppendLine('              <Label>Windows</Label>')
     [void]$sb.AppendLine('              <Letter>C</Letter>')
@@ -9675,7 +9716,7 @@ function RemoteFormatXmlOlustur {
     [void]$sb.AppendLine('          </InstallFrom>')
     [void]$sb.AppendLine('          <InstallTo>')
     [void]$sb.AppendLine("            <DiskID>$diskN</DiskID>")
-    [void]$sb.AppendLine('            <PartitionID>1</PartitionID>')
+    [void]$sb.AppendLine("            <PartitionID>$yeniBolumId</PartitionID>")
     [void]$sb.AppendLine('          </InstallTo>')
     [void]$sb.AppendLine('          <WillShowUI>OnError</WillShowUI>')
     [void]$sb.AppendLine('        </OSImage>')
@@ -9788,6 +9829,13 @@ function RemoteFormatXmlDogrula {
     if (-not $nKey -or $nKey.InnerText.Trim() -ne '') { return $false }
     $nDiskId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="DiskID"]')
     if (-not $nDiskId -or [int]$nDiskId.InnerText -ne [int]$rf.WindowsDisk) { return $false }
+    $beklenenPartId = 0
+    if ($null -ne $rf.YeniBolumId) { $beklenenPartId = [int]$rf.YeniBolumId }
+    if ($beklenenPartId -lt 1) { $beklenenPartId = 1 }
+    $nModId = $doc.SelectSingleNode('//*[local-name()="DiskConfiguration"]/*[local-name()="Disk"]/*[local-name()="ModifyPartitions"]/*[local-name()="ModifyPartition"]/*[local-name()="PartitionID"]')
+    if (-not $nModId -or [int]$nModId.InnerText -ne $beklenenPartId) { return $false }
+    $nInstId = $doc.SelectSingleNode('//*[local-name()="ImageInstall"]/*[local-name()="OSImage"]/*[local-name()="InstallTo"]/*[local-name()="PartitionID"]')
+    if (-not $nInstId -or [int]$nInstId.InnerText -ne $beklenenPartId) { return $false }
     $nImg = $doc.SelectSingleNode('//*[local-name()="ImageInstall"]/*[local-name()="OSImage"]/*[local-name()="InstallFrom"]/*[local-name()="MetaData"]/*[local-name()="Value"]')
     if (-not $nImg -or [int]$nImg.InnerText -ne [int]$rf.EdisyonIndex) { return $false }
     return $true
@@ -9961,8 +10009,6 @@ function RemoteFormatPaketiniOlustur {
     param($res)
     $rf = $script:RemoteFormat
     if (-not $rf -or -not [bool]$rf.Yapilandirildi) { return @{ Basarili = $false; HataAnahtari = 'remoteHataAyar' } }
-    $xml = RemoteFormatXmlOlustur $rf
-    if (-not (RemoteFormatXmlDogrula $xml $rf)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
     $disklar = @(RemoteDiskleriniGetir)
     $hedef = $null
     foreach ($d in $disklar) {
@@ -10011,6 +10057,9 @@ function RemoteFormatPaketiniOlustur {
     }
     $rfPaket = @{} + $rf
     $rfPaket.Silinecek = @($silGuncel)
+    $rfPaket.YeniBolumId = RemoteYeniBolumIdHesapla $tum @($silGuncel) ([int64]$rf.DiskBoyut)
+    $xml = RemoteFormatXmlOlustur $rfPaket
+    if (-not (RemoteFormatXmlDogrula $xml $rfPaket)) { return @{ Basarili = $false; HataAnahtari = 'isoAyarDogrulanamadi' } }
     $json = RemoteFormatVeriJsonOlustur $rfPaket $medya
     $betik = RemoteFormatHazirlikBetigiOlustur $rfPaket $medya $tum
     $klasor = Join-Path $script:HazirlikKlasoru 'RemoteFormat'
